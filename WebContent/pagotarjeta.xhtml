@@ -1,0 +1,625 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+
+	<ui:define name="contenido_cabecera">
+		<title>Pago tarjeta</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<link href="./styles/global.css" rel="stylesheet" type="text/css" />
+		<link href="./styles/datosHuesped.css" rel="stylesheet"
+			type="text/css" />
+		<link href="./styles/consultaReservas.css" rel="stylesheet"
+			type="text/css" />
+
+		<script type="text/javascript" src="scripts/huesped.js"></script>
+
+	</ui:define>
+
+	<ui:define name="content">
+
+		<h:form id="formHoteles">
+
+			<h:panelGrid id="panelGeneral" columns="2"
+				style="margin-left: auto;margin-right: auto; position: relative;"
+				columnClasses="columnFiltros, columnInformacion">
+
+				<h:panelGrid columnClasses="columnNoBorder"
+					style="width:300px;margin-left:15px;"
+					styleClass="panelInformation centerPanel3">
+					<p:panelGrid style="width:100%;">
+						<p:row>
+							<p:column>
+								<h:panelGroup layout="block" styleClass="txtTitle">
+									<h:outputText value="DATOS DE RESERVACION" />
+								</h:panelGroup>
+								<h:panelGroup layout="block">
+									<hr class="barDivision" />
+								</h:panelGroup>
+								<h:panelGrid columns="2" style="text-align:left;width:100%;"
+									columnClasses=",columnAlignTop">
+									<h:panelGrid columns="2"
+										columnClasses="columnTitulos2,columnNoBorderObs columnDatos2">
+										<h:outputText value="Clave" />
+										<h:panelGrid style="width:150px;vertical-align:top;">
+											<h:outputText
+												value="#{pagoManaged.reservaSelect.reserva.cveReservacion}"
+												styleClass="styleCveReserva" />
+										</h:panelGrid>
+										<h:outputText value="Hotel" />
+										<h:outputLink style="color: blue;"
+											rendered="#{pagoManaged.reservaSelect.plataforma.name eq 'BestDay'}"
+											value="http://www.e-tsw.com.mx/Hoteles/Informacion?af=JLJM&amp;GAProd=HT&amp;ot=0&amp;di=0&amp;ln=esp&amp;cu=PE&amp;ht=#{pagoManaged.reservaSelect.reserva.cveHotel}"
+											target="_blank"
+											onclick="window.open(this.href,this.target,'width=790,height=600,location=no,toolbar=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,dependent=yes,top=150,left=100');return false;">
+											<h:outputText
+												value=" #{pagoManaged.reservaSelect.reserva.nomHotel}" />
+										</h:outputLink>
+										<h:outputText
+											value=" #{pagoManaged.reservaSelect.reserva.nomHotel}"
+											rendered="#{pagoManaged.reservaSelect.plataforma.name ne 'BestDay'}" />
+										<h:outputText value="Destino" />
+										<h:outputText
+											value="#{pagoManaged.reservaSelect.reserva.destino}" />
+										<h:outputText value="Limite pago" />
+										<h:outputText
+											value="#{pagoManaged.reservaSelect.posterior.fechaLimiteStr}" />
+										<h:outputText value="Total" />
+										<h:outputText
+											value="#{pagoManaged.reservaSelect.reserva.precioTotalMx}"
+											style="color:#8E360A;font-size:13px;font-weight:bold;">
+											<f:convertNumber minFractionDigits="2"
+												pattern="$ ###,###.## MXN" />
+										</h:outputText>
+									</h:panelGrid>
+								</h:panelGrid>
+								<h:panelGroup layout="block">
+									<hr class="barDivision" />
+								</h:panelGroup>
+								<h:panelGrid styleClass="rowStyleTableSimple">
+									<p:repeat value="#{pagoManaged.reservaSelect.habitaciones}"
+										var="room">
+										<h:panelGrid styleClass="panelServicios noBorder">
+											<h:outputText
+												value="#{room.cantidad} x #{room.nomHabitacion}" />
+											<h:panelGrid styleClass="noBorder">
+												<h:outputText
+													value="#{room.regimen} Adultos:#{room.adultos} Niños:#{room.chidren}" />
+											</h:panelGrid>
+										</h:panelGrid>
+									</p:repeat>
+								</h:panelGrid>
+							</p:column>
+						</p:row>
+					</p:panelGrid>
+
+					<!-- <p:dataTable id="serviciosId" var="room" value="#{pagoManaged.reservaSelect.habitaciones}" style="margin:auto;border:1px solid #d6cece;" rowStyleClass="rowStyleTableSimple">
+			            	<p:column  style="background:none;border:none;">
+			            		<h:panelGrid styleClass="noBorder">
+				            		<h:outputText value="#{room.cantidad} x #{room.nomHabitacion}" />
+				            		<h:panelGrid styleClass="noBorder">
+				            			<h:outputText value="#{room.regimen} Adultos:#{room.adultos} Niños:#{room.chidren}" />
+				            		</h:panelGrid>
+			            		</h:panelGrid>
+			            	</p:column>
+			            </p:dataTable> -->
+				</h:panelGrid>
+
+
+				<h:panelGrid id="panelDetallesInformation" styleClass="centerPanel2">
+
+					<p:panelGrid
+						style="width:97%; margin:auto;font-size: 12px;padding:20px;"
+						styleClass="panelInformation">
+
+						<p:row>
+							<p:column style="padding:0px;">
+								<br />
+								<h:panelGroup layout="block" styleClass="txtTitle">
+									<h:outputText value="PAGO CON TARJETA" />
+								</h:panelGroup>
+								<h:panelGroup layout="block"
+									rendered="#{datosManaged.acceso('CARGA_TARJETAS')}"
+									style="padding:20px 0 0 20px;;">
+									<h:outputText value="Cargar tarjetas de agencia"
+										style="font-size: 12px;margin-right:20px;" />
+									<p:autoComplete size="16" id="agenciaPojo" var="agencia"
+										minQueryLength="3" value="#{pagoManaged.agenciaSelect}"
+										completeMethod="#{pagoManaged.completeFirmasPojo}"
+										panelStyle="width:450px;border:0px;border-color: red;"
+										itemLabel="#{agencia.numCliente}" itemValue="#{agencia}"
+										converter="#{pagoManaged.agenciaConvert}"
+										forceSelection="true" scrollHeight="200">
+										<p:ajax event="itemSelect"
+											listener="#{pagoManaged.selectAgenciaAction}"
+											update="nomAgenciaId,panelPagoTarjeta" />
+										<p:column style="width:10%;font-size:10px;">
+											<h:outputText value="#{agencia.numCliente}" />
+										</p:column>
+										<p:column style="width:90%;font-size:10px;">
+											<h:outputText value="#{agencia.nombreAgencia}" />
+										</p:column>
+									</p:autoComplete>
+									<h:outputText
+										value="#{pagoManaged.agenciaSelect.nombreAgencia}"
+										id="nomAgenciaId" style="margin-left:20px;" />
+								</h:panelGroup>
+								<h:panelGroup layout="block"
+									style="width:100%;margin-top:20px;background-color:#F5F7FA;text-align:center;"
+									id="panelPagoTarjeta">
+									<h:panelGrid rendered="#{pagoManaged.payment.type eq 'PT'}"
+										style="padding:20px 10px 20px 10px;width:100%;border-top:1px solid #DDDDDD;"
+										cellspacing="0" columns="2"
+										columnClasses="columnInfoLeftPT,columnInfoCenterPT">
+										<h:panelGrid style="width:200px">
+											<h:panelGroup style="" layout="block" id="bankTypeId">
+												<p:selectOneMenu
+													value="#{pagoManaged.payment.cardTypeFirma}"
+													style="text-align:left;" styleClass="payerMenuSty">
+													<f:selectItem itemLabel="Cualquier Tarjeta"
+														itemValue="SIN_FIRMA" />
+													<f:selectItem itemLabel="Tarjeta en Expediente"
+														itemValue="CON_FIRMA"
+														itemDisabled="#{empty pagoManaged.tarjetasFirma}" />
+													<c:if
+														test="#{datosManaged.acceso('CARGA_TARJETAS') and (not empty pagoManaged.tarjetasFirmaAgencia) }">
+														<f:selectItem itemLabel="Tarjeta de Agencia"
+															itemValue="CON_FIRMA_AG" />
+													</c:if>
+													<p:ajax
+														update="totalTarjeta,precioTarjeta,dataCybersId,panelCardId"
+														listener="#{pagoManaged.updateCardTypeFirma}" />
+												</p:selectOneMenu>
+											</h:panelGroup>
+											<p:selectOneMenu value="#{pagoManaged.payment.payer}"
+												style="text-align:left;width:85%;" styleClass="payerMenuSty">
+												<f:selectItem itemLabel="Precio Público" itemValue="PUBLICO" />
+												<f:selectItem itemLabel="Precio Neto" itemValue="AGENCIA" />
+												<p:ajax
+													update="totalTarjeta,precioTarjeta,bankTypeId,panelCardId"
+													listener="#{pagoManaged.updatePayer}" />
+											</p:selectOneMenu>
+											<p:selectBooleanCheckbox
+												value="#{pagoManaged.tieneCartaResponsiva}"
+												itemLabel="Tiene carta responsiva"
+												rendered="#{datosManaged.acceso('SHOW_PAGO_CARTA_RESPONSIVA')}" />
+											<br />
+											<h:panelGrid columns="1" columnClasses="columnAlignTop"
+												style="height:110px;">
+												<h:panelGroup layout="block"
+													style="width:100%;text-align:right;">
+													<h:outputText styleClass="icon-info-circle"
+														style="color:#971122;font-size:16px;display:none;"
+														id="ptId" />
+												</h:panelGroup>
+												<h:panelGroup layout="block" id="totalTarjeta"
+													style="margin-left:10px;width:170px;"
+													styleClass="parentPrecio">
+													<h:panelGroup layout="block" style="width:100%;"
+														styleClass="#{((pagoManaged.payment.payer eq 'PUBLICO') or (pagoManaged.payment.payer eq 'PUBLICO_SIN_COMISION_BANCARIA'))?'pagaPublico':'pagaNeto'}">
+
+														<!-- 
+																<h:panelGrid columns="2" columnClasses="cbAlignLeft,cbAlignRight" style="width:100%;" rendered="#{datosManaged.isCargoBancario}">
+																	<h:outputText value="Total" style="font-size:10px;font-weight:bold;"/>
+																	<h:outputText value="#{pagoManaged.payment.precioBase}" style="font-size:12px;font-weight:bold;">
+																		<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##"/>
+																	</h:outputText>
+																</h:panelGrid>
+																<h:panelGrid columns="2" columnClasses="cbAlignLeft,cbAlignRight" style="width:100%;" rendered="#{datosManaged.isCargoBancario}">
+																	<h:outputText value="Impuestos" rendered="#{pagoManaged.payment.cargoBancario > 0}" style="font-size:10px;font-weight:bold;"/>
+																	<h:outputText value="#{pagoManaged.payment.cargoBancario}" rendered="#{pagoManaged.payment.cargoBancario > 0}" style="font-size:12px;font-weight:bold;">
+																		<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##"/>
+																	</h:outputText>
+																</h:panelGrid>
+																 -->
+
+														<h:panelGrid columns="2"
+															columnClasses="cbAlignLeft,cbAlignRight"
+															style="width:100%;">
+															<h:outputText value="Cargo Total"
+																style="font-size:11px;font-weight:bold;color:#9B1122;" />
+															<h:outputText value="#{pagoManaged.payment.precioTotal}"
+																style="font-size: 18px;font-weight:bold;color:#9B1122;">
+																<f:convertNumber minFractionDigits="2"
+																	pattern="$ ###,###.##" />
+															</h:outputText>
+														</h:panelGrid>
+													</h:panelGroup>
+													<p:blockUI block="totalTarjeta" widgetVar="bui">
+														<h:panelGrid>
+															<h:graphicImage value="/image/ajax-loader1.gif"
+																style="width:25px" />
+														</h:panelGrid>
+													</p:blockUI>
+												</h:panelGroup>
+											</h:panelGrid>
+
+											<p:overlayPanel for="ptId" hideEffect="fade"
+												style="width:180px">
+												<h:panelGrid id="precioTarjeta">
+													<h:outputText value="" style="font-size:10px;" />
+													<h:panelGrid columns="2" style="text-align:left;">
+														<h:outputText value="Total" style="font-size:10px;" />
+														<h:outputText value="#{pagoManaged.payment.precioBase}"
+															style="font-size:12px;font-weight:bold;">
+															<f:convertNumber minFractionDigits="2"
+																pattern="$ ###,###.##" />
+														</h:outputText>
+														<h:outputText value="Cargo bancario"
+															style="font-size:10px;" />
+														<h:outputText value="#{pagoManaged.payment.cargoBancario}"
+															style="font-size:12px;font-weight:bold;">
+															<f:convertNumber minFractionDigits="2"
+																pattern="$ ###,###.##" />
+														</h:outputText>
+													</h:panelGrid>
+													<h:panelGroup style="color:#9B1122;width:130px;"
+														layout="block">
+														<h:outputText value="MXN"
+															style="font-size:10px;font-weight:bold;" />
+														<h:outputText
+															value=" $ #{pagoManaged.payment.precioTotal}"
+															style="font-size:13px;font-weight:bold;">
+															<f:convertNumber minFractionDigits="2"
+																pattern="$ ###,###.##" />
+														</h:outputText>
+													</h:panelGroup>
+												</h:panelGrid>
+											</p:overlayPanel>
+											<p:spacer style="height:50px;" />
+											<h:panelGroup styleClass="imageSecureCard" layout="block">
+												<h:graphicImage value="/image/3dsecure.png"
+													style="width:125px;margin:auto;" />
+												<h:graphicImage value="/image/cybersource3.png"
+													style="width:128px;margin:auto;" />
+												<h:panelGrid styleClass="boxSecureMethod">
+													<h:graphicImage value="/image/amx_sk_72min.png"
+														style="width:120px;margin:auto;" />
+												</h:panelGrid>
+											</h:panelGroup>
+										</h:panelGrid>
+
+
+										<h:panelGrid styleClass="panelDT" cellpadding="0"
+											cellspacing="0">
+											<h:panelGrid styleClass="panelHeaderDT" cellpadding="0"
+												cellspacing="0">
+												<h:outputText value="DATOS DE LA TARJETA"
+													style="color:#ffff;font-weight:bold;" />
+											</h:panelGrid>
+											<h:panelGrid
+												style="margin:auto;text-align:left;padding:20px 0 0px 0;"
+												columns="2" cellspacing="10" id="panelCardId">
+												<h:outputText value="Elige el tipo de tarjeta *" />
+												<h:panelGrid columns="3"
+													style="width:200px;margin:auto;text-align:center;"
+													id="panelBankType">
+													<h:commandLink>
+														<f:setPropertyActionListener value="VISA"
+															target="#{pagoManaged.payment.bankType}" />
+														<p:ajax event="click"
+															update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2"
+															listener="#{pagoManaged.selectCardType('VISA')}" />
+														<h:panelGroup layout="block"
+															styleClass="#{pagoManaged.payment.bankType eq 'VISA'?'selectBankType':'noselectBankType'}"
+															style="padding: 4px 0px;width:55px;">
+															<div class="check"></div>
+															<h:graphicImage value="/image/visa_min.png"
+																styleClass="imgBank" />
+														</h:panelGroup>
+													</h:commandLink>
+													<h:commandLink>
+														<f:setPropertyActionListener value="MC"
+															target="#{pagoManaged.payment.bankType}" />
+														<p:ajax event="click"
+															update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2"
+															listener="#{pagoManaged.selectCardType('MC')}" />
+														<h:panelGroup layout="block"
+															styleClass="#{pagoManaged.payment.bankType eq 'MC'?'selectBankType':'noselectBankType'}"
+															style="padding: 4px 0px;width:55px;">
+															<div class="check"></div>
+															<h:graphicImage value="/image/mc_min.png"
+																styleClass="imgBank" />
+														</h:panelGroup>
+													</h:commandLink>
+													<h:commandLink>
+														<f:setPropertyActionListener value="AX"
+															target="#{pagoManaged.payment.bankType}" />
+														<p:ajax event="click"
+															update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2"
+															listener="#{pagoManaged.selectCardType('AX')}" />
+														<h:panelGroup layout="block"
+															styleClass="#{pagoManaged.payment.bankType eq 'AX'?'selectBankType':'noselectBankType'}"
+															style="padding: 4px 0px;width:55px;">
+															<div class="check"></div>
+															<h:graphicImage value="/image/amex_min.png"
+																styleClass="imgBank" />
+														</h:panelGroup>
+													</h:commandLink>
+												</h:panelGrid>
+
+												<h:outputText value="Número de tarjeta *" />
+												<h:panelGroup layout="block" id="panelCreditCardId">
+													<p:inputMask id="cc"
+														value="#{pagoManaged.payment.creditCard}"
+														rendered="#{pagoManaged.payment.cardTypeFirma eq 'SIN_FIRMA'}"
+														style="width:100%;text-align:center;font-size:12px !important;letter-spacing: 3px"
+														mask="9999 9999 9999? 9999">
+														<p:ajax event="change"
+															listener="#{pagoManaged.reviewCard}"
+															update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2" />
+													</p:inputMask>
+
+													<p:selectOneMenu value="#{pagoManaged.payment.firma}"
+														converter="#{pagoManaged.converterFirmas}"
+														rendered="#{pagoManaged.payment.cardTypeFirma ne 'SIN_FIRMA'}"
+														style="text-align:center;width:200px;"
+														styleClass="cardNumMenuSty">
+														<f:selectItems value="#{pagoManaged.tarjetasFirmaList}"
+															var="firma" itemLabel="#{firma.numTarjetaBulletStr}"
+															itemValue="#{firma}" />
+														<p:ajax
+															update="totalTarjeta,precioTarjeta,dataCybersId,panelCardId,fieldCvvID,numCuotas1,numCuotas2"
+															listener="#{pagoManaged.updateFirmaSelect}"
+															onstart="PF('bui').show();"
+															oncomplete="PF('bui').hide();" />
+													</p:selectOneMenu>
+												</h:panelGroup>
+
+												<h:panelGroup layout="block" id="numCuotas1">
+													<h:outputText value="Pagos fijos"
+														rendered="#{pagoManaged.payment.showInstallments}" />
+												</h:panelGroup>
+
+												<h:panelGroup layout="block" id="numCuotas2">
+													<p:selectOneMenu
+														value="#{pagoManaged.payment.installments}"
+														rendered="#{pagoManaged.payment.showInstallments}"
+														style="text-align:center;width:200px;"
+														styleClass="cardNumMenuSty">
+														<f:selectItems
+															value="#{pagoManaged.payment.installmentsMap}"
+															var="cuotas" />
+														<p:ajax update="totalTarjeta,precioTarjeta"
+															listener="#{pagoManaged.updateInstallments}"
+															onstart="PF('bui').show();"
+															oncomplete="PF('bui').hide();" />
+													</p:selectOneMenu>
+												</h:panelGroup>
+											</h:panelGrid>
+											<h:panelGroup layout="block" id="dataCybersId"
+												style="display:flex; justify-content: center;">
+												<h:panelGroup layout="block" style="text-align:left;">
+													<h:outputText value="Vigencia *" />
+													<h:panelGrid columns="2"
+														style="text-align:left; width:100%;">
+														<p:selectOneMenu class="select-pago"
+															value="#{pagoManaged.payment.month}"
+															style="text-align:center;width:95% !important;">
+															<f:selectItems value="#{pagoManaged.months}" />
+														</p:selectOneMenu>
+														<p:selectOneMenu value="#{pagoManaged.payment.year}"
+															class="select-pago"
+															style="text-align:center; width: 95%;">
+															<f:selectItems value="#{pagoManaged.years}" />
+														</p:selectOneMenu>
+													</h:panelGrid>
+													<h:panelGrid columns="2">
+														<h:panelGroup style="display:grid;">
+															<h:outputText value="CVV *" />
+															<h:panelGroup id="fieldCvvID">
+																<p:inputText
+																	maxlength="#{pagoManaged.payment.bankType eq 'AX'? 4 : 3}"
+																	size="7" id="cvvId2"
+																	onkeydown="enmaskBlur('formHoteles:cvvId2','formHoteles:cvvId',false);"
+																	onkeyup="enmaskBlur('formHoteles:cvvId2','formHoteles:cvvId',false);"
+																	style="width:100%;font-size:12px !important;margin-bottom: 2.5px; text-align: center;"
+																	autocomplete="off">
+																	<p:keyFilter regEx="/[\d\-\.]/" />
+																</p:inputText>
+															</h:panelGroup>
+															<h:inputHidden id="cvvId"
+																value="#{pagoManaged.payment.cvv}" />
+														</h:panelGroup>
+														<h:panelGroup>
+															<h:outputText value="Tipo de Tarjeta *" />
+															<p:selectOneMenu value="#{pagoManaged.payment.typeCard}"
+																style="text-align:left;width:100%;"
+																styleClass="payerMenuSty" class="select-pago">
+																<f:selectItem itemLabel="Selecciona una Opcion"
+																	itemValue="" noSelectionOption="true"/>
+																<f:selectItem itemLabel="Tarjeta Credito"
+																	itemValue="CR" />
+																<f:selectItem itemLabel="Tarjeta Debito"
+																	itemValue="DB" />
+															</p:selectOneMenu>
+														</h:panelGroup>
+													</h:panelGrid>
+													<h:outputText style="padding: 10px;" value="Titular *" />
+													<h:panelGrid class="table-pago" columns="2"
+														style="text-align:left;">
+														<p:inputText styleClass="inputCs" id="nameCC"
+															value="#{pagoManaged.payment.firstName}"
+															style="width: 94%;" />
+														<p:inputText styleClass="inputCs" id="appCC"
+															value="#{pagoManaged.payment.lastName}"
+															style="width: 94%" />
+														<p:watermark for="nameCC" value="Nombre" />
+														<p:watermark for="appCC" value="Apellido" />
+													</h:panelGrid>
+													<h:panelGrid class="table-pago" columns="2"
+														style="text-align:left;">
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Calle *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.street}" style="width: 94%" />
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Número *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.streetNumber}"
+																style="width: 94%">
+																<p:keyFilter regEx="/[\d\-\.]/" />
+															</p:inputText>
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Colonia *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.streetCol}"
+																style="width: 94%" />
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Delegación/Municipio*"
+																escape="false" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.streetDel}"
+																style="width: 94%" />
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Pais *" />
+															<p:selectOneMenu value="#{pagoManaged.payment.country}"
+																style="width: 94%" class="select-pago">
+																<f:selectItems value="#{pagoManaged.paises}" />
+																<p:ajax update="estadoId"
+																	listener="#{pagoManaged.updateMenuEstado}" />
+															</p:selectOneMenu>
+
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Estado *" />
+
+															<h:panelGroup layout="block" id="estadoId">
+																<p:selectOneMenu value="#{pagoManaged.payment.state}"
+																	class="select-pago"
+																	converter="#{pagoManaged.converterEstado}"
+																	style="width: 94%">
+																	<f:selectItems value="#{pagoManaged.estados}"
+																		var="estado" itemLabel="#{estado.nombre}"
+																		itemValue="#{estado}" />
+																</p:selectOneMenu>
+															</h:panelGroup>
+
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Ciudad *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.city}" style="width: 94%" />
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="C. P. *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.postalCode}"
+																style="width: 94%">
+																<p:keyFilter regEx="/[\d\-\.]/" />
+															</p:inputText>
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Email *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.email}" style="width: 94%" />
+														</h:panelGroup>
+														<h:panelGroup layout="block"
+															style="margin:0;display: grid;">
+															<h:outputText value="Telefono *" />
+															<p:inputText styleClass="inputCs"
+																value="#{pagoManaged.payment.phoneNumber}"
+																style="width: 94%" />
+														</h:panelGroup>
+													</h:panelGrid>
+												</h:panelGroup>
+											</h:panelGroup>
+											<p:spacer style="height:40px;" />
+										</h:panelGrid>
+									</h:panelGrid>
+									<p:messages id="messages" showDetail="true" closable="true">
+										<p:autoUpdate />
+									</p:messages>
+									<h:panelGrid id="btnsPanel"
+										style="width:80%;margin:auto;padding-bottom:15px;" columns="2">
+										<p:commandLink action="#{pagoManaged.regresar}"
+											onstart="PF('blockUI').block()"
+											oncomplete="PF('blockUI').unblock()">
+											<h:panelGrid style="width: 140px;"
+												styleClass="ui-toolbar-group-left buttonInputBack">
+												<h:outputText value="ATRAS" style="color:white;" />
+											</h:panelGrid>
+										</p:commandLink>
+										<p:commandLink action="#{pagoManaged.pagarEvent}"
+											onstart="PF('blockUI').block()"
+											oncomplete="PF('blockUI').unblock()">
+											<h:panelGrid style="width: 140px;"
+												styleClass="ui-toolbar-group-right buttonInputNext">
+												<h:outputText value="PAGAR" style="color:white;" />
+											</h:panelGrid>
+										</p:commandLink>
+									</h:panelGrid>
+								</h:panelGroup>
+							</p:column>
+						</p:row>
+					</p:panelGrid>
+
+					<h:panelGrid
+						style="width:97%;margin:auto;border: 1px solid #d6d4d4;">
+						<p:accordionPanel style="font-size: 12px;" activeIndex="0">
+							<p:tab title="Aviso de privacidad">
+								<h:panelGrid columns="2" cellpadding="10">
+									<p>En cumplimiento con lo establecido por la Ley Federal de
+										Protección de Datos Personales en Posesión de Particulares,
+										CONSOTRAVEL S.A.P.I de C.V buscará que el tratamiento de sus
+										datos personales o sensibles, entendidos todos aquellos datos
+										que puedan identificarle, tal como su nombre y apellido,
+										número de teléfono, dirección postal y de correo electrónico,
+										la información sobre su tarjeta de crédito etc; (“Datos”), se
+										recaben con la única finalidad de garantizar y pagar los
+										servicios solicitados por su representada, por lo que serán
+										tratados bajo estrictas medidas de seguridad, garantizando su
+										confidencialidad.</p>
+								</h:panelGrid>
+							</p:tab>
+						</p:accordionPanel>
+					</h:panelGrid>
+				</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+		<div id="inset_form"></div>
+		<pe:blockUI id="blockUI" widgetVar="blockUI"
+			style="border-radius:15px;padding:14px">
+			<h:panelGrid columns="1">
+				<h:panelGrid
+					style="text-align: center;margin-bottom: 20px;padding: 40px 20px;">
+					<h:graphicImage rendered="false" value="image/cargandoH.gif"
+						style="margin-right: 12px; vertical-align: middle;" />
+					<h:graphicImage value="/image/img_contravel_animation2.gif"
+						style="vertical-align: middle;" />
+					<br />
+					<h:outputText styleClass="glow" value="Procesando..."
+						style="white-space: nowrap;font-size: 25px;" />
+				</h:panelGrid>
+			</h:panelGrid>
+		</pe:blockUI>
+
+		<script type="text/javascript"
+			src="https://h.online-metrix.net/fp/tags.js?org_id=9ozphlqx&amp;session_id=banorteixe#{pagoManaged.refCode}"></script>
+		<iframe
+			style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;"
+			src="https://h.online-metrix.net/fp/tags?org_id=9ozphlqx&amp;session_id=banorteixe#{pagoManaged.refCode}">
+		</iframe>
+	</ui:define>
+</ui:composition>
+</html>

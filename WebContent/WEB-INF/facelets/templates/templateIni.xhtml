@@ -1,0 +1,401 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions">
+<f:view contentType="text/html">
+
+	<h:head>
+
+		<link rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+		<link href="./styles/styletheme.css" rel="stylesheet" type="text/css" />
+		<link href="./styles/headerbusqueda.css" rel="stylesheet"
+			type="text/css" />
+		<link href="./styles/novedadesModal.css" rel="stylesheet"
+			type="text/css" />
+			<link href="./styles/header-modern.css" rel="stylesheet" type="text/css" />
+		<f:event type="preRenderView"
+			listener="#{sessionManaged.verificaLoggin}" />
+		<ui:insert name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		</ui:insert>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script type="text/javascript">
+</script>
+	</h:head>
+	<h:body>
+		<div id="layout" class="contenedorPrincipal">
+			<p:sticky target="sticky-header" />
+			<h:panelGroup layout="block" id="sticky-header"
+				styleClass="sticky-header-container">
+				<h:panelGroup id="header" styleClass="header-container"
+					layout="block">
+					<p:toolbar id="toolbarTop" styleClass="toolbarTop">
+
+						<!-- LOGO + BURGER -->
+						<p:toolbarGroup styleClass="navbar-brand toolbar-logo">
+							<h:panelGroup layout="block" styleClass="logo-container">
+								<h:link outcome="busqueda">
+									<h:graphicImage url="/image/LogoOperadora.png"
+										styleClass="header-logo navbar-item" />
+								</h:link>
+								<a class="navbar-burger" onclick="toggleNavbar()" role="button">
+									<span></span><span></span><span></span>
+								</a>
+							</h:panelGroup>
+						</p:toolbarGroup>
+
+						<!-- MENU + USUARIO + BOTONES (COLAPSABLE) -->
+						<p:toolbarGroup styleClass="navbar-menu collapsible-menu">
+							<!-- USUARIO -->
+							<div class="toolbar-user">
+								<h:panelGrid styleClass="banner-user-data menu-user">
+									<h:outputText styleClass="navbar-item"
+										value="#{datosManaged.formBeanUser.name} / #{datosManaged.formBeanUser.agencia.referencia} - #{datosManaged.formBeanUser.agencia.nombre}" />
+								</h:panelGrid>
+							</div>
+
+							<!-- BOTONES -->
+							<div class="toolbar-buttons">
+								<h:form id="formMenuTp" prependId="false">
+									<h:panelGrid columns="10"
+										styleClass="banner-button-control menu-user">
+										<h:panelGroup id="notifyGroup" layout="block"
+											rendered="#{datosManaged.formBeanUser != null}">
+											<p:commandButton styleClass="buttonAlert" id="notifyId"
+												icon="fa fa-bell" type="button">
+												<h:panelGroup style="width: 1px;height: 1px;float:right;"
+													rendered="#{datosManaged.formBeanUser.numNotificaciones > 0}">
+													<div id="alertNum" class="alertNumber">
+														#{datosManaged.formBeanUser.numNotificaciones}</div>
+												</h:panelGroup>
+											</p:commandButton>
+											<!-- Menu para Notificaciones -->
+											<p:menu overlay="true" trigger="notifyId"
+												id="notifyMenuModel" my="center top" at="bottom"
+												styleClass="notify-minimal-menu"
+												model="#{datosManaged.model}" style="width:240px;" />
+
+											<f:event type="preRenderView"
+												listener="#{datosManaged.cargarNotificaciones(datosManaged.formBeanUser)}" />
+										</h:panelGroup>
+										<h:panelGroup id="iconImpId" layout="block"
+											rendered="#{datosManaged.formBeanUser != null}">
+
+											<div class="buttonImprove"
+												id="#{datosManaged.formBeanUser.infoImportante ? 'moveImp' : 'noMoveImp'}">
+
+												<button id="improveId3" type="button"
+													class="buttonImproveTransp"
+													onclick="mostrarDialogoConAjax();"
+													style="position: relative; display: inline-block;">
+
+													<!-- Contenedor relativo -->
+													<span class="iconWithBadge"> <i
+														class="fa fa-newspaper"></i> <!-- Badge superpuesto --> <h:panelGroup
+															rendered="#{novedadesManaged.numMejoras > 0}">
+															<span class="badgeCounter">
+																#{novedadesManaged.numMejoras} </span>
+														</h:panelGroup>
+													</span>
+												</button>
+
+											</div>
+										</h:panelGroup>
+										<!-- Botón con tipo "button" -->
+										<button id="btnToggleMenu" type="button"
+											title="Mostrar/Ocultar menú" aria-expanded="false"
+											aria-controls="menuPanel">
+											<i class="fas fa-user"></i> <i id="arrowIcon"
+												class="fas fa-chevron-down" aria-hidden="true"></i>
+
+										</button>
+
+										<h:panelGroup id="menuPanel" layout="block"
+											styleClass="menuPanel">
+											<ul>
+												<li role="menuitem" class="home-style"><p:commandLink
+														action="#{datosManaged.consultaReservas2}" update="@form">
+														<i class="fas fa-home"></i>Mis
+														Reservas
+												</p:commandLink></li>
+												<h:panelGroup
+													rendered="#{datosManaged.acceso('TOOL_NOVEDADES')}">
+													<f:event type="preRenderView"
+														listener="#{novedadesManaged.cargaNovedades}" />
+													<p:commandLink action="#{datosManaged.novedades}"
+														ajax="true" update="@form" styleClass="menuPanel-content">
+														<li role="menuitem"><i
+															class="fas fa-money-bill-transfer"></i> Novedades</li>
+													</p:commandLink>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="#{datosManaged.acceso('TOOL_EDIT_DESTINO')}">
+													<p:commandLink action="#{datosManaged.destinosEdit}"
+														ajax="true" update="@form" styleClass="menuPanel-content">
+														<li role="menuitem"><i
+															class="fas fa-money-bill-transfer"></i>Editor Destinos</li>
+													</p:commandLink>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="#{datosManaged.acceso('TOOL_CONVERSION_NETA')}">
+													<p:commandLink onclick="PF('tarifaRestel').show()"
+														styleClass="menuPanel-content">
+														<li role="menuitem"><i
+															class="fas fa-money-bill-transfer"></i>Conversion Tarifas
+															Netas USD</li>
+													</p:commandLink>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="#{datosManaged.acceso('MENU_CONFIGURACION')}">
+													<p:commandLink action="#{datosManaged.configuracion}"
+														ajax="true" update="@form" styleClass="menuPanel-content">
+														<li role="menuitem"><i
+															class="fas fa-money-bill-transfer"></i> Ajustes de
+															Agencia</li>
+													</p:commandLink>
+												</h:panelGroup>
+												<p:commandLink onclick="PF('tipoCambio').show()"
+													styleClass="menuPanel-content">
+													<li role="menuitem"><i
+														class="fas fa-circle-dollar-to-slot"></i>Tipo de Cambio</li>
+												</p:commandLink>
+												<h:panelGroup
+													rendered="#{datosManaged.acceso('MENU_DESARROLLO')}">
+													<p:commandLink onclick="PF('sesionesActivas').show()"
+														styleClass="menuPanel-content">
+														<li role="menuitem"><i class="fas fa-users-rectangle"></i>
+															Sesiones</li>
+													</p:commandLink>
+												</h:panelGroup>
+												<h:panelGroup
+													rendered="#{datosManaged.acceso('TOOL_EDIT_DESTINO')}">
+													<p:commandLink
+														actionListener="#{datosManaged.recargarDatosCache}"
+														ajax="true" update="@form" styleClass="menuPanel-content">
+														<li role="menuitem"><i
+															class="fas fa-money-bill-transfer"></i>Recargar Cache</li>
+													</p:commandLink>
+												</h:panelGroup>
+												<li role="menuitem" class="item-sesion"
+													onclick="document.getElementById('formCerrarSesion:btnCerrarSesion').click();">
+													<i class="fas fa-sign-out-alt"></i> Cerrar sesión
+												</li>
+											</ul>
+										</h:panelGroup>
+										<script>
+										function mostrarDialogoConAjax() {
+											// Muestra el diálogo
+											PF('dialogNovedades').show();
+
+											// Llama al método del Bean con PrimeFaces.ab()
+											PrimeFaces.ab({
+												source: 'improveId3', // cualquier id único del botón
+												process: '@this',
+												update: '', // opcional si necesitas actualizar algo
+												oncomplete: function(xhr, status, args) {
+													// algo después si lo deseas
+												}
+											});
+										}
+										  //<![CDATA[
+const btnToggle = document.getElementById('btnToggleMenu');
+const menu = document.getElementById('menuPanel');
+const arrowIcon = document.getElementById('arrowIcon');
+function toggleNavbar() {
+    const menu = document.querySelector('.collapsible-menu');
+    if (menu) {
+      menu.classList.toggle('is-active');
+
+    }
+  }
+btnToggle.addEventListener('click', () => {
+  const isShown = menu.classList.toggle('show'); // toggle clase .show
+
+  menu.setAttribute('aria-hidden', !isShown);
+  btnToggle.setAttribute('aria-expanded', isShown);
+
+  if (isShown) {
+    arrowIcon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+  } else {
+    arrowIcon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+  }
+});
+
+// Cerrar menú si se hace click fuera del botón y el menú
+document.addEventListener('click', function (event) {
+  if (!menu.classList.contains('show')) {
+    return; // si menú ya oculto, no hace nada
+  }
+  
+  if (!menu.contains(event.target) && !btnToggle.contains(event.target)) {
+    menu.classList.remove('show');
+    menu.setAttribute('aria-hidden', 'true');
+    btnToggle.setAttribute('aria-expanded', 'false');
+    arrowIcon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+  }
+});
+										  //]]>
+										  </script>
+										<h:form id="formCerrarSesion" styleClass="hidden-form">
+											<h:commandButton id="btnCerrarSesion"
+												styleClass="hidden-command"
+												action="#{datosManaged.closeSession}" ajax="false" />
+										</h:form>
+									</h:panelGrid>
+								</h:form>
+							</div>
+						</p:toolbarGroup>
+					</p:toolbar>
+					<div id="logo">
+						<h:panelGroup style="vertical-align: middle;" rendered="false">
+							<h:graphicImage url="/image/banner-hoteles.jpg"></h:graphicImage>
+						</h:panelGroup>
+					</div>
+					<!-- Dialog de sesiones Activas -->
+					<p:dialog styleClass="dialogSesion" header="Sesiones Activas"
+						widgetVar="sesionesActivas" modal="false" showEffect="fade"
+						hideEffect="fade" resizable="false" position="center">
+						<p:outputPanel id="sessionId">
+							<p:dataTable columnClasses="columnAlignTop,columnAlignTop"
+								value="#{datosManaged.sessionList}" var="match"
+								style="width:450px;">
+								<p:column sortBy="#{match.agency}" style="width:40px;">
+									<h:outputText value="#{match.agency}" />
+								</p:column>
+								<p:column sortBy="#{match.name}">
+									<h:outputText value="#{match.name}" />
+								</p:column>
+								<p:column style="width:45px;">
+									<h:outputText value="#{match.detail}" />
+								</p:column>
+								<p:column sortBy="#{match.seconds}" style="width:60px;">
+									<h:outputText value="#{match.seconds} seg." />
+								</p:column>
+							</p:dataTable>
+						</p:outputPanel>
+					</p:dialog>
+					<!-- Dialog Consulta de tipo de Cambio -->
+					<p:dialog styleClass="dialogTC" header="Tipo de cambio"
+						widgetVar="tipoCambio" modal="false" showEffect="fade"
+						hideEffect="fade" resizable="false">
+						<p:outputPanel>
+							<h:panelGrid columns="3"
+								style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;"
+								id="panelTC">
+								<h:panelGroup style="width: 100%;">
+									<h:outputText value="$ 1 " style="font-size: 14px;" />
+									<h:outputText value="USD " style="font-size: 10px;" />
+								</h:panelGroup>
+								<h:outputText value=" = " style="font-size: 14px;" />
+								<h:panelGroup style="width: 100%;">
+									<h:outputText value="$ #{datosManaged.tipoCambio} "
+										style="font-size: 14px;" />
+									<h:outputText value="MXN " style="font-size: 10px;" />
+								</h:panelGroup>
+							</h:panelGrid>
+
+						</p:outputPanel>
+					</p:dialog>
+					<!-- Dialog Conversor Tarigas Netas -->
+					<p:dialog styleClass="overlayDialog"
+						header="Conversor Tarifa Neta USD" widgetVar="tarifaRestel"
+						modal="false" showEffect="fade" hideEffect="fade"
+						resizable="false">
+						<p:outputPanel>
+							<h:panelGrid columns="2"
+								style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;"
+								id="panelTarifaRestel">
+								<h:outputText value="Tarifa Neta USD:" />
+								<p:inputNumber
+									onclick="this.setSelectionRange(0, this.value.length)"
+									value="#{datosManaged.tarifaNetaRestel}" />
+
+								<h:outputText value="Tipo de cambio:" />
+								<p:inputText
+									onclick="this.setSelectionRange(0, this.value.length)"
+									value="#{datosManaged.tipoCambioConversor}" />
+
+								<h:outputText value="" />
+								<p:commandButton value="Calcula"
+									action="#{datosManaged.convierteTarifaRestel}" ajax="true"
+									update="tarifaCalculoRs" />
+								<p:spacer />
+								<p:spacer />
+								<h:outputText value="Tarifa Publica MXN:" />
+								<h:outputText id="tarifaCalculoRs" style="font-size: 18px;"
+									value=" $ #{datosManaged.tarifaCalculo}" />
+							</h:panelGrid>
+						</p:outputPanel>
+					</p:dialog>
+					<p:dialog id="dialogNovedades"
+						style="height:300px !important;width:700px;top:30px;"
+						header="Nuevas Funcionalidades" showEffect="fade" modal="false"
+						position="center" hideEffect="fade" widgetVar="dialogNovedades"
+						resizable="true">
+						<p:outputPanel
+							style="height:500px !important;width:680px !important">
+							<p:autoUpdate />
+							<ui:include src="../../../novedadespage.xhtml" />
+						</p:outputPanel>
+					</p:dialog>
+				</h:panelGroup>
+			</h:panelGroup>
+			<div id="content" class="contentClass">
+				<ui:insert name="content">
+					<span>Página en construcción</span>
+				</ui:insert>
+			</div>
+
+		</div>
+		<div id="footer">
+			<!-- barra de colores decorativa -->
+			<div class="footer-bar">
+				<div class="footer-lines">
+					<div class="line blue"></div>
+					<div class="line pink"></div>
+					<div class="line red"></div>
+					<div class="line mint"></div>
+					<div class="line teal"></div>
+				</div>
+			</div>
+
+			<!-- formulario de cierre de sesión -->
+			<h:form id="formExpired">
+				<p:idleMonitor id="idleMon"
+					onidle="PF('sessionTimeOutDialog').show();" timeout="1800000" />
+				<p:dialog header="#{msg['error.sessionTimeOut.header']}"
+					widgetVar="sessionTimeOutDialog" modal="true" fixedCenter="true"
+					closable="false" width="400" visible="false">
+					<h:outputText value="#{msg['error.sessionTimeOut.text']}" />
+					<p:commandButton value="#{msg['error.sessionTimeOut.button']}"
+						ajax="false" action="#{datosManaged.closeSession}" />
+				</p:dialog>
+			</h:form>
+
+			<!-- contenido del footer -->
+			<div class="footer-content">
+				<div class="footer-logo">
+					<h:graphicImage styleClass="logo-footer"
+						value="/image/logo_new1.png" />
+				</div>
+				<div class="footer-address">
+					<h:outputText escape="false" value="" />
+				</div>
+
+			</div>
+
+			<!-- footer legal al fondo -->
+			<div class="footer-legal">
+				<h:outputText
+					value="© CONTRAVEL. 2025 | Todos los derechos reservados." />
+			</div>
+		</div>
+	</h:body>
+</f:view>
+</html>

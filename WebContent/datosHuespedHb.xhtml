@@ -1,0 +1,242 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:pe="http://primefaces.org/ui/extensions">
+      
+<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+
+<ui:define name="contenido_cabecera">
+	<title> Datos Huesped</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<link href="./styles/global.css" rel="stylesheet" type="text/css"/>
+	<link href="./styles/datosHuesped.css" rel="stylesheet" type="text/css"/>
+	
+	<script>
+		function hotelSeleccionadado(valor){
+			document.getElementById("formHoteles:idHotel").value=valor;
+			//alert(nombre);
+		}
+		var selectedRadioButton;
+		
+		function uncheckRadioButtons(radioButton) {
+			
+			   if (selectedRadioButton != null) {
+			      selectedRadioButton.checked = false;
+			   }
+
+			   selectedRadioButton = radioButton;
+			   selectedRadioButton.checked = true;
+			}
+	</script>
+
+</ui:define>
+
+ <ui:define name="content">
+			
+			<h:form id="formHoteles">
+			
+			<h:inputHidden id="idHotel"  value="#{respuestaHoteles.idHotel}"/>
+				
+				<p:steps activeIndex="2" readonly="false">
+				    <p:menuitem value="Selección Hotel"  onclick="PrimeFaces.ab({s:'formHoteles:btnBack'});return false;"/>
+				    <p:menuitem value="Selección Habitación" action="#{datosHuespedHbeds.regresar}"/>
+				    <p:menuitem value="Huéspedes" />
+				    <p:menuitem value="Confirmación" />
+				</p:steps>
+				
+			  <h:panelGrid id="panelGeneral" styleClass="panelGeneral" columnClasses="columnFiltros, columnInformacion">
+					 
+					<h:panelGrid style="width: 210px;margin-right: 15px;">
+						<h:panelGrid styleClass="izqPanel buttonsMenuIzq">
+							<p:commandButton  value="Lista de hoteles" action="#{datosManaged.regresar}"/>
+							<p:commandButton value="Nueva Busqueda" ajax="false" action="#{busquedaHotel.newSession}"/>
+						</h:panelGrid>
+						<br/>
+						<h:panelGrid styleClass="izqPanel">
+							<h:panelGrid style="font-size: 14px;text-align: center;width: 100%;" cellpadding="0" cellspacing="0">
+								<h:outputText value="Datos reserva" styleClass="div_text_shadow" style="font-size: 15px;font-weight: bold;color:#323232;"/>
+							</h:panelGrid>
+							<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+							<h:panelGrid columns="2" style="width: 100%;text-align: left;" cellpadding="0" cellspacing="0" columnClasses="columnDatosBusq">
+								<h:outputText styleClass="textoSelectHoteles" value="Total:" />
+								<h:panelGroup>
+									<h:outputText styleClass="textoSelect3" style="color:#841122;font-weight: bold;font-size: 14px;" value="#{datosHuespedHbeds.dataHotel.precioTotalMx}"><f:convertNumber minFractionDigits="2" pattern="$ ###,###.##"/></h:outputText>
+									<h:outputText styleClass="textoSelect3" style="color:#841122;font-weight: bold;font-size: 11px;" value="MXN"/>
+								</h:panelGroup>
+								<h:outputText styleClass="textoSelectHoteles" value="" />
+								<h:panelGroup rendered="#{huespedesHbeds.hotelSelect.moneda ne 'MXN'}">
+									<h:outputText styleClass="textoSelect3" style="color:#841122;font-size: 13px;" value="#{datosHuespedHbeds.dataHotel.precioTotal}"><f:convertNumber minFractionDigits="2" pattern="$ ###,###.##"/></h:outputText>
+									<h:outputText styleClass="textoSelect3" style="color:#841122;font-weight: bold;font-size: 11px;" value="#{datosHuespedHbeds.dataHotel.moneda eq 'DO'? 'USD': datosHuespedHbeds.dataHotel.moneda}"/>
+								</h:panelGroup>
+								<br/>
+							</h:panelGrid>
+							<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+							<h:panelGrid columns="2" style="width: 100%;text-align: left;" cellpadding="0" cellspacing="0" columnClasses="columnDatosBusq">
+								<h:outputText styleClass="textoSelectHoteles" value="Hotel:" /><h:outputText styleClass="textoSelect3" value="#{datosHuespedHbeds.dataHotel.name}"/>
+								<h:outputText styleClass="textoSelectHoteles" value="Destino:" /><h:outputText styleClass="textoSelect3" value="#{datosHuespedHbeds.dataHotel.cityName}"/>
+								<h:outputText styleClass="textoSelectHoteles" value="Entrada:" /><h:outputText styleClass="textoSelect3" value="#{datosHuespedHbeds.dataSearch.fechaEntrada}" />
+								<h:outputText styleClass="textoSelectHoteles" value="Salida:"/> <h:outputText styleClass="textoSelect3" value="#{datosHuespedHbeds.dataSearch.fechaSalida}"/>
+								<h:outputText styleClass="textoSelectHoteles" value=""/><h:outputText styleClass="textoSelect3" value="#{datosHuespedHbeds.dataSearch.numNomches} #{datosHuespedHbeds.dataSearch.numNomches > 1 ? 'Noches':'Noche'}"/>
+								<h:outputText styleClass="textoSelectHoteles" value=""/><h:outputText styleClass="textoSelect3" value="#{datosHuespedHbeds.dataSearch.numCuartos} #{datosHuespedHbeds.dataSearch.numCuartos > 1 ? 'Cuartos':'Cuarto'}"/>
+								<h:outputText styleClass="textoSelectHoteles" value="Limite de pago:"/> <h:outputText style="color:#841122;" styleClass="textoSelect3" value="#{validaDatosHbeds.politicaBeanPrim.fechaLimite}"/>
+							</h:panelGrid>
+						</h:panelGrid>
+					</h:panelGrid>
+						
+					<h:panelGrid>
+						<p:panelGrid styleClass="noBorder menuProgreso menuPaso3">
+							<p:row>
+				        		<p:column style="width:190px;">
+				        			<h:outputText value="Selección Hotel"/>
+				        		</p:column>
+				        		<p:column style="width:180px;">
+				        			<h:outputText value="Selección Habitación" />
+				        		</p:column>
+				        		<p:column>
+				        			<h:outputText value="Huéspedes" />
+				        		</p:column>
+				        		<p:column>
+				        			<h:outputText value="Confirmación" />
+				        		</p:column>
+				        	</p:row>
+					    </p:panelGrid>
+					
+						<h:panelGrid id="panelDetallesInformation" styleClass="panelDetallesInformation">
+							<h2>
+								<!-- span style="color: #FF8C00;text-shadow: black 0.1em 0.1em 0.2em;">Datos Pasajero</span-->
+							<span>Datos Agencia</span>
+							</h2>
+								<p:panelGrid style="width:655px; margin:auto;margin-bottom:20px;font-weight: bold;" styleClass="panelInformation">
+									<p:row rendered="#{datosHuespedHbeds.politicaBeanPrim.entraEnGastos}">
+										<p:column style="height:10px;padding-bottom: 5px;text-align:center;color:red;">
+											<h:outputText value="Esta reservación será pagada con su crédito" style="font-size: 12px;font-weight: bold;"/>
+										</p:column>
+									</p:row>
+									<p:row>
+										<p:column style="height:30px;padding-bottom: 10px;">
+											<h:outputText value="Correo de confirmación * " style="font-size: 12px;"/>
+											<p:inputText style="width:400px;"  value="#{datosHuespedHbeds.emailAgencia}" />
+										</p:column>
+										<p:column style="text-align: center;height:30px;width:150px;padding-bottom: 10px;" rendered="#{datosHuespedHbeds.credito.cantidad > 0}">
+											<h:outputText value="Credito disponible " style="font-size: 12px;font-weight: bold;"/>
+											<h:outputText value="#{datosHuespedHbeds.credito.cantidadStr} MXN" style="color:#088A08;" />
+										</p:column>
+									</p:row>
+								</p:panelGrid>
+								
+								<h2>
+								<!-- span style="color: #FF8C00;text-shadow: black 0.1em 0.1em 0.2em;">Datos Pasajero</span-->
+								<span>Datos Huesped</span>
+								</h2>
+								<p:panelGrid style="width:655px; margin:auto;font-weight: bold;">
+									<p:row>
+										<p:column style="text-align: center;height:30px;">
+											<h:outputText styleClass="title_text_shadow" value="Datos Titular"/>
+										</p:column>
+									</p:row>
+									<p:row>
+										<p:column>
+											<p:panelGrid style="width:100%;" styleClass="noBorder">
+												<p:row>
+													<p:column>
+														<h:outputText value="" style="font-size: 12px;"/>
+													</p:column>
+													<p:column>
+														<h:outputText value="Correo electrónico" style="font-size: 12px;"/>
+														<p:inputText style="width:95%" value="#{datosHuespedHbeds.email}" />
+													</p:column>
+													<p:column>
+														<h:outputText value="Telefono" style="font-size: 12px;"/>
+														<p:inputText style="width:95%" value="#{datosHuespedHbeds.telefono}" />
+													</p:column>
+												</p:row>
+											</p:panelGrid>
+										</p:column>
+									</p:row>
+								</p:panelGrid>
+							 	
+								<h:dataTable value="#{datosHuespedHbeds.cuartoHuesped}" var="cuartos" style="width:660px;margin:auto;">
+									<h:column>
+										<p:panelGrid style="width:100%;">
+											<p:row>
+												<p:column colspan="2" style="text-align: center;height:30px;">
+													<h:outputText styleClass="title_text_shadow" value="#{cuartos.nombre}" escape="false" style="font-size: 14px;"/>
+												</p:column>
+											</p:row>
+											<p:row style="width:100%;">
+												<p:column style="width:100%;">
+													<h:dataTable value="#{cuartos.huespedes}" var="huesped" style="width:100%;">
+															<h:column>
+																<h:outputText value="#{huesped.tipo.desc}" style="font-size: 12px;"/>
+															</h:column>
+															<h:column>
+																<h:outputText value="Nombre(s)" style="font-size: 12px;" />
+																<p:inputText style="width:95%"  value="#{huesped.nombres}" autocomplete="off" />
+															</h:column>
+															<h:column>
+																<h:outputText value="Apellidos" style="font-size: 12px;"/>
+																<p:inputText style="width:95%"  value="#{huesped.apellidos}" autocomplete="off" />
+															</h:column>
+															<h:column>
+																<h:panelGrid>
+																	<h:outputText value="Edad" style="font-size: 12px;" rendered="#{huesped.tipo.desc ne 'ADULTO'}"/>
+																	<h:outputText value="#{huesped.edad}" rendered="#{huesped.tipo.desc ne 'ADULTO'}"/>
+																	<p:selectOneMenu id="edad" value="#{huesped.edad}" panelStyleClass="selectMenu" style="width:50px;" rendered="false" >
+																		<f:selectItems value="#{datosHuespedHbeds.edades}"/>
+																	</p:selectOneMenu>
+																</h:panelGrid>
+																<h:panelGrid>
+																	<h:outputText value="Titular" style="font-size: 12px;" rendered="#{huesped.tipo.desc eq 'ADULTO'}"/>
+																	<h:selectOneRadio onclick="uncheckRadioButtons(this);" value="#{huesped.titular}" rendered="#{huesped.tipo.desc eq 'ADULTO'}">
+																		<f:selectItem itemValue="true" />
+																	</h:selectOneRadio>
+																</h:panelGrid>
+															</h:column>
+													</h:dataTable>
+												</p:column>
+											</p:row>
+										</p:panelGrid>
+									</h:column>
+								
+								</h:dataTable>
+								
+								<h:panelGrid style="width:650px;font-size:12px;margin: auto;" cellpadding="1" cellspacing="1" columns="1">
+									<p:messages id="messages" showDetail="true" autoUpdate="true" closable="true" />
+							 		<p:toolbar styleClass="styleSimpleBar">
+										<p:toolbarGroup align="left">
+											<p:commandButton value="REGRESAR" action="#{datosHuespedHbeds.regresar}" onstart="PF('blockUI').block()" oncomplete="PF('blockUI').unblock()"/>
+							 			</p:toolbarGroup>
+							 			<p:toolbarGroup align="right">
+							 					<p:commandButton value="RESERVAR" action="#{datosHuespedHbeds.creaReservacion}" onstart="PF('blockUI').block()" oncomplete="PF('blockUI').unblock()"/>
+							 			</p:toolbarGroup>
+							 		</p:toolbar>
+								</h:panelGrid>
+								<p:accordionPanel style="font-size: 12px;width:750px;" activeIndex="0">
+									<p:tab title="Aviso de privacidad">
+										<h:panelGrid columns="2" cellpadding="10">
+											<p>En cumplimiento con lo establecido por la Ley Federal de Protección de Datos Personales en Posesión de Particulares, CONSOTRAVEL S.A.P.I de C.V buscará que el tratamiento de sus datos personales o sensibles, entendidos todos aquellos datos que puedan identificarle, tal como su nombre y apellido, número de teléfono, dirección postal y de correo electrónico, la información sobre su tarjeta de crédito etc;  (“Datos”), se recaben con la única finalidad de garantizar y pagar los servicios solicitados por su representada, por lo que serán tratados bajo estrictas medidas de seguridad, garantizando su confidencialidad.
+											</p>
+										</h:panelGrid>
+									</p:tab>
+								</p:accordionPanel>
+						</h:panelGrid>
+					</h:panelGrid>
+			    </h:panelGrid>
+			</h:form>
+			<pe:blockUI  id="blockUI" widgetVar="blockUI" style="border-radius:15px;padding:14px">
+				<h:panelGrid columns="1">
+					<h:panelGrid style="text-align: center;margin-bottom: 20px;padding: 40px 20px;" >
+						<h:graphicImage rendered="false" value="image/cargandoH.gif"  style="margin-right: 12px; vertical-align: middle;"/>
+						<h:graphicImage value="/image/img_contravel_animation2.gif"  style="vertical-align: middle;"/>
+						<br/>
+						<h:outputText styleClass="glow" value="Procesando..." style="white-space: nowrap;font-size: 25px;"/>
+					</h:panelGrid>
+				</h:panelGrid>
+			</pe:blockUI>
+	</ui:define>
+</ui:composition>
+</html>

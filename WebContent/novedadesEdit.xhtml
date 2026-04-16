@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+      
+	<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+	
+		<ui:define name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+			<link href="./styles/novedad.css" rel="stylesheet" type="text/css"/>
+			<h:outputScript library="js" name="calendar_es.js" />
+			
+			<title>Novedades</title>
+		</ui:define>
+		<ui:define name="content">
+			<h:form id="formNovedad">
+				<p:growl id="msgs" showDetail="true" autoUpdate="true"/>
+				<h:panelGrid columns="2" columnClasses="alignTop,alignTop" rendered="#{datosManaged.acceso('TOOL_NOVEDADES')}">
+					<h:panelGrid>
+						<h:panelGrid columns="2" styleClass="marcoGlobales">
+							<h:outputText value="CVE NOVEDAD"/>
+							<p:inputText value="#{novedadesManaged.cveNovedad}" />
+							
+							<h:outputText value="VIGENCIA"/>
+							<p:calendar size="12" value="#{novedadesManaged.fechaVigencia}" locale="es" navigator="true" pattern="dd-MMM-yyyy" />
+							
+							<h:outputText value="FECHA PUBLICACION"/>
+							<p:calendar size="12" value="#{novedadesManaged.newItemDate}" locale="es" navigator="true" pattern="dd-MMM-yyyy" />
+							
+						</h:panelGrid>
+						<h:panelGrid id="panelNovedadesId" styleClass="marcoItems">
+							
+							<h:panelGroup>
+								<p:selectOneMenu value="#{novedadesManaged.tipoItem}" id="tipoMenu">
+									<f:selectItems value="#{novedadesManaged.tiposItem}" var="tipoIt" itemLabel="#{tipoIt}" itemValue="#{tipoIt}" />
+								</p:selectOneMenu>
+								
+								<p:commandButton value="B" style="font-style: bold;" />
+								<p:commandButton value="I" style="font-style: italic;" />
+								<p:colorPicker />
+							</h:panelGroup>
+							<p:inputTextarea id="txtDescField" rows="2" cols="50" value="#{novedadesManaged.descripcion}" />
+								
+							<p:commandButton value="Agregar" update="novedadesUI" actionListener="#{novedadesManaged.addItemsDesc}" />
+							
+							<br/>
+							<h:outputText value="IMAGEN"/>
+							<p:fileUpload fileUploadListener="#{novedadesManaged.addNewItemFile}" mode="advanced" dragDropSupport="true"
+					                          update="novedadesUI" sizeLimit="15000000" allowTypes="/(\.|\/)(jpe?g|gif|png)$/" />
+							
+						</h:panelGrid>
+						<h:panelGrid styleClass="marcoItems" columns="2">
+							<p:commandButton value="Recargar" update="novedadesUI" actionListener="#{novedadesManaged.cargaNovedades}" />
+							<p:commandButton value="Guardar" update="novedadesUI" actionListener="#{novedadesManaged.saveItems}" />
+						</h:panelGrid>
+						
+						<p:selectOneMenu panelStyleClass="selectMenu" style="width:70px;" value="#{novedadesManaged.numHabitaciones}">
+							<f:selectItem itemLabel="1" itemValue="1" />
+							<f:selectItem itemLabel="2" itemValue="2" />
+							<f:selectItem itemLabel="3" itemValue="3" />
+							<f:selectItem itemLabel="4" itemValue="4" />
+							<f:selectItem itemLabel="5" itemValue="5" />
+							<p:ajax  update="pasajerosPanel" listener="#{novedadesManaged.actualizaPasajeros}"/>
+						</p:selectOneMenu>
+						
+						<h:panelGrid id="pasajerosPanel" >
+							<h:dataTable value="#{novedadesManaged.rooms}" var="room">
+								<h:column>
+									<p:selectOneMenu panelStyleClass="selectMenu" style="width:70px;" value="#{room.adults}">
+										<f:selectItem itemLabel="1" itemValue="1" />
+										<f:selectItem itemLabel="2" itemValue="2" />
+										<f:selectItem itemLabel="3" itemValue="3" />
+										<p:ajax listener="#{novedadesManaged.actualizaPasajeros}"/>
+									</p:selectOneMenu>
+								</h:column>
+								<h:column>
+									<p:selectOneMenu panelStyleClass="selectMenu" style="width:70px;" value="#{room.children}">
+										<f:selectItem itemLabel="0" itemValue="0" />
+										<f:selectItem itemLabel="1" itemValue="1" />
+										<f:selectItem itemLabel="2" itemValue="2" />
+										<f:selectItem itemLabel="3" itemValue="3" />
+										<p:ajax  update="menuAges" listener="#{novedadesManaged.actualizaChild(room)}"/>
+									</p:selectOneMenu>
+								</h:column>
+								<h:column>
+									<h:panelGrid id="menuAges">
+										<ui:repeat value="#{room.ages}" var="ages">
+										
+											<p:selectOneMenu panelStyleClass="selectMenu" style="width:70px;" value="#{ages}">
+												<f:selectItem itemLabel="0" itemValue="0" />
+												<f:selectItem itemLabel="1" itemValue="1" />
+												<f:selectItem itemLabel="2" itemValue="2" />
+												<f:selectItem itemLabel="3" itemValue="3" />
+											</p:selectOneMenu>
+											
+										</ui:repeat>
+										
+									</h:panelGrid>
+								</h:column>
+							</h:dataTable>
+							<h:outputText value="#{novedadesManaged.numHabitaciones}"/>
+						</h:panelGrid>
+						
+					</h:panelGrid>
+					<h:panelGrid style="font-family: 'Helvetica Neue',Helvetica,Arial,sans-serif;color: #333333;font-size: 14px;">
+						
+						<h:dataTable value="#{novedadesManaged.novedades}" var="novedad" id="novedadesUI">
+							<h:column>
+								<h:panelGrid rendered="#{novedad.tipoDato.name eq 'FECHA' }" style="width: 100%;padding-top: 10px;">
+									<hr style="border:0px;border-top: 1px solid #939393;"/>
+									<h:outputText value="#{novedad.fchPublicacionStr}" style="font-size: 12px;width: 100%;color:#79828B; text-align: left;font-family: CustomSansSerif,'Lucida Grande',Arial,sans-serif;"/>
+									<br/>
+								</h:panelGrid>
+								<h:panelGrid style="width: 100%; text-align: center;margin-bottom: 10px;" rendered="#{novedad.tipoDato.name eq 'TITULO' }">
+									<h:outputText value="#{novedad.descripcion}" style="font-size: 20px;width: 100%;text-align: left;font-weight: bold;" />
+								</h:panelGrid>
+								<h:panelGroup rendered="#{novedad.tipoDato.name eq 'DESCRIPCION'}">
+									<h:outputText  value="#{novedad.descripcion}" escape="false" />
+									<br/>
+									<br/>
+								</h:panelGroup>
+								<h:panelGrid style="width: 100%; text-align: center;" rendered="#{novedad.tipoDato.name eq 'IMAGEN'}">
+									<p:graphicImage value="#{photoStreamer.fileContent}" style="cursor: pointer;vertical-align: middle;max-width:600px;">
+										<f:param id="photo_id" name="photo_id" value="#{novedad.idNovedad}" />
+									</p:graphicImage>
+								</h:panelGrid>
+							</h:column>
+						</h:dataTable>
+					</h:panelGrid>
+				</h:panelGrid>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

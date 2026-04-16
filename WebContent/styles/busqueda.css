@@ -1,0 +1,729 @@
+
+/** pantalla busqueda*/
+
+
+.menu {
+	
+    /*float: left;*/
+}
+
+.main {
+	/*width:100%;*/
+    /*float: left;*/
+}
+
+.column1Pax{
+	text-align: center;
+	color: #4c4c4c;
+}
+
+.column2Pax{
+	text-align: center;
+	font-size: 12px !important;
+	color: #4c4c4c;
+}
+
+.column3Pax{
+	text-align: center;
+	font-size: 12px !important;
+	color: #4c4c4c;
+}
+
+.avisosMessage{
+	display: none;
+}
+/*
+#formBusqueda\:listaAd, #formBusqueda\:listaAd2,  #formBusqueda\:listaAd3,  #formBusqueda\:listaAd4, #formBusqueda\:listaAd5{
+	text-align: left;
+    font-size: 12px !important;
+}
+
+#formBusqueda\:listaAd_panel, #formBusqueda\:listaAd2_panel, #formBusqueda\:listaAd3_panel, #formBusqueda\:listaAd4_panel
+ {
+    font-size: 12px !important;
+}
+
+#formBusqueda\:ciudades_panel{
+	width: 320px !important;
+}
+*/
+
+
+
+.textoDistancia {
+	font-family: NeoSansRegular,Arial, Helvetica, sans-serif;
+	font-weight: normal;
+	font-size: 12px;
+	letter-spacing:0.02em;
+	padding-left:5px;
+	color: #3F4CA3;
+}
+
+.marcoInformacion{
+	/**background: linear-gradient(to bottom, #D7D7D7 0%, #F1F1F1 100%) repeat scroll 0 0 transparent;*/
+	/*background-image: url("../image/gray_lines.jpg");*/
+	background-repeat: no-repeat;
+	/**min-width: 900px;
+	max-width: 1280px;
+	border: 2px solid #FF8C00;
+	border-radius: 10px 10px 10px 10px;
+	box-shadow: 0 0 10px -5px #333333;*/
+	text-align: left;
+}
+
+.marcoPassengers{
+	/*background: url('../image/BusqFondoCenter.png') repeat-y scroll left bottom transparent;*/
+	width: 100%;
+
+}
+
+.estiloBusqueda{
+	background-repeat: no-repeat;
+	color: black;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 13px;
+	font-weight: bold;
+	padding: 10px 10px 0px 30px;
+	margin: auto;
+}
+
+.cajadebusqueda{
+ /* background: #ce5c00; *//* Color de fondo para navegadores que no soportan CSS3 */
+ border-radius: 30px; /* Borde redondeado */
+ /*width:550px;*/
+ margin: auto;
+}
+
+.cajadebusqueda-flat{
+	/* background: #ff8429; */
+	background-color: rgba(255, 123, 43, 0.8);
+	border: 0px;
+ 	margin: auto;
+}
+
+.gmapClass{
+	height:400px;
+	width:100%;
+	min-width: 400px;
+	border-radius: 30px;
+}
+
+@media only screen and (min-width: 1100px) {
+	.gmapClass {
+	  width: 100%;
+	  min-width: 800px;
+	}
+}
+
+.marcoBusqFondo{
+	/*background: url('../image/BusqFondoTop.png') ;*/
+	
+	background-repeat: no-repeat;
+	padding: 60px 50px 10px 60px;
+	color: black;
+	font-variant: small-caps;
+	font-family: Arial,Helvetica,sans-serif;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.marcoBusqFondoLow{
+	/*background: url('../image/BusqFondoBottom.png') ;*/
+	background-repeat: no-repeat;
+	padding-top:0px;
+	width: 100%;
+	height: 47px;
+}
+
+.imgGlobalizer{
+	width: 100%;
+	vertical-align:top;
+	text-align: right;
+	padding-right: 100px;
+	padding-bottom: 20px;
+}
+
+/*fin pantalla busqueda*/
+
+
+
+
+.resCol1{
+	vertical-align: top;
+	width: 140px;
+}
+.resColInfo{
+	width:100%;
+	vertical-align: top;
+	
+}
+.resCol2{
+	/*border:1px solid;*/
+	text-align: center;
+	font-size: 14px;
+}
+.resCol3{
+	width: 100px;
+	border:1px solid
+}
+
+.resRegimen{
+	vertical-align: top;
+	width: 100%;
+	border:1px solid #6448EE;
+	text-align: center;
+	border-radius: 5px;
+	-moz-border-radius: 5px;
+	-webkit-border-radius: 5px;
+}
+
+.textoPrecio{
+	font-size: 20px;
+	font-weight:bold;
+	color: #841122;
+}
+
+.leyendaPrecio{
+	font-size: 14px;
+	font-weight:bold;
+	color: #841122;
+    font-variant: small-caps;
+}
+
+
+
+.precioGl{
+	text-align: right;
+
+}
+
+.columnInfoHotelImg{
+	vertical-align: top;
+	padding-top: 15px;
+	width: 300px;
+}
+
+.columnInfoHotel{
+	vertical-align: top;
+	padding-top: 10px;
+}
+
+
+.columnPrecio{
+	text-align: center;
+	vertical-align: top;
+	float:right;
+}
+
+
+
+.listaHoteles{
+	width:100%;
+	margin-left: auto;
+	margin-right: auto;
+	
+}
+
+.linkSelect{
+	text-decoration:none;
+	vertical-align: middle;
+	margin-left: 10px;
+	margin:1px;
+}
+
+
+.buscarBtn
+{
+	background: #0B92E6; /* Color de fondo del bot�n de busqueda en navegadores que no soportan CSS3 */
+	background-image: -moz-linear-gradient(#0082E6, #05B6EC); /* Gradiente de fondo en Firefox */
+	background-image: -webkit-gradient(linear,left bottom,left top,color-stop(0, #0082E6),color-stop(1, #05B6EC)); /* Gradeinte de fondo en Chrome y Safari */
+	-moz-border-radius: 3px 8px 8px 3px; /* Borde redondeado en Firefox */
+	border-radius: 3px 8px 8px 3px; /* Borde redondeado */
+	border-width: 1px; /* Ancho del borde */
+	border-style: solid; /* Estilo del borde */
+	border-color: #1164E8 #3072DC #0096C4; /* Colores del borde */ 
+	-moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.3) inset; /* Sombra interior en Firefox */
+	-webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.3) inset; /* Sombra interior en Chrome y Safari */
+	box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.3) inset; /* Sombra interior */
+	height: 35px; /* Altura del bot�n */
+	margin: 0 0 0 10px;
+	padding: 0;
+	width: 100px; /* Ancho del bot�n */
+	cursor: pointer;
+	font: bold 14px Arial, Helvetica; /* Fuente de la letra */
+	color: #23441e; /* Color del texto */
+	text-shadow: 0 1px 0 rgba(255,255,255,0.5); /* Sombra del texto */
+}
+.buscarBtn:hover , .buscarBtnBack:hover
+{
+	background: #4297E6; /* Color al pasar el mouse del bot�n en navegadores que no soportan CSS3 */
+	background-image: -moz-linear-gradient(#05B6EC, #0082E6); /* Color del bot�n al pasar el mouse en Firefox  */ 
+	background-image: -webkit-gradient(linear,left bottom,left top,color-stop(0, #05B6EC),color-stop(1, #0082E6)); /* Color de fondo al pasar el mouse en Chrome y Safari */
+}
+.buscarBtn:active, .buscarBtnBack:active
+{
+	background: #60AEF7; /* Color del bot�n al presionar el mouse */
+	outline: none;
+	-moz-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) inset; /* Sombra del bot�n al hacer clic en Firefox */
+	-webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) inset; /* Sombra del bot�n al hacer clic en Chrome y Safari */
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) inset; /* Sombra del bot�n */
+}
+.buscarBtn::-moz-focus-inner, .buscarBtnBack::-moz-focus-inner
+{
+	border: 0;  /* Correcci�n de alineamiento en Firefox */
+}
+
+.buscarBtnBack
+{
+	background: #0B92E6; /* Color de fondo del bot�n de busqueda en navegadores que no soportan CSS3 */
+	background-image: -moz-linear-gradient(#0082E6, #05B6EC); /* Gradiente de fondo en Firefox */
+	background-image: -webkit-gradient(linear,left bottom,left top,color-stop(0, #0082E6),color-stop(1, #05B6EC)); /* Gradeinte de fondo en Chrome y Safari */
+	-moz-border-radius: 9px 3px 3px 9px; /* Borde redondeado en Firefox */
+	border-radius: 9px 3px 3px 9px; /* Borde redondeado */
+	border-width: 1px; /* Ancho del borde */
+	border-style: solid; /* Estilo del borde */
+	border-color: #1164E8 #3072DC #0096C4; /* Colores del borde */ 
+	-moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.3) inset; /* Sombra interior en Firefox */
+	-webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.3) inset; /* Sombra interior en Chrome y Safari */
+	box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.3) inset; /* Sombra interior */
+	height: 35px; /* Altura del bot�n */
+	margin: 0 0 0 10px;
+	padding: 0;
+	width: 100px; /* Ancho del bot�n */
+	cursor: pointer;
+	font: bold 14px Arial, Helvetica; /* Fuente de la letra */
+	color: #23441e; /* Color del texto */
+	text-shadow: 0 1px 0 rgba(255,255,255,0.5); /* Sombra del texto */
+}
+
+.field {
+    position: relative; /* For the icon positioning */
+}
+
+.field span {
+    /* Size and position */
+    left: 5px;
+    top: 1px;
+    position: absolute;
+    height: 16px;
+    width: 16px;
+}
+
+.fieldAcomp {
+    position: relative; /* For the icon positioning */
+}
+
+.fieldAcomp #iconSpan {
+    /* Size and position */
+    left: 5px;
+    top: 1px;
+    position: absolute;
+    height: 16px;
+    width: 16px;
+}
+
+.div_text_shadow
+{
+	color: rgba(0, 0, 0, 0.6);
+	font-size: 16px;
+	text-shadow: rgba(0, 0, 0, 0.2) 2px 6px 5px, rgba(255, 255, 255, 0.4) 0px -4px 30px;
+	font-style: italic;
+}
+
+
+.ui-datagrid-header{
+	padding: 0 10px !important;
+}
+
+.ui-widget-content .ui-datalist-content{
+    border: none;
+    background: transparent;
+    background-image: none;
+}
+
+/**@keyframes rotateImg {
+	from {transform: rotate(0deg);filter: opacity(0.1);}
+	to {transform: rotate(360deg);}
+}*/
+
+#buttonImproveArchId{
+	animation: rotateImg 2s 0s linear;
+	transform-origin: 50% 50%;
+}
+
+div[id='avisoCancel_container'] {
+    position:absolute;
+    top:40px;
+}
+
+/**estilo de carusel*/
+
+.ui-carousel{
+	
+	border:0px;
+	background: none;
+}
+
+
+.ui-carousel-header{
+	
+	/*background: linear-gradient( rgba(250, 250, 250, 0.4), rgba(250, 250, 250, 0.4) );*/
+	background:none !important;
+	font-size: 16px;
+	border: 0px;
+	
+}
+
+.classItemCarusel{
+	width:260px;
+	
+	/*color:white;*/
+	text-align:center;
+	/*text-shadow: 1px 0px 3px rgba(105, 109, 109, 1);*/
+	font-family: 'Ubuntu Regular','Open Sans','Lucida Grande',arial,helvetica,verdana,arial,sans-serif;
+	
+}
+
+.classItemCaruselName{
+	/*color:#FF6500;*/
+	color:white;
+	width:100%;height:20px;
+	/*margin:10px 5px; */
+	border-radius: 0px 0px 8px 8px;
+	text-align:center;
+	/*background: linear-gradient( rgba(201, 27, 47, 0.4), rgba(201, 27, 47, 1) );*/
+	/*background: linear-gradient( rgba(27, 48, 201, 0.4), rgb(24, 46, 109) );*/
+	background: linear-gradient( rgba(77, 80, 95, 0.4), rgb(41, 57, 103) );
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+	
+}
+
+.classItemCaruselFoot{
+	color:#FF6500;
+	width:100%;height:60px;
+	margin:0px;
+	
+	background: linear-gradient( rgba(201, 27, 47, 0.8), rgba(201, 27, 47, 0.7) );
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+	
+}
+
+.classItemCaruselPromo1{
+	width:100%;
+	height:30px;
+	margin:0px;
+	
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+}
+
+.classItemCaruselPromo2{
+	width:170px;
+	height:30px;
+	float: right;
+	background: linear-gradient( rgba(201, 27, 47, 1), rgba(201, 27, 47, 1) );
+	border-radius: 0px 5px 0px 30px;
+	text-align: center;
+	padding: 0 15px;
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+}
+
+.classItemCaruselPromo3{
+	width:100%;
+	height:60px;
+	/*background: #C91A2F;*/
+	background:#238DC3;
+	border-radius: 0px 0px 5px 5px;
+	text-align: center;
+	padding: 0;
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+}
+
+.columnClassCarusel{
+	box-shadow: -2px 3px 7px 1px rgba(0,0,0,0.75);
+	height:270px;
+	width:260px;
+	border-radius: 5px;
+	
+}
+
+.columnClassCaruselItems{
+	
+	height:100%;
+}
+
+
+.columnClassCarusel2{
+	/*box-shadow: -2px 3px 7px 1px rgba(0,0,0,0.75);*/
+	width:260px;
+	height:210px;
+	border-radius: 5px;
+	padding: 10px 10px 5px 10px;
+	/*background-color: #238DC3;*/
+	background-color: #F1EFE9;
+	border: 1px solid #bcd2d6;
+	
+}
+
+.columnClassCarusel3{
+	box-shadow: -2px 3px 7px 1px rgba(0,0,0,0.75);
+	width:260px;
+	height:240px;
+	border-radius: 5px;
+	padding: 10px 10px 5px 10px;
+	background-color: #238DC3;
+	
+}
+
+.columnClassCaruselInterno{
+	width:100%;
+	height:100%;
+	/*border: #C5C5C5 1px solid;*/
+	border-radius: 8px;
+}
+
+.classCaruselTxtPromo{
+	width:180px;
+	height:30px;
+	float: right;
+	background: linear-gradient( rgba(201, 27, 47, 1), rgba(201, 27, 47, 1) );
+	border-radius: 0px 8px 0px 30px;
+	text-align: center;
+	padding: 0 15px;
+	color:white;
+	
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+}
+
+.classCaruselTxtPromo2{
+	width:190px;
+	height:30px;
+	float: right;
+	background: linear-gradient( to right, #ffffff 30%, #e9f3f5 100%);
+	border: 5px solid #e4e4e4;
+	border-radius: 5px 8px 8px 30px;
+	text-align: center;
+	padding: 0 15px;
+	color: #C91B2F;
+	text-shadow: 0px 0px 1px rgba(43, 43, 43, 0.1);
+	position: relative;
+	left: 18px;
+	top: -16px;
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+}
+
+.classCaruselTxtPromo3{
+	width:190px;
+	height:30px;
+	float: right;
+	background: linear-gradient( to right, #FFF57D 30%, #FFB035 100%);
+	border: 5px solid #C91B2F;
+	border-radius: 5px 8px 8px 30px;
+	text-align: center;
+	padding: 0 15px;
+	color: #C91B2F;
+	text-shadow: 0px 0px 1px rgba(43, 43, 43, 0.1);
+	position: relative;
+	left: 18px;
+	top: -16px;
+	/*background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) );*/
+}
+
+.classItemSelectReserva{
+	position:relative;
+	top:-35px;
+	left:-15px;
+}
+
+.classTabTxtPromo{
+	position:relative;
+	top:-6px;
+	left:28px;
+	transform:rotate(-45deg);
+	-webkit-transform:rotate(-45deg);
+	-moz-transform:rotate(-45deg);
+	-o-transform:rotate(-45deg);
+}
+
+.classTabColorPromo{
+	position:relative;
+	background: #2d7a16;
+	color:#ffffff;
+	width: 100px;
+	height: 60px;
+	text-align: center;
+	padding:5px;
+	top:-20px;
+	left:100px;
+	transform:rotate(45deg);
+	-webkit-transform:rotate(45deg);
+	-moz-transform:rotate(45deg);
+	-o-transform:rotate(45deg);
+}
+
+.classItemTabPromo{
+	width:100%;
+	height:70px;
+	margin:0px;
+	overflow: hidden;
+}
+
+.ui-tabs.ui-tabs-top{
+	border-bottom: 0px;
+}
+
+.tabTitle{
+	font-weight: bold;
+	font-size: 13px;
+}
+
+#formBusqueda\:tabItemsId li a{
+	font-weight: bold;
+}
+
+#formBusqueda\:tabItemsId li.ui-state-active a{
+	color:#0173ad;
+}
+
+#formBusqueda\:tabItemsId li.ui-state-default{
+	background: rgba(203, 230, 203, 0.28);
+	border-color: #bbbbbb #bbbbbb transparent #bbbbbb;
+}
+
+#formBusqueda\:tabItemsId li.ui-state-active{
+	background: rgb(161, 246, 164);
+	border-color: #989898 #989898 #a1f6a4 #989898;
+}
+
+#formBusqueda\:tabItemsId ul.ui-tabs-nav{
+	border-bottom: 1px solid #a1a1a1;
+}
+
+#formBusqueda\:tabItemsId div.ui-tabs-panels{
+	border:none;
+}
+
+
+.boxDesc{
+/* 	width: 200px;
+	margin-top: 20px;
+	border: 1px solid #841122;
+	border-radius: 4px 4px;
+	 */
+	background-color: #fff;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12) !important;
+    margin-top: 20px;
+    padding: 15px 10px;
+    width: 250px;
+}
+
+#formBusqueda\:promoGrid td.ui-panelgrid-cell{
+	padding:0px 10px;
+}
+#formBusqueda\:infoHotelesTopGrid td.ui-panelgrid-cell{
+	padding:0px 10px;
+}
+
+/**bloqueo de pantalla***/
+#formBusqueda\:blockUI3{
+	border:4px solid #0e8dbc;
+	border-radius: 10px;
+}
+.dialog-header .ui-dialog-content .ui-outputpanel {
+	margin: 10px 50px 5px 50px;
+}
+.panelMU tbody tr {
+	width: 100%;
+}
+
+.panelMU {
+	display:flex;
+	justify-content: center;
+}
+
+.inputComision {
+	padding-right: 30px;
+	width: 80%;
+}
+
+.btnComision {
+	width: 20%;
+}
+
+.panelMU tbody {
+	display:flex;
+	flex-direction: row;
+	width: 100%;
+}
+#barSearch {
+    width: 1%;
+    height: 20px;
+    background-color: #0e90d2;
+}
+
+.hotsale{
+	position: absolute;
+	top:11px;
+	left:635px;
+	width: 0px;
+    height: 0px;
+    z-index: 100;
+    display: grid;
+}
+.hottext{
+	width: 250px;
+    text-align: center;
+    font-family: Arial;
+    font-size: 12px;
+    color: #c10000;
+    font-weight: bold;
+}
+
+#formBusqueda\:msgTravelSolutions{
+	top:200px !important;
+}
+
+#formBusqueda\:avisoUtilidad_container{
+	top: 120px !important;
+}
+
+#formBusqueda\:msgHotelsPro_content{
+	background: transparent;
+}
+
+#formBusqueda\:msgTravelSolutions_content{
+	background: transparent;
+}
+
+.btnPanelRoom{
+	border: 1px solid #a6a6a6;
+	border-radius: 20px;
+	width: 120px;
+	height: 29px;
+	cursor: pointer;
+	color:#555;
+	display: flex;
+	font-weight: normal;
+	background: white;
+}
+
+.txtOtrasOpc{
+	font-family: Arial;
+	font-size:14px;
+	font-weight: bold;
+	color:#444;
+	margin:0 auto 10px auto;
+}
+
+.dialog-header .ui-dialog-titlebar {
+   text-align: center;
+   font-size: 18px;
+	color: #ffff !important;
+	background-color: #ff952c !important;
+}
+
+
+.custom-autocomplete .ui-autocomplete-dropdown {
+	border-radius: 0px 20px 20px 0px;
+}
+
+

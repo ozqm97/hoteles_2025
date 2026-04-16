@@ -1,0 +1,27 @@
+.marcoGlobales{
+	font-size: 12px;
+	border: 1px solid #555;
+	padding: 30px 20px;
+	margin: 10px 5px;
+	width: 420px;
+}
+
+.marcoItems{
+	font-size: 12px;
+	border: 1px solid #555;
+	padding: 30px 20px;
+	margin: 10px 5px;
+	width: 420px;
+}
+
+.alignTop{
+	vertical-align: top;
+}
+
+#formNovedad\:imageDialogId{
+	width: 100% !important;
+	height: 100% !important;
+}
+.ui-dialog-content{
+	height: 88% !important;
+}

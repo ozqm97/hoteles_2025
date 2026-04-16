@@ -1,0 +1,89 @@
+/* ===== HEADER MODERNO ===== */
+
+/* Toolbar más limpio */
+.toolbarTop {
+  padding: 0.6rem 1.2rem !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  background: #ffffff !important;
+}
+
+/* Usuario */
+.toolbar-user {
+  font-size: 13px;
+  color: #444;
+  font-weight: 500;
+}
+
+/* Botones más suaves */
+.buttonAlert,
+.buttonImproveTransp,
+#btnToggleMenu {
+  transition: all 0.25s ease;
+  border-radius: 12px !important;
+}
+
+/* Hover moderno */
+.buttonAlert:hover,
+.buttonImproveTransp:hover,
+#btnToggleMenu:hover {
+  background: #0C5193 !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+/* Iconos más centrados */
+.buttonAlert i,
+.buttonImproveTransp i {
+  font-size: 16px;
+}
+
+/* Badge mejorado */
+.badgeCounter,
+.alertNumber {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  padding: 3px 5px;
+}
+
+/* Dropdown menú */
+#menuPanel {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Items del menú */
+#menuPanel ul li {
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+/* Hover menú */
+#menuPanel ul li:hover {
+  transform: translateX(3px);
+}
+
+/* Animación más suave */
+#menuPanel {
+  transition: all 0.25s ease !important;
+}
+
+/* Logo más equilibrado */
+.header-logo {
+  max-height: 42px;
+}
+
+/* Burger mejorado */
+.navbar-burger span {
+  transition: all 0.3s ease;
+}
+
+/* Responsive ajustes */
+@media (max-width: 768px) {
+  .toolbar-user {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .toolbar-buttons {
+    justify-content: center;
+  }
+}

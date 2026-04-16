@@ -1,0 +1,387 @@
+.ui-paginator.ui-paginator-top{
+	position: relative;
+	top:-29px;
+	font-size: 13px;
+	height: 40px;
+	padding-top: 15px;
+}
+
+.ui-datagrid-header{
+	position:relative;
+	top:52px;
+}
+
+.ui-paginator.ui-paginator-bottom{
+	font-size: 13px;
+}
+
+.boxDescMapa{
+/* 	width: 200px;
+	margin-top: 20px;
+	border: 1px solid #841122;
+	border-radius: 4px 4px;
+	 */
+	background-color: #fff;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12) !important;
+    margin-top: 20px;
+    padding: 15px 10px;
+    width: 250px;
+}
+
+.fijarCargando{
+	position:fixed;
+	left: 40%;
+	top: 35%;
+	font-size: 10px;
+	display:block;
+}
+.fijarCargandoInit{
+	position:fixed;
+	font-size: 10px;
+	background: #000000;
+    opacity: 0.8;
+    z-index:9991000;
+    width:100%;
+    height: 100%;
+    display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.promoImg{
+	background-image: url("../image/circ_desc1.png");
+	background-repeat: no-repeat;
+	position: relative;
+	top:-20px;
+	right:30px;
+	font-size: 12px;
+	width: 40px;
+	height: 33px;
+	color:white;
+	font-weight: bold;
+}
+.promoImg2 {
+    border-radius: 55%;
+    -webkit-border-radius: 55%;
+    display: inline-block;
+    color: white;
+    text-shadow: 1px 1px 1px rgba(50, 50, 50, 1);
+    height: 32px;
+    width: 32px;
+    text-align: center;
+    vertical-align: middle;
+    line-height:33px;
+    font-size: 12px;
+    font-weight: bold;
+    position:relative;
+    left:-14px;
+    top:-5px;
+    z-index: 2;
+}
+
+.promoCircleGreen{
+	background: #7DC514 none repeat scroll 0 0;
+	
+	/*claro a oscuro*/
+	
+	background: linear-gradient(to bottom, #96EA1A 0%, #83CB16 100%) repeat scroll 0 0 transparent;
+}
+
+.promoCircleBlue{
+	
+	background: #55a1e2 none repeat scroll 0 0;
+	
+	background: linear-gradient(to bottom, #aacdf7 0%, #55a1e2 100%) repeat scroll 0 0 transparent;
+	border: 1px solid #2565da;
+}
+
+.promoCircleOrange{
+	background: #D55104 none repeat scroll 0 0;
+	
+	background: linear-gradient(to bottom, #FEAB3C 0%, #EF8327 100%) repeat scroll 0 0 transparent;
+	
+	border: 1px solid #D55104;
+	
+}
+
+.promoCircleOrange2{
+	
+	background: #F4A055 none repeat scroll 0 0;
+	
+	background: linear-gradient(to bottom, #FC7708 0%, #EA5F06 100%) repeat scroll 0 0 transparent;
+	
+	border: 1px solid #D55104;
+}
+
+.promoCircleOrange3{
+	background: #D55104 none repeat scroll 0 0;
+	
+	background: linear-gradient(to bottom, #f7780f 0%, #c52107 100%) repeat scroll 0 0 transparent;
+	
+	border: 1px solid #D55104;
+}
+
+.promoCircleRed{
+	/*CA0100*/
+	background: #841122 none repeat scroll 0 0;
+	
+	background: linear-gradient(to bottom, #FD0302 0%, #C9243C 100%) repeat scroll 0 0 transparent;
+	
+	border: 1px solid #841122;
+}
+
+.buttonSelect{
+	border: 1px solid #AAAACC;
+	height: 42px;
+	width: 275px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	/*text-align: left;*/
+	vertical-align: middle;
+	border-radius: 4px 2px 2px 4px;
+	margin-top: 3px;
+}
+
+.cheapGreen{
+	background: rgb(203, 255, 210);
+}
+
+.cheapBlue{
+	background: rgb(199, 237, 252);
+}
+
+.cheapBorder{
+	/*border: 1px solid #3e5dff;*/
+	border: 2px solid rgba(99, 147, 236, 0.85);
+	box-shadow: -2px 1px 10px 4px rgba(0, 218, 253, 0.2);
+	border-radius: 4px 4px 4px 4px;
+}
+
+.habDesc{
+	width:100%;
+	display: none;
+	text-align: center;
+}
+
+.habDescTr{
+	width: 100%;
+}
+
+@media only screen and (min-width: 1100px) {
+	.buttonSelect {
+	  width: 394px;
+	}
+	.buttonSelectCheap {
+	  width: 394px;
+	}
+	.habDesc{
+		display: table;
+	}
+}
+
+.buttonSelectList{
+	border: 1px solid #AAAACC;
+	height: 35px;
+	width: 160px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	text-align: center;
+	vertical-align: middle;
+	border-radius: 4px 2px 2px 4px;
+}
+
+.buttonSelectListCheap{
+	border: 1px solid #AAAACC;
+	/*border: 2px solid rgba(99, 147, 236, 0.85);*/
+	height: 35px;
+	width: 160px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	vertical-align: middle;
+	border-radius: 4px 2px 2px 4px;
+	background: rgb(203, 255, 210);
+	
+}
+
+.buttonSelectMin{
+	border: 1px solid #BBBBCC;
+	padding-top:2px;
+	height: 55px;
+	width: 265px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	text-align: left;
+	vertical-align: middle;
+	border-radius: 4px 2px 2px 4px;
+}
+
+.marcoInfoHotel{
+	border:1px solid #cecbcb;
+	border-radius: 3px;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+	width: 100%;
+}
+
+#formHoteles\:filtroNombre div{
+	display: none;
+}
+
+#formHoteles\:filtroNombre label{
+	font-size: 13px;
+}
+
+#formHoteles\:filtroNombre label.ui-state-hover {
+	background: none !important;
+}
+
+#formHoteles\:filtroNombre_panel {
+    font-size: 12px !important;
+}
+
+#formHoteles\:categoriaFiltro_panel {
+    font-size: 12px !important;
+}
+
+#formHoteles\:ordenLista_panel {
+    font-size: 12px !important;
+}
+
+.columnPromo{
+	width:6px !important;
+	float:left;
+}
+
+.contenido{
+	margin-top:10px;
+	font-size:13px;
+	width:100%;
+	text-align: justify;
+}
+
+.contenidoLista{
+	width:100%;
+	font-size:12px;
+}
+
+
+.columnInfoView1{
+	vertical-align: bottom;
+}
+.columnInfoView2{
+	vertical-align: bottom;
+}
+
+.columnInfoView3{
+	vertical-align: bottom;
+	width: 150px;
+}
+
+.datosMenuL{
+	
+	width:190px;
+	height:100%;
+	margin-bottom:0px;
+	font-size: 11px;
+	vertical-align:top;
+}
+
+.linkSelect{
+	text-decoration:none;
+	vertical-align: middle;
+	margin-left: 10px;
+	margin:1px;
+}
+
+
+.textoPrecioSelect{
+	font-weight:bold;
+	color: #841122;
+	font-size: 18px;
+}
+
+.panelImg{
+	margin:15px;
+	border-radius: 5px;
+    border: 1px solid #A8A8A8;
+    padding: 0px;
+    cursor:pointer;
+}
+
+.marcoCompleteSize{
+	width: 100%;
+}
+
+#formHoteles\:listaHoteles .ui-panelgrid-cell {
+    padding: 2px 3px;
+}
+
+.expandDetail{
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 7px 12.5px 0 12.5px;
+	border-color: #306dad transparent transparent transparent;
+}
+
+.modeList{
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 0 12.5px 7px 12.5px;
+	border-color: transparent transparent #306dad transparent;
+	
+}
+
+
+.ui-widget-content .ui-datalist-content{
+    border: none;
+    background: transparent;
+    background-image: none;
+}
+
+/*filtro de nombre */
+
+#formHoteles\:filtroNombre span.ui-selectcheckboxmenu-label-container{
+	display:none;
+}
+
+#formHoteles\:filtroNombre_panel{
+	overflow: inherit;
+	width: 345px;
+}
+
+#formHoteles\:filtroNombre_panel div.ui-selectcheckboxmenu-header{
+	/* position: absolute;
+	top:-28px;
+	width: 342px; */
+	background:transparent;
+}
+
+#inputReadOnly{
+	border:none;
+	background: none;
+}
+.panelBankParent{
+	min-width: 980px;
+    max-width: 1200px;
+    position:absolute;
+    width:100%;
+}
+.bankListStyle{
+	width: 100vw;
+    top: 20px;
+    position: relative;
+    padding: 0 15px 0 30px;
+    font-family: Arial;
+}
+.imageBank{
+	width: 40px;
+	height: 25px;
+}
+
+.ui-sortable-column-icon.ui-icon-carat-2-n-s:before {
+font-family: 'primeicons';
+ content:""
+}
+.ui-icon pi pi-ellipsis-v{
+	font-family: 'primeicons';
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+      
+	<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+	
+		<ui:define name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+			<link href="./styles/novedad.css" rel="stylesheet" type="text/css"/>
+			<h:outputScript library="js" name="calendar_es.js" />
+			
+			<title>Novedades</title>
+			<script>
+				
+				var myScrollFunc = function() {
+				  var y = window.scrollY;
+				  if (y >= 200) {
+					document.getElementById("formNovedad:btnReturnTop").className = "fijarBotonArriba fijarShow";
+				  } else {
+					document.getElementById("formNovedad:btnReturnTop").className = "fijarBotonArriba fijarHide";
+				    
+				  }
+				};
+
+				window.addEventListener("scroll", myScrollFunc);
+			
+			</script>
+			
+		</ui:define>
+		<ui:define name="content">
+			<h:form id="formNovedad">
+				<p:growl id="msgs" showDetail="true" autoUpdate="true"/>
+				<h:panelGrid styleClass="fijarBotonArriba fijarHide" id="btnReturnTop" columnClasses="centrarImgBtn">
+					<p:commandLink  ajax="true" onclick="window.scroll(0,0)">
+					<h:panelGrid style="margin:auto;">
+						
+							<h:graphicImage url="/image/arrowup.png" />
+						
+					</h:panelGrid>
+					</p:commandLink>
+				</h:panelGrid>
+				<h:panelGrid columns="1" columnClasses="alignTop,alignTop" style="width: 80%;margin: auto;">
+					
+					<h:panelGrid style="font-family: 'Helvetica Neue',Helvetica,Arial,sans-serif;color: #333333;font-size: 14px;">
+					
+						<p:dataGrid value="#{novedadesManaged.indiceComplete}" var="indice" columns="3" styleClass="ui-datagrid-no-border" emptyMessage="">
+								<h:outputLink value="#c_#{indice.refPage}" style="font-size:11px;color:blue;text-decoration:underline;">#{indice.titulo}</h:outputLink>
+						</p:dataGrid>
+						
+						<h:dataTable value="#{novedadesManaged.novedadesComplete}" var="novedad" id="novedadesUI">
+							<h:column>
+								<h:panelGrid rendered="#{novedad.tipoDato.name eq 'FECHA' }" style="width: 100%;padding-top: 10px;">
+									<hr style="border:0px;border-top: 1px solid #939393;"/>
+									<h:outputText value="#{novedad.fchPublicacionStr}" style="font-size: 12px;width: 100%;color:#79828B; text-align: left;font-family: CustomSansSerif,'Lucida Grande',Arial,sans-serif;"/>
+									<br/>
+								</h:panelGrid>
+								<h:panelGrid style="width: 100%; text-align: center;margin-bottom: 10px;" rendered="#{novedad.tipoDato.name eq 'TITULO' }">
+									<a id="c_#{novedad.cveNovedad}">
+										<h:outputText value="#{novedad.descripcion}" style="font-size: 20px;width: 100%;text-align: left;font-weight: bold;" />
+									</a>
+								</h:panelGrid>
+								<h:panelGroup rendered="#{novedad.tipoDato.name eq 'DESCRIPCION'}">
+									<h:outputText  value="#{novedad.descripcion}" escape="false" />
+									<br/>
+									<br/>
+								</h:panelGroup>
+								<h:panelGrid style="width: 100%; text-align: center;" rendered="#{novedad.tipoDato.name eq 'IMAGEN'}">
+									<p:graphicImage value="#{photoStreamer.fileContent}" style="cursor: pointer;vertical-align: middle;max-width:850px;">
+										<f:param id="photo_id" name="photo_id" value="#{novedad.idNovedad}" />
+									</p:graphicImage>
+								</h:panelGrid>
+							</h:column>
+						</h:dataTable>
+					</h:panelGrid>
+				</h:panelGrid>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

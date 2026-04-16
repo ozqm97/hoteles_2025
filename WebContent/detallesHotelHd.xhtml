@@ -1,0 +1,303 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:jsp="http://java.sun.com/JSP/Page">
+<head>
+<title>Beds Detail</title>
+</head>
+<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+	<ui:define name="contenido_cabecera">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Detalles Hotel</title>
+		<link href="./styles/detallesHotel.css" rel="stylesheet"
+			type="text/css" />
+
+		<link href="./scripts/rateit/rateit.css" rel="stylesheet"
+			type="text/css" />
+		<script src="./scripts/rateit/jquery.rateit.js" type="text/javascript"></script>
+		<script src="./scripts/rateit/jquery.rateit.min.js"
+			type="text/javascript"></script>
+
+	</ui:define>
+
+	<ui:define name="content">
+		<h:form id="formHoteles">
+			<p:growl id="msgs" showDetail="true" autoUpdate="true" />
+			<h:inputHidden id="sessionUsuario"
+				value="#{detallesHotel.sessionUsuario}" />
+
+			<p:steps activeIndex="1" readonly="false">
+				<p:menuitem value="Selección Hotel"
+					action="#{datosManaged.regresar}"
+					actionListener="#{datosManaged.regresar}" />
+				<p:menuitem value="Selección Habitación" />
+				<p:menuitem value="Huéspedes" />
+				<p:menuitem value="Confirmación" />
+			</p:steps>
+
+			<h:panelGrid id="panelGeneral" styleClass="panelGeneral" columns="2"
+				columnClasses="columnFiltros, columnInformacion">
+
+				<h:panelGrid styleClass="infoLeft">
+
+					<h:panelGrid styleClass="izqPanel buttonsMenuIzq">
+						<p:commandButton id="btnBack" value="Lista de hoteles"
+							action="#{datosManaged.regresar}" />
+						<p:commandButton value="Nueva Busqueda" ajax="false"
+							action="#{busquedaHotel.newSession}" />
+					</h:panelGrid>
+
+					<h:panelGrid styleClass="izqPanel">
+						<h:panelGrid
+							style="font-size: 14px;text-align: center;width: 100%;"
+							cellpadding="0" cellspacing="0">
+							<h:outputText value="Datos reserva" styleClass="div_text_shadow"
+								style="font-size: 15px;font-weight: bold;color:#323232;" />
+						</h:panelGrid>
+						<hr style="border: 0px; border-bottom: 1px solid #a8a8a8;" />
+						<h:panelGrid columns="2" style="width: 100%;" cellpadding="0"
+							cellspacing="0" columnClasses="columnDatosBusq">
+							<h:outputText styleClass="textoSelectHoteles" value="Destino:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{detallesHotel.hotelSelect.cityName}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Entrada: " />
+							<h:outputText styleClass="textoSelect3"
+								value="#{detallesHotel.search.fechaEntrada}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Salida: " />
+							<h:outputText styleClass="textoSelect3"
+								value="#{detallesHotel.search.fechaSalida}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Cuartos:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{detallesHotel.hotelSelect.numCuartos}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Noches:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{detallesHotel.search.numNomches}" />
+						</h:panelGrid>
+					</h:panelGrid>
+				</h:panelGrid>
+
+				<h:panelGrid style="padding-right: 20px;width: 100%;">
+
+
+					<h:panelGrid id="panelDetallesInformation" styleClass="centerPanel">
+
+
+
+						<h:panelGrid columns="3"
+							columnClasses="columnInfoHotel,columnInfoHotel,columnPrecio"
+							style="width:100%">
+
+							<h:panelGrid columns="2" style="width:160px">
+								<p:graphicImage styleClass="panelImg"
+									value="#{detallesHotel.hotelSelect.imageURL}" width="150"
+									height="150" />
+							</h:panelGrid>
+							<h:panelGrid styleClass="contenido" columns="1">
+								<h:outputText value="#{detallesHotel.hotelSelect.name}"
+									style="font-family: 'Arial', 'Helvetica'; font-weight: bold; font-size: 1.5em; margin-right: 24px; color: #069" />
+								<div class="rateit"
+									data-rateit-value="#{detallesHotel.hotelSelect.categoriNum}"
+									data-rateit-ispreset="true" data-rateit-readonly="true"></div>
+								<h:panelGroup id="descriptionHotelId">
+									<h:outputText value="#{detallesHotel.hotelSelect.descripcion}"
+										rendered="#{detallesHotel.hotelSelect.descripcionMas}"
+										style="font-size: 12px;" escape="false" />
+									<h:outputText
+										value="#{detallesHotel.hotelSelect.descripcionMin}"
+										rendered="#{not detallesHotel.hotelSelect.descripcionMas}"
+										style="font-size: 12px;" escape="false" />
+									<p:commandLink
+										action="#{detallesHotel.hotelSelect.changeDescMas}"
+										update="descriptionHotelId">
+										<h:outputText value=" Más"
+											rendered="#{not detallesHotel.hotelSelect.descripcionMas}"
+											style="color:blue" />
+										<h:outputText value=" Menos"
+											rendered="#{detallesHotel.hotelSelect.descripcionMas}"
+											style="color:blue" />
+									</p:commandLink>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{detallesHotel.hotelSelect.globalizerName == 'TransHotel' }">
+									<a
+										href="http://www.transhotel.com/TOR/jsp/home/accesoDirectoFichaHotel.jsf?pIdioma=ESP&amp;pIDProd=1&amp;pTab=1&amp;idHotel=#{detallesHotel.hotelSelect.idHotel}"
+										onclick="window.open(this.href,this.target,'width=700,height=600,location=no,toolbar=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,dependent=yes,top=150,left=100');return false;"
+										target="_blank"> <strong>M&aacute;s
+											informaci&oacute;n</strong>
+									</a>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{detallesHotel.hotelSelect.globalizerName == 'BestDay' }">
+									<a
+										href="http://www.e-tsw.com.mx/Hoteles/Informacion?af=JLJM&amp;GAProd=HT&amp;ot=0&amp;di=0&amp;ln=esp&amp;cu=PE&amp;ht=#{detallesHotel.hotelSelect.idHotel}"
+										onclick="window.open(this.href,this.target,'width=790,height=600,location=no,toolbar=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=no,dependent=yes,top=150,left=100');return false;"
+										target="_blank"> <strong>M&aacute;s
+											informaci&oacute;n</strong>
+									</a>
+								</h:panelGroup>
+							</h:panelGrid>
+							<h:panelGrid columns="1" style="width:160px;margin-top: 40px;">
+								<h:outputText styleClass="leyendaPrecio" value="Precio Total"
+									style="font-size: 13px;" />
+								<h:panelGroup>
+									<h:outputText value=" $MXN " styleClass="textoPrecio"
+										style="font-size: 14px;" />
+									<h:outputText
+										value="#{detallesHotel.hotelSelect.precioTotalMx}" id="precio"
+										styleClass="textoPrecio">
+										<f:convertNumber minFractionDigits="2" pattern="###,###.##" />
+									</h:outputText>
+								</h:panelGroup>
+								<br />
+								<h:outputText
+									value="#{detallesHotel.search.numNomches} #{detallesHotel.search.numNomches > 1 ? 'Noches':'Noche'}"
+									style="font-size: 13px;font-weight: bold;color:#B9144D;" />
+								<hr style="border: 0px; border-bottom: 1px solid #a8a8a8;" />
+								<p:tooltip for="precio"
+									value="#{detallesHotel.hotelSelect.comisionCliente}% MU"
+									showEffect="slide" hideEffect="slide" style="font-size:9px;" />
+							</h:panelGrid>
+						</h:panelGrid>
+						<h:panelGrid columns="1" style="text-align: center;"
+							headerClass="list-header">
+							<f:facet name="header">
+								<h:outputText
+									value="#{detallesHotel.hotelSelect.numCuartos eq 1 ? 'Habitación' : 'Habitaciones'}"
+									style="font-size: 12px;" />
+							</f:facet>
+							<h:dataTable width="100%" id="tableDesc" columnClasses="resColDo"
+								headerClass="list-header"
+								value="#{detallesHotel.hotelSelect.listTypeRoom}" var="entry">
+								<h:column>
+									<p:panelGrid columns="7" style="text-align:left;">
+										<h:outputText value="Cantidad /Hab" />
+										<h:outputText value="x  #{entry.cantidadMax}" />
+										<h:outputText value="Adultos /Hab:" />
+										<h:outputText value="#{entry.numAdultos}" />
+										<h:outputText value="Niños /Hab:" />
+										<h:outputText value="#{entry.numChild}" />
+										<h:outputText value="Edades:"
+											rendered="#{not empty entry.edades}" />
+										<h:outputText value="#{entry.edades}"
+											rendered="#{not empty entry.edades}" />
+									</p:panelGrid>
+								</h:column>
+							</h:dataTable>
+						</h:panelGrid>
+						<p:dataTable id="roomDesc"
+							value="#{detallesHotel.hotelSelect.listTypeRoom[0].rooms}"
+							var="room" style="width:100%">
+							<p:column headerText="Tipo de habitación">
+								<h:outputText value="#{room.descripcion}" escape="false"
+									style="font-size: 12px;" />
+							</p:column>
+							<p:column headerText="Situación" style="width:150px;text-align:center">
+								<h:panelGrid id="statusRegimen" cellpadding="0" cellspacing="0"
+									style="margin:auto;" styleClass="noBorder">
+									<h:outputText value="#{room.availStatus.string}" />
+									<h:outputText style="color: red;"
+										value=" #{room.regimenSeleccionado.reembolsableStr}"
+										rendered="#{not empty room.regimenSeleccionado.reembolsableStr}" />
+									<h:outputText style="color: #B9144D;"
+										value=" #{room.regimenSeleccionado.descPromo}"
+										rendered="false" />
+								</h:panelGrid>
+							</p:column>
+							<p:column headerText="Régimen">
+								<p:selectOneMenu id="regimen" style="width:190px;"
+									panelStyleClass="selectMenu"
+									value="#{room.regimenSeleccionado}"
+									converter="#{room.convertRegimen}"
+									valueChangeListener="#{detallesHotel.actualizaRegimen}">
+									<f:selectItems value="#{room.regimenes}" var="rm"
+										itemLabel="#{rm.descPlanComida}" />
+									<p:ajax
+										update="tarifa,:formHoteles:precio, statusRegimen, :formHoteles:roomDesc"
+										listener="#{detallesHotel.actualizaPrecioAction}" />
+								</p:selectOneMenu>
+							</p:column>
+							<p:column style="width: 55px;text-align:center" headerText="Seleción">
+								<p:selectBooleanCheckbox id="checkHotel"
+									value="#{room.compararCantidad}"
+									valueChangeListener="#{detallesHotel.changeSelect}"
+									style="width: 45px; font-size: 12px">
+									<p:ajax
+										update="tarifa, :formHoteles:precio, :formHoteles:roomDesc"
+										listener="#{detallesHotel.actualizaPrecioAction}" />
+								</p:selectBooleanCheckbox>
+							</p:column>
+							<p:column headerText="Tarifa /Hab" style="width:85px">
+								<h:outputText styleClass="textoPrecio" style="font-size: 14px;"
+									value="#{room.precioFinalMx}" id="tarifa">
+									<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##" />
+								</h:outputText>
+							</p:column>
+						</p:dataTable>
+						<h:panelGrid
+							style="width: 100%;font-size: 12px;padding: 10px 40px;"
+							rendered="#{detallesHotel.hotelSelect.numCuartos > 0}">
+							<h:panelGroup>
+								<p:commandButton styleClass="ui-toolbar-group-left"
+									value="Regresar" style="width:140px;height:35px;"
+									onstart="PF('blockUI').block()"
+									oncomplete="PF('blockUI').unblock()"
+									action="#{datosManaged.regresar}" />
+								<p:commandButton styleClass="ui-toolbar-group-right"
+									value="Seleccionar" style="width:140px;height:35px;"
+									onstart="PF('blockUI').block();"
+									oncomplete="PF('blockUI').unblock()"
+									action="#{detallesHotel.creaReservacion}" />
+							</h:panelGroup>
+						</h:panelGrid>
+
+						<h:panelGrid style="margin:auto;"
+							rendered="#{detallesHotel.hotelSelect.numCuartos eq 0}">
+							<h:panelGrid columns="1"
+								style="width:700px;text-align: center; padding:5px 40px;">
+								<h:outputText
+									value="Lo sentimos, ya no hay habitaciones disponibles para este hotel"
+									style="color: red;font-size:14px;" />
+								<h:outputText value=" " />
+								<p:separator />
+								<h:panelGroup>
+									<p:commandButton
+										styleClass="ui-toolbar-group-left buttonInputBack"
+										value="Regresar" style="width:140px;height:35px;"
+										onstart="PF('blockUI').block()"
+										oncomplete="PF('blockUI').unblock()"
+										action="#{datosManaged.regresar}" />
+								</h:panelGroup>
+							</h:panelGrid>
+						</h:panelGrid>
+
+					</h:panelGrid>
+				</h:panelGrid>
+
+			</h:panelGrid>
+			<pe:blockUI id="blockUI" widgetVar="blockUI"
+				style="border-radius:15px;padding:14px">
+				<h:panelGrid columns="1">
+					<h:panelGrid
+						style="text-align: center;margin-bottom: 20px;padding: 40px 20px;">
+						<h:graphicImage rendered="false" value="image/cargandoH.gif"
+							style="margin-right: 12px; vertical-align: middle;" />
+						<h:graphicImage value="/image/img_contravel_animation2.gif"
+							style="vertical-align: middle;" />
+						<br />
+						<h:outputText styleClass="glow" value="Procesando..."
+							style="white-space: nowrap;font-size: 25px;" />
+					</h:panelGrid>
+				</h:panelGrid>
+			</pe:blockUI>
+		</h:form>
+
+	</ui:define>
+
+</ui:composition>
+</html>

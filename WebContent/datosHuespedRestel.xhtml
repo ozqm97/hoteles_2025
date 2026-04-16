@@ -1,0 +1,1098 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+
+	<ui:define name="contenido_cabecera">
+		<title>Datos Huesped</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<link href="./styles/global.css" rel="stylesheet" type="text/css" />
+		<link href="./styles/datosHuesped.css" rel="stylesheet"
+			type="text/css" />
+
+		<script type="text/javascript" src="scripts/huesped.js"></script>
+		<script type="text/javascript"
+			src="https://h.online-metrix.net/fp/tags.js?org_id=9ozphlqx&amp;session_id=banorteixe#{huespedesRestel.refCode}"></script>
+
+	</ui:define>
+
+	<ui:define name="content">
+
+		<h:form id="formHoteles">
+
+			<p:steps activeIndex="2" readonly="false">
+				<p:menuitem value="Selección Hotel"
+					onclick="PrimeFaces.ab({s:'formHoteles:btnBack'});return false;" />
+				<p:menuitem value="Selección Habitación"
+					action="#{huespedesRestel.regresar}" />
+				<p:menuitem value="Huéspedes" />
+				<p:menuitem value="Confirmación" />
+			</p:steps>
+
+			<h:panelGrid id="panelGeneral" columns="2" styleClass="panelGeneral"
+				columnClasses="columnFiltros, columnInformacion">
+
+				<h:panelGroup styleClass="infoLeft panelSticky" layout="block">
+					<h:panelGrid styleClass="izqPanel buttonsMenuIzq">
+						<p:commandButton id="btnBack" value="Lista de hoteles"
+							action="#{datosManaged.regresar}" />
+						<p:commandButton value="Nueva Busqueda" ajax="false"
+							action="#{busquedaHotel.newSession}" />
+					</h:panelGrid>
+					<br />
+					<h:panelGrid styleClass="izqPanel">
+						<h:panelGrid
+							style="font-size: 14px;text-align: center;width: 100%;"
+							cellpadding="0" cellspacing="0">
+							<h:outputText value="Datos reserva" styleClass="div_text_shadow"
+								style="font-size: 15px;font-weight: bold;color:#323232;" />
+						</h:panelGrid>
+						<hr style="border: 0px; border-bottom: 1px solid #a8a8a8;" />
+						<h:panelGrid columns="3" style="width: 100%;text-align: left;"
+							cellpadding="3" cellspacing="0" columnClasses="columnDatosBusq">
+							<h:outputText styleClass="textoSelectHoteles" value="Total:" />
+							<h:panelGroup id="precioLateralIzqId">
+								<h:outputText styleClass="textoSelect3"
+									rendered="#{not (huespedesRestel.payment.type eq 'PT' and huespedesRestel.payment.payer eq 'PUBLICO')}"
+									value="#{huespedesRestel.hotelSelect.precioTotalMx}"
+									style="color:#841122;font-weight: bold;font-size: 14px;">
+									<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##" />
+								</h:outputText>
+								<h:outputText styleClass="textoSelect3"
+									rendered="#{(huespedesRestel.payment.type eq 'PT' and huespedesRestel.payment.payer eq 'PUBLICO')}"
+									value="#{huespedesRestel.payment.precioTotal}"
+									style="color:#841122;font-weight: bold;font-size: 14px;">
+									<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##" />
+								</h:outputText>
+								<h:outputText styleClass="textoSelect3"
+									style="color:#841122;font-weight: bold;font-size: 11px;"
+									value="MXN" />
+							</h:panelGroup>
+							<h:outputText styleClass="icon-question-circle-o" id="infoPrecio"
+								rendered="#{datosManaged.acceso('VER_PAGO_AGENCIA')}"
+								style="color:#990000;font-size:14px;" />
+							<h:outputText styleClass="textoSelectHoteles" value="" />
+							<h:panelGroup rendered="false">
+								<h:outputText styleClass="textoSelect3"
+									style="color:#841122;font-size: 13px;"
+									value="#{huespedesRestel.hotelSelect.precioTotal}">
+									<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##" />
+								</h:outputText>
+								<h:outputText styleClass="textoSelect3"
+									style="color:#841122;font-weight: bold;font-size: 11px;"
+									value="#{huespedesRestel.hotelSelect.moneda eq 'DO'? 'USD': huespedesRestel.hotelSelect.moneda}" />
+							</h:panelGroup>
+							<h:outputText styleClass="textoSelectHoteles" rendered="false"
+								value="Precio:" />
+							<h:outputText rendered="false" styleClass="textoSelect3"
+								value="#{huespedesRestel.hotelSelect.precioAgenciaMx}" />
+							<p:tooltip for="infoPrecio"
+								rendered="#{datosManaged.acceso('VER_PAGO_AGENCIA')}">
+								<h:panelGrid columns="2">
+									<h:outputText value=" " style="font-size: 10px;" />
+									<h:outputText
+										value="Agencia: $ #{huespedesRestel.hotelSelect.precioAgenciaMx}"
+										styleClass="textoPrecioSelect" style="font-size: 11px;" />
+								</h:panelGrid>
+							</p:tooltip>
+						</h:panelGrid>
+						<hr style="border: 0px; border-bottom: 1px solid #a8a8a8;" />
+						<h:panelGrid columns="2" style="width: 100%;text-align: left;"
+							cellpadding="0" cellspacing="0" columnClasses="columnDatosBusq">
+							<h:outputText styleClass="textoSelectHoteles" value="Hotel:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{huespedesRestel.hotelSelect.name}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Destino:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{huespedesRestel.hotelSelect.cityName}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Entrada:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{huespedesRestel.search.fechaEntrada}" />
+							<h:outputText styleClass="textoSelectHoteles" value="Salida:" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{huespedesRestel.search.fechaSalida}" />
+							<h:outputText styleClass="textoSelectHoteles" value="" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{huespedesRestel.search.numNomches} #{huespedesRestel.search.numNomches > 1 ? 'Noches':'Noche'}" />
+							<h:outputText styleClass="textoSelectHoteles" value="" />
+							<h:outputText styleClass="textoSelect3"
+								value="#{huespedesRestel.hotelSelect.numCuartos} #{huespedesRestel.hotelSelect.numCuartos > 1 ? 'Cuartos':'Cuarto'}" />
+
+						</h:panelGrid>
+						<br />
+						<h:panelGrid style="text-align: right;width: 90%;">
+							<h:outputText styleClass="textoSelectHoteles"
+								value="Fecha limite de pago" />
+							<h:outputText style="color:#841122;" styleClass="textoSelect3"
+								value="#{huespedesRestel.politicaCancel.fechaLimite}" />
+							<h:outputText
+								rendered="#{huespedesRestel.politicaCancel.entraEnGastos}"
+								value="ENTRA EN GASTOS DE CANCELACION"
+								style="padding-bottom: 5px;color:red;font-size: 11px;" />
+						</h:panelGrid>
+					</h:panelGrid>
+				</h:panelGroup>
+
+				<h:panelGrid style="width:100%;">
+
+					<h:panelGrid id="panelDetallesInformation" styleClass="centerPanel">
+
+						<p:panelGrid
+							style="width:97%; margin:auto;margin-bottom:20px;font-weight: bold;"
+							styleClass="panelInformation"
+							rendered="#{huespedesRestel.politicaCancel.validaParaReserv}">
+							<p:row>
+								<p:column style="text-align: center;height:30px;"
+									styleClass="titleColor" colspan="2">
+									<h:outputText styleClass="title_text_shadow"
+										value="Datos Agencia" />
+								</p:column>
+							</p:row>
+
+							<p:row>
+								<p:column style="height:60px;padding: 10px;padding-left:30px;">
+									<h:panelGrid>
+										<h:panelGroup>
+											<h:outputText value="Correo de confirmación * "
+												style="font-size: 12px;" />
+											<p:inputText style="width:320px;"
+												value="#{huespedesRestel.emailAgencia}" />
+											<p:spacer width="15" />
+											<p:autoComplete size="10" id="agenciaPojo" var="agencia"
+												minQueryLength="4" value="#{huespedesRestel.agenciaSelect}"
+												completeMethod="#{huespedesRestel.completeFirmasPojo}"
+												panelStyle="width:450px;border:0px;border-color: red;"
+												itemLabel="#{agencia.numCliente}" itemValue="#{agencia}"
+												converter="#{huespedesRestel.agenciaConvert}"
+												forceSelection="true" scrollHeight="200"
+												rendered="#{datosManaged.acceso('HUESP_REF_AGENCIA')}">
+												<p:ajax event="itemSelect"
+													listener="#{huespedesRestel.selectAgenciaAction}"
+													update="nomAgenciaId,bankTypeId,nomAgenciaBnkId" />
+												<p:column style="width:10%;font-size:10px;">
+													<h:outputText value="#{agencia.numCliente}" />
+												</p:column>
+												<p:column style="width:90%;font-size:10px;">
+													<h:outputText value="#{agencia.nombreAgencia}" />
+												</p:column>
+											</p:autoComplete>
+										</h:panelGroup>
+										<p:inputMask size="12" style="text-align:center;"
+											id="refAgenciaId" value="#{huespedesRestel.refAgencia}"
+											mask="?999-999" rendered="false" />
+										<h:panelGroup layout="block"
+											style="width:100%;text-align:center;">
+											<h:outputText
+												value="#{huespedesRestel.agenciaSelect.nombreAgencia}"
+												id="nomAgenciaId" />
+											<p:watermark
+												rendered="#{datosManaged.acceso('HUESP_REF_AGENCIA')}"
+												for="agenciaPojo" value="Número de agencia" />
+										</h:panelGroup>
+									</h:panelGrid>
+								</p:column>
+
+								<p:column
+									style="text-align: center;height:60px;width:140px;padding-bottom: 10px;"
+									rendered="#{huespedesRestel.credito.cantidad > 3}">
+									<h:panelGrid cellpadding="0" cellspacing="0"
+										style="text-align: center;width:150px;">
+										<h:outputText value="Crédito disponible "
+											style="font-size: 12px;" />
+										<h:outputText style="color:#088A08;"
+											value="$ #{huespedesRestel.credito.cantidadStr} MXN" />
+									</h:panelGrid>
+								</p:column>
+							</p:row>
+						</p:panelGrid>
+
+
+						<!-- INICIO HABITACIONES -->
+
+
+
+						<p:panelGrid
+							style="width:97%; margin:auto;margin-bottom:20px;text-align:center;font-size: 12px;"
+							styleClass="panelInformation"
+							rendered="#{huespedesRestel.politicaCancel.validaParaReserv}">
+							<p:row>
+								<p:column style="text-align: center;height:30px;"
+									styleClass="titleColor">
+									<h:outputText styleClass="title_text_shadow"
+										value="Datos de los Huéspedes" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column>
+
+									<p:panelGrid
+										style="width:90%;margin:auto;height:70px;text-align:left;font-weight: bold;"
+										styleClass="noBorder">
+										<p:row>
+											<p:column>
+												<h:outputText value="Correo electrónico"
+													style="font-size: 12px;" />
+												<p:inputText style="width:95%"
+													value="#{huespedesRestel.email}" />
+											</p:column>
+											<p:column>
+												<h:outputText value="Telefono" style="font-size: 12px;" />
+												<p:inputText style="width:95%"
+													value="#{huespedesRestel.telefono}" />
+											</p:column>
+										</p:row>
+										<p:row>
+											<p:column>
+												<h:outputText value="Nombre(s)*" style="font-size: 12px;" />
+												<p:inputText style="width:95%"
+													value="#{huespedesRestel.nombre}" autocomplete="off" />
+											</p:column>
+											<p:column>
+												<h:outputText value="Apellidos*" style="font-size: 12px;" />
+												<p:inputText style="width:95%"
+													value="#{huespedesRestel.apellido}" autocomplete="off" />
+											</p:column>
+										</p:row>
+									</p:panelGrid>
+
+									<h:dataTable width="100%" columnClasses="resCol4,resCol2"
+										cellspacing="10" cellpadding="0"
+										value="#{huespedesRestel.hotelSelect.listTypeRoom}"
+										var="entry">
+										<h:column>
+											<p:panelGrid columns="1" style="width:100%;" cellspacing="0"
+												cellpadding="0">
+												<h:dataTable id="roomDesc" value="#{entry.roomsSelected}"
+													var="room" style="width:100%;" cellspacing="0"
+													cellpadding="0">
+													<h:column>
+														<p:panelGrid style="width:100%;font-weight: bold;"
+															cellspacing="0" cellpadding="0" styleClass="noBorder">
+															<p:row>
+																<p:column style="width:70%;text-align:left;">
+																	<h:outputText styleClass="title_text_shadow"
+																		style="width:100%;color:#A44E08;font-size: 12px;"
+																		value="#{room.cantidad} #{room.cantidad > 1 ? 'Habitaciones' : 'Habitación' }" />
+																	<h:outputText styleClass="title_text_shadow"
+																		style="width:100%;font-size: 12px;"
+																		value=" - #{entry.numAdultos} #{entry.numAdultos eq 1 ? 'Adulto':'Adultos'}" />
+																	<h:outputText styleClass="title_text_shadow"
+																		style="width:100%;font-size: 12px;"
+																		value=" #{entry.numChild > 0 ? entry.numChild : '' } #{entry.numChild > 0 ? (entry.numChild eq 1 ? 'Niño': 'Niños'):''}" />
+																</p:column>
+																<p:column style="width:30%;text-align:right;">
+																	<h:outputText
+																		style="color: #841122;font-size: 12px;font-weight:bold;"
+																		value="MXN " />
+																	<h:outputText
+																		style="color: #841122;font-size: 13px;font-weight:bold;"
+																		value="#{room.precioFinalMx}" id="tarifa">
+																		<f:convertNumber minFractionDigits="2"
+																			pattern="$ ###,###.##" />
+																	</h:outputText>
+																	<br />
+																	<h:outputText
+																		style="font-size: 12px;color: #08088A;text-decoration:line-through"
+																		value="#{room.oldPrecioFinalMx}"
+																		rendered="#{room.regimenSeleccionado.changeRate}" />
+																</p:column>
+															</p:row>
+														</p:panelGrid>
+														<p:panelGrid style="width:95%;">
+															<p:row styleClass="noBorder">
+																<p:column>
+																	<h:outputText value="#{room.descripcion}"
+																		escape="false" />
+																</p:column>
+																<p:column>
+																	<h:outputText value="#{room.availStatus.string}" />
+																	<br />
+																	<h:outputText style="color: red;"
+																		value=" #{room.regimenSeleccionado.reembolsableStr}" />
+																</p:column>
+																<p:column style="width:200px">
+																	<h:outputText
+																		value="#{room.regimenSeleccionado.descPlanComida}" />
+																</p:column>
+															</p:row>
+
+														</p:panelGrid>
+
+													</h:column>
+
+												</h:dataTable>
+
+											</p:panelGrid>
+										</h:column>
+									</h:dataTable>
+									<br />
+									<h:panelGrid style="width:95%; margin:auto;"
+										rendered="#{not empty huespedesRestel.politicaCancel.mensajeCanc}">
+
+										<h:panelGrid style="text-align: left;font-size: 11px;">
+											<h:outputText value="POLITICA DE CANCELACION "
+												style="font-weight: bold;color: #8A0808;" />
+
+											<h:panelGrid style="margin-left: 10px;">
+												<h:panelGroup>
+													<h:outputText
+														value="#{huespedesRestel.politicaCancel.mensajeCanc}"
+														escape="false"
+														style="font-size: 12px;word-wrap:break-word;white-space: pre-wrap;" />
+													<h:outputText value=" ¹"
+														style="color: #8A0808;font-size: 13px;" />
+												</h:panelGroup>
+											</h:panelGrid>
+										</h:panelGrid>
+										<h:panelGrid
+											rendered="#{not empty huespedesRestel.politicaCancel.observacionesHotel}">
+											<h:panelGrid style="width: 100%;text-align: left;">
+												<h:outputText value="OBSERVACIONES Y CARGOS ADICIONALES"
+													style="font-size: 12px;font-weight: bold;color: #8A0808;text-align: left" />
+												<h:panelGrid style="margin-left: 10px;">
+													<p:repeat
+														value="#{huespedesRestel.politicaCancel.observacionesHotel}"
+														var="obs">
+														<h:outputText value="#{obs}" escape="false"
+															style="font-size: 12px;word-wrap:break-word;white-space: pre-wrap;" />
+														<br />
+													</p:repeat>
+												</h:panelGrid>
+											</h:panelGrid>
+										</h:panelGrid>
+										<h:panelGrid>
+											<h:panelGrid
+												style="width: 100%;text-align: left;margin-left: 11px;"
+												columns="2">
+												<h:outputText style="color: #8A0808;font-size: 13px;"
+													value="¹" />
+												<h:outputText
+													value="Las fechas se calculan en base a la zona horaria (GMT) indicada."
+													style="font-size: 11px;color: #8A0808;font-style: italic;" />
+											</h:panelGrid>
+										</h:panelGrid>
+									</h:panelGrid>
+								</p:column>
+							</p:row>
+						</p:panelGrid>
+
+
+						<!-- FIN HABITACIONES -->
+
+						<p:panelGrid
+							style="width:97%; margin:auto;text-align:center;font-size: 12px;padding:0px;"
+							styleClass="panelInformation">
+							<p:row>
+								<p:column style="text-align: center;height:30px;"
+									styleClass="titleColor">
+									<h:outputText styleClass="title_text_shadow"
+										value="Forma de pago" />
+								</p:column>
+							</p:row>
+							<p:row>
+								<p:column style="padding:0px;">
+									<br />
+									<p:selectOneButton value="#{huespedesRestel.payment.type}"
+										id="styBtnPayment">
+										<f:selectItem itemLabel="Paga después" itemValue="PD"
+											itemDisabled="#{huespedesRestel.politicaCancel.entraEnGastos}" />
+										<f:selectItem itemLabel="Transferencia" itemValue="DT"
+											itemDisabled="#{huespedesRestel.politicaCancel.entraEnGastos or datosManaged.acceso('REGISTRAR_FORMA_PAGO') or datosManaged.acceso('HIDE_PAGO_TRANSFERENCIA')}" />
+										<f:selectItem itemLabel="Pagar en Contravel" itemValue="CPC"
+											itemDisabled="#{not datosManaged.acceso('REGISTRAR_FORMA_PAGO')}" />
+										<f:selectItem itemLabel="Pago Inmediato con Crédito"
+											itemValue="PC"
+											itemDisabled="#{not huespedesRestel.politicaCancel.validaCredito or datosManaged.acceso('REGISTRAR_FORMA_PAGO')}" />
+										<f:selectItem itemLabel="Pago Inmediato con Tarjeta"
+											itemValue="PT"
+											itemDisabled="#{not huespedesRestel.politicaCancel.validaParaReserv}" />
+										<p:ajax update="panelPagoTarjeta,precioLateralIzqId,btnsPanel"
+											listener="#{huespedesRestel.updatePayType}" />
+									</p:selectOneButton>
+									<h:panelGrid
+										rendered="#{huespedesRestel.politicaCancel.entraEnGastos}"
+										style="margin:10px auto;">
+										<h:outputText
+											value="Esta reservación entra en GASTOS DE CANCELACIÓN"
+											style="font-size: 13px;color:red;" />
+									</h:panelGrid>
+									<h:panelGrid cellpadding="0" cellspacing="0"
+										id="nomAgenciaBnkId"
+										style="text-align: center;width: 100%;font-weight: bold;background: white;">
+										<h:outputText
+											value="#{huespedesRestel.agenciaSelect.nombreAgencia}"
+											rendered="#{huespedesRestel.payment.type eq 'PT'}" />
+									</h:panelGrid>
+									<h:panelGroup layout="block"
+										style="width:100%;margin-top:15px;background-color:#F5F7FA;"
+										id="panelPagoTarjeta">
+										<h:panelGrid
+											rendered="#{huespedesRestel.payment.type eq 'PD'}"
+											style="margin:auto;padding:30px;">
+											<h:outputText value="Reserva Ahora y Paga después"
+												style="font-weight:bold;font-size:13px;" />
+											<br />
+											<h:panelGroup>
+												<h:outputText value="Tienes para pagar hasta el día: "
+													style="font-size:13px;" />
+												<h:outputText
+													value=" #{huespedesRestel.politicaCancel.fechaLimite}"
+													style="color:#009442;" styleClass="title_text_shadow" />
+											</h:panelGroup>
+										</h:panelGrid>
+										<h:panelGrid
+											rendered="#{huespedesRestel.payment.type eq 'DT'}"
+											style="padding:30px;border-top:1px solid #DDDDDD;width:100%;">
+											<h:panelGrid style="margin:auto;">
+												<h:panelGrid style="width: 100%; text-align: center;">
+													<h:outputText styleClass="title_text_shadow"
+														style="font-size:12px;margin: auto;"
+														value="Depósito/Transferencia" />
+												</h:panelGrid>
+												<p:panelGrid styleClass="tablaCuentas"
+													columnClasses=",columnTextCenter,columnTextCenter">
+													<f:facet name="header">
+														<p:row>
+															<p:column>Banco</p:column>
+															<p:column>Cuenta de Cheques</p:column>
+															<p:column>CLABE</p:column>
+														</p:row>
+													</f:facet>
+													<p:row>
+														<p:column>BBVA BANCOMER</p:column>
+														<p:column styleClass="columnTextCenter">0167293348</p:column>
+														<p:column styleClass="columnTextCenter">012180001672933483</p:column>
+													</p:row>
+													<p:row>
+														<p:column>BANCA SANTANDER (MÉXICO)</p:column>
+														<p:column styleClass="columnTextCenter">92001519169</p:column>
+														<p:column styleClass="columnTextCenter">014180920015191699</p:column>
+													</p:row>
+													<p:row>
+														<p:column>BANORTE</p:column>
+														<p:column styleClass="columnTextCenter">819297181</p:column>
+														<p:column styleClass="columnTextCenter">072180008192971816</p:column>
+													</p:row>
+												</p:panelGrid>
+												<br />
+												<br />
+												<h:panelGroup layout="block"
+													style="width:100%;text-align:center;"
+													styleClass="title_text_shadow">
+													<h:outputText
+														value="#{huespedesRestel.montoTotalTransferencia}">
+														<f:convertNumber minFractionDigits="2"
+															pattern="$ ###,###.## MXN" />
+													</h:outputText>
+												</h:panelGroup>
+												<h:panelGrid layout="block">
+													<h:outputText
+														value="Enviar la ficha de depósito o copia de la transferencia antes de las 17:00 horas de la fecha limite de pago al correo" />
+													<h:outputText
+														value=" y llamar al CAA para confirmar el pago y envío del Bono de confirmación" />
+												</h:panelGrid>
+												<h:panelGroup layout="block"
+													style="width:100%;text-align:center;"
+													styleClass="title_text_shadow">
+													<h:panelGroup layout="block"
+														style="width:100%;text-align:center;"
+														styleClass="title_text_shadow">
+																Teléfono:<strong
+															style="font-variant: normal; color: blue;">55361790</strong>
+													</h:panelGroup>
+												</h:panelGroup>
+											</h:panelGrid>
+										</h:panelGrid>
+										<h:panelGrid
+											rendered="#{huespedesRestel.payment.type eq 'PC'}"
+											style="margin:auto;padding:30px;">
+											<h:outputText value="Paga con tu crédito Contravel"
+												style="font-weight:bold;font-size:13px;" />
+											<br />
+											<h:panelGrid cellpadding="0" cellspacing="0"
+												style="margin:auto;width:280px;" columns="2"
+												rendered="false">
+												<h:outputText value="Crédito disponible"
+													style="font-size: 14px;" />
+												<h:outputText style="color:#088A08;font-weight:bold;"
+													value="$ #{huespedesRestel.credito.cantidadStr} MXN"
+													styleClass="title_text_shadow" />
+											</h:panelGrid>
+											<h:panelGroup layout="block"
+												style="width:100%;text-align:center;"
+												styleClass="title_text_shadow">
+												<h:outputText
+													value="#{huespedesRestel.montoTotalTransferencia}">
+													<f:convertNumber minFractionDigits="2"
+														pattern="$ ###,###.## MXN" />
+												</h:outputText>
+											</h:panelGroup>
+											<br />
+										</h:panelGrid>
+										<h:panelGrid
+											rendered="#{huespedesRestel.payment.type eq 'CPC'}"
+											style="margin:auto;padding:30px;">
+											<h:outputText value="Confirma el pago de la agencia"
+												style="font-weight:bold;font-size:13px;" />
+											<h:panelGrid cellpadding="0" cellspacing="0"
+												style="text-align: center;width: 100%;">
+												<h:outputText
+													value="#{huespedesRestel.agenciaSelect.nombreAgencia}" />
+											</h:panelGrid>
+											<br />
+											<h:panelGrid cellpadding="0" cellspacing="10"
+												style="text-align: left;" columns="2"
+												rendered="#{datosManaged.acceso('REGISTRAR_FORMA_PAGO')}">
+												<h:outputText value="Forma de Pago"
+													style="font-size: 12px;font-weight:bold;" />
+												<h:outputText value="Precio pagado"
+													style="font-size: 12px;font-weight:bold;" />
+												<p:selectOneMenu
+													value="#{huespedesRestel.payment.typeContravel}"
+													styleClass="payerMenuSty">
+													<f:selectItem itemLabel="Depósito/Transferencia"
+														itemValue="CONFIRMACION" />
+													<f:selectItem itemLabel="Con crédito de agencia"
+														itemValue="CREDITO" />
+													<f:selectItem itemLabel="Tarjeta Bancaria"
+														itemValue="TBANCARIA" />
+													<f:selectItem itemLabel="Tarjeta AMEX" itemValue="AMEX" />
+												</p:selectOneMenu>
+
+												<p:selectOneMenu
+													value="#{huespedesRestel.payment.montoContravel}"
+													styleClass="payerMenuSty">
+													<f:selectItem
+														itemLabel="Neto Agencia $ #{huespedesRestel.hotelSelect.precioAgenciaMx}"
+														itemValue="AGENCIA" />
+													<f:selectItem
+														itemLabel="Precio publico $ #{huespedesRestel.hotelSelect.precioTotalMx}"
+														itemValue="PUBLICO" />
+												</p:selectOneMenu>
+											</h:panelGrid>
+										</h:panelGrid>
+										<h:panelGrid
+											rendered="#{huespedesRestel.payment.type eq 'PT'}"
+											style="padding:20px 10px 20px 10px;width:100%;border-top:1px solid #DDDDDD;"
+											cellspacing="0" columns="2"
+											columnClasses="columnInfoLeftPT,columnInfoCenterPT">
+											<h:panelGrid styleClass="panelOptionsDT">
+												<h:panelGroup style="" layout="block" id="bankTypeId">
+													<p:selectOneMenu
+														value="#{huespedesRestel.payment.cardTypeFirma}"
+														style="text-align:left;" styleClass="payerMenuSty">
+														<f:selectItem itemLabel="Cualquier Tarjeta"
+															itemValue="SIN_FIRMA" />
+														<c:if test="#{empty huespedesRestel.tarjetasFirmaAgencia}">
+															<f:selectItem itemLabel="Tarjeta en Expediente"
+																itemValue="CON_FIRMA"
+																itemDisabled="#{empty huespedesRestel.tarjetasFirma}" />
+														</c:if>
+														<c:if
+															test="#{datosManaged.acceso('CARGA_TARJETAS') and (not empty huespedesRestel.tarjetasFirmaAgencia) }">
+															<f:selectItem itemLabel="Tarjeta en Expediente"
+																itemValue="CON_FIRMA_AG" />
+														</c:if>
+														<p:ajax
+															update="totalTarjeta,precioTarjeta,imgValidatorId,dataCybersId,panelCardId,precioLateralIzqId"
+															listener="#{huespedesRestel.updateCardTypeFirma}" />
+													</p:selectOneMenu>
+												</h:panelGroup>
+												<p:selectOneMenu value="#{huespedesRestel.payment.payer}"
+													style="text-align:left;width:85%;"
+													styleClass="payerMenuSty">
+													<f:selectItem itemLabel="Precio Público"
+														itemValue="PUBLICO" />
+													<f:selectItem itemLabel="Precio Neto" itemValue="AGENCIA" />
+													<p:ajax
+														update="totalTarjeta,precioTarjeta,bankTypeId,precioLateralIzqId,numCuotas2"
+														listener="#{huespedesRestel.updatePayer}" />
+												</p:selectOneMenu>
+												<br />
+												<h:panelGrid columns="1" columnClasses="columnAlignTop"
+													styleClass="montoTarjeta">
+													<h:panelGroup layout="block"
+														style="width:100%;text-align:right;">
+														<h:outputText styleClass="icon-info-circle"
+															style="color:#971122;font-size:16px;display:none;"
+															id="ptId" />
+													</h:panelGroup>
+													<h:panelGroup layout="block" id="totalTarjeta"
+														style="margin-left:10px;width:170px;"
+														styleClass="parentPrecio">
+														<h:panelGroup layout="block" style="width:100%;"
+															styleClass="#{((huespedesRestel.payment.payer eq 'PUBLICO') or (huespedesRestel.payment.payer eq 'PUBLICO_SIN_COMISION_BANCARIA'))?'pagaPublico':'pagaNeto'}">
+															<!--
+																<h:panelGrid columns="2" columnClasses="cbAlignLeft,cbAlignRight" style="width:100%;" rendered="#{datosManaged.isCargoBancario}">
+																	<h:outputText value="Total" style="font-size:10px;font-weight:bold;"/>
+																	<h:outputText value="#{huespedesRestel.payment.precioBase}" style="font-size:12px;font-weight:bold;">
+																		<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##"/>
+																	</h:outputText>
+																</h:panelGrid>
+																
+																
+																
+																	<h:panelGrid columns="2" columnClasses="cbAlignLeft,cbAlignRight" style="width:100%;" rendered="#{datosManaged.isCargoBancario}">
+																	<h:outputText value="Impuestos" rendered="#{huespedesRestel.payment.cargoBancario > 0}" style="font-size:10px;font-weight:bold;"/>
+																	<h:outputText value="#{huespedesRestel.payment.cargoBancario}" rendered="#{huespedesRestel.payment.cargoBancario > 0}" style="font-size:12px;font-weight:bold;">
+																		<f:convertNumber minFractionDigits="2" pattern="$ ###,###.##"/>
+																	</h:outputText>
+																	</h:panelGrid>				
+																 -->
+
+
+
+															<h:panelGrid columns="2"
+																columnClasses="cbAlignLeft,cbAlignRight"
+																style="width:100%;">
+																<h:outputText value="Cargo Total"
+																	style="font-size:11px;font-weight:bold;color:#9B1122;" />
+																<h:outputText
+																	value="#{huespedesRestel.payment.precioTotal}"
+																	style="color:#9B1122;font-size: 18px;"
+																	styleClass="title_text_shadow">
+																	<f:convertNumber minFractionDigits="2"
+																		pattern="$ ###,###.##" />
+																</h:outputText>
+															</h:panelGrid>
+														</h:panelGroup>
+														<p:blockUI block="totalTarjeta" widgetVar="bui">
+															<h:panelGrid>
+																<h:graphicImage value="/image/ajax-loader1.gif"
+																	style="width:25px" />
+															</h:panelGrid>
+														</p:blockUI>
+													</h:panelGroup>
+
+												</h:panelGrid>
+
+												<p:overlayPanel for="ptId" hideEffect="fade"
+													style="width:180px">
+													<h:panelGrid id="precioTarjeta">
+														<h:outputText value="" style="font-size:10px;" />
+														<h:panelGrid columns="2" style="text-align:left;">
+															<h:outputText value="Total" style="font-size:10px;" />
+															<h:outputText
+																value="#{huespedesRestel.payment.precioBase}"
+																style="font-size:12px;font-weight:bold;">
+																<f:convertNumber minFractionDigits="2"
+																	pattern="$ ###,###.##" />
+															</h:outputText>
+															<h:outputText value="Cargo bancario"
+																style="font-size:10px;" />
+															<h:outputText
+																value="#{huespedesRestel.payment.cargoBancario}"
+																style="font-size:12px;font-weight:bold;">
+																<f:convertNumber minFractionDigits="2"
+																	pattern="$ ###,###.##" />
+															</h:outputText>
+														</h:panelGrid>
+														<h:panelGroup style="color:#9B1122;width:130px;"
+															layout="block">
+															<h:outputText value="MXN"
+																style="font-size:10px;font-weight:bold;" />
+															<h:outputText
+																value="#{huespedesRestel.payment.precioTotal}"
+																style="font-size:13px;font-weight:bold;">
+																<f:convertNumber minFractionDigits="2"
+																	pattern="$ ###,###.##" />
+															</h:outputText>
+														</h:panelGroup>
+													</h:panelGrid>
+												</p:overlayPanel>
+												<p:spacer style="height:50px;" />
+												<h:panelGroup styleClass="imageSecureCard" layout="block"
+													id="imgValidatorId">
+													<h:graphicImage value="/image/3dsecure.png"
+														style="width:125px;margin:auto;" />
+													<h:graphicImage value="/image/cybersource3.png"
+														style="width:128px;margin:auto;" />
+													<h:panelGrid styleClass="boxSecureMethod">
+														<h:graphicImage value="/image/amx_sk_72min.png"
+															style="width:120px;margin:auto;" />
+													</h:panelGrid>
+												</h:panelGroup>
+											</h:panelGrid>
+
+
+											<h:panelGrid styleClass="panelDT" cellpadding="0"
+												cellspacing="0">
+												<h:panelGrid styleClass="panelHeaderDT" cellpadding="0"
+													cellspacing="0">
+													<h:outputText value="DATOS DE LA TARJETA"
+														style="color:#3D5267;font-weight:bold;" />
+												</h:panelGrid>
+
+												<h:panelGroup layout="block" id="MessageBBVA">
+													<h:panelGroup layout="block"
+														style="background-color:#ffe399; padding: 5px"
+														rendered="#{huespedesRestel.isBbva}">
+														<h:graphicImage value="/image/bbva_wallet.png"
+															width="40px" />
+														<h:outputLabel
+															value="Si su pago es con tarjeta de débito BBVA favor de realizarlo con de su tarjeta virtual wallet"
+															style="vertical-align: super" />
+													</h:panelGroup>
+												</h:panelGroup>
+
+												<h:panelGrid
+													style="margin:auto;text-align:left;padding:20px 0 0px 0;"
+													columns="2" cellspacing="10" id="panelCardId">
+													<h:outputText value="Elige el tipo de tarjeta *" />
+													<h:panelGrid columns="3"
+														style="width:200px;margin:auto;text-align:center;"
+														id="panelBankType">
+														<h:commandLink>
+															<f:setPropertyActionListener value="VISA"
+																target="#{huespedesRestel.payment.bankType}" />
+															<p:ajax event="click"
+																update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2,precioLateralIzqId"
+																listener="#{huespedesRestel.selectCardType('VISA')}" />
+															<h:panelGroup layout="block"
+																styleClass="#{huespedesRestel.payment.bankType eq 'VISA'?'selectBankType':'noselectBankType'}"
+																style="padding: 4px 0px;width:55px;">
+																<div class="check"></div>
+																<h:graphicImage value="/image/visa_min.png" />
+															</h:panelGroup>
+														</h:commandLink>
+														<h:commandLink>
+															<f:setPropertyActionListener value="MC"
+																target="#{huespedesRestel.payment.bankType}" />
+															<p:ajax event="click"
+																update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2,precioLateralIzqId"
+																listener="#{huespedesRestel.selectCardType('MC')}" />
+															<h:panelGroup layout="block"
+																styleClass="#{huespedesRestel.payment.bankType eq 'MC'?'selectBankType':'noselectBankType'}"
+																style="padding: 4px 0px;width:55px;">
+																<div class="check"></div>
+																<h:graphicImage value="/image/mc_min.png" />
+															</h:panelGroup>
+														</h:commandLink>
+														<h:commandLink>
+															<f:setPropertyActionListener value="AX"
+																target="#{huespedesRestel.payment.bankType}" />
+															<p:ajax event="click"
+																update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2,precioLateralIzqId"
+																listener="#{huespedesRestel.selectCardType('AX')}" />
+															<h:panelGroup layout="block"
+																styleClass="#{huespedesRestel.payment.bankType eq 'AX'?'selectBankType':'noselectBankType'}"
+																style="padding: 4px 0px;width:55px;">
+																<div class="check"></div>
+																<h:graphicImage value="/image/amex_min.png" />
+															</h:panelGroup>
+														</h:commandLink>
+													</h:panelGrid>
+
+													<h:outputText value="Número de tarjeta *" />
+													<h:panelGroup layout="block" id="panelCreditCardId">
+														<p:inputMask id="cc"
+															value="#{huespedesRestel.payment.creditCard}"
+															rendered="#{huespedesRestel.payment.cardTypeFirma eq 'SIN_FIRMA'}"
+															style="width:100%;text-align:center;font-size:14px !important;letter-spacing: 3px"
+															mask="9999 9999 9999? 9999">
+															<p:ajax event="change"
+																listener="#{huespedesRestel.reviewCard}"
+																update="totalTarjeta,precioTarjeta,panelBankType,fieldCvvID,numCuotas1,numCuotas2,precioLateralIzqId,MessageBBVA" />
+														</p:inputMask>
+
+														<p:selectOneMenu value="#{huespedesRestel.payment.firma}"
+															converter="#{huespedesRestel.converterFirmas}"
+															rendered="#{huespedesRestel.payment.cardTypeFirma ne 'SIN_FIRMA'}"
+															style="text-align:center;width:200px;"
+															styleClass="cardNumMenuSty">
+															<f:selectItems
+																value="#{huespedesRestel.tarjetasFirmaList}" var="firma"
+																itemLabel="#{firma.numTarjetaBulletStr}"
+																itemValue="#{firma}" />
+															<p:ajax
+																update="totalTarjeta,precioTarjeta,dataCybersId,panelCardId,fieldCvvID,numCuotas1,numCuotas2,precioLateralIzqId"
+																listener="#{huespedesRestel.updateFirmaSelect}"
+																onstart="PF('bui').show();"
+																oncomplete="PF('bui').hide();" />
+														</p:selectOneMenu>
+													</h:panelGroup>
+
+													<h:panelGroup layout="block" id="numCuotas1">
+														<h:outputText value="Pagos fijos"
+															rendered="#{huespedesRestel.payment.showInstallments}" />
+													</h:panelGroup>
+
+													<h:panelGroup layout="block" id="numCuotas2">
+														<p:selectOneMenu
+															value="#{huespedesRestel.payment.installments}"
+															rendered="#{huespedesRestel.payment.showInstallments}"
+															style="text-align:center;width:200px;"
+															styleClass="cardNumMenuSty">
+															<f:selectItems
+																value="#{huespedesRestel.payment.installmentsMap}"
+																var="cuotas" />
+															<p:ajax
+																update="totalTarjeta,precioTarjeta,precioLateralIzqId"
+																listener="#{huespedesRestel.updateInstallments}"
+																onstart="PF('bui').show();"
+																oncomplete="PF('bui').hide();" />
+														</p:selectOneMenu>
+													</h:panelGroup>
+													<h:outputText value="Vigencia *" />
+													<h:panelGrid columns="2" style="margin: auto; text-align: center; width: 100%" columnClasses="col-month, col-year">
+															<p:selectOneMenu value="#{huespedesRestel.payment.month}" style="text-align: center; width: 100%">
+																<f:selectItems value="#{huespedesRestel.months}" styleClass="centered-option" />
+															</p:selectOneMenu>
+															<p:selectOneMenu value="#{huespedesRestel.payment.year}" style="text-align: center; width: 100%">
+																<f:selectItems value="#{huespedesRestel.years}" styleClass="centered-option" />
+															</p:selectOneMenu>
+													</h:panelGrid>
+													<h:panelGrid>
+														<h:panelGroup id="infoCVV">
+															<h:panelGroup style="display:grid;" id="fieldCvvID">
+															<h:outputText value="CVV *" />
+																<p:inputText
+																	maxlength="#{huespedesRestel.payment.bankType eq 'AX'? 4 : 3}"
+																	size="10" id="cvvId2"
+																	onkeydown="enmaskBlur('formHoteles:cvvId2','formHoteles:cvvId',false);"
+																	onkeyup="enmaskBlur('formHoteles:cvvId2','formHoteles:cvvId',false);"
+																	style="width:100%;font-size:12px !important;text-align:center;"
+																	autocomplete="off">
+																	<p:keyFilter regEx="/[\d\-\.]/" />
+																</p:inputText>
+															</h:panelGroup>
+															<h:inputHidden id="cvvId"
+																value="#{huespedesRestel.payment.cvv}" />
+														</h:panelGroup>
+													</h:panelGrid>
+													<h:panelGroup>
+														<h:outputText value="Tipo de Tarjeta *" />
+														<p:selectOneMenu
+															value="#{huespedesRestel.payment.typeCard}"
+															style="text-align:left;width:100%;"
+															styleClass="payerMenuSty" class="select-pago">
+															<f:selectItem itemLabel="Selecciona una Opcion"
+																itemValue="#{false}" noSelectionOption="true" />
+															<f:selectItem itemLabel="Tarjeta Credito" itemValue="CR" />
+															<f:selectItem itemLabel="Tarjeta Debito" itemValue="DB" />
+														</p:selectOneMenu>
+													</h:panelGroup>
+												</h:panelGrid>
+												<h:panelGroup layout="block" id="dataCybersId">
+													<h:panelGroup layout="block"
+														style="margin-left:50px; margin-right: 50px;text-align:left;">
+														<h:outputText value="Titular *" />
+														<h:panelGrid columns="2" style="text-align:left; width:100%" columnClasses="col-1, col-2">
+															<p:inputText styleClass="inputCs" id="nameCC"
+																value="#{huespedesRestel.payment.firstName}" style="width: 100%" />
+															<p:inputText styleClass="inputCs" id="appCC"
+																value="#{huespedesRestel.payment.lastName}" style="width: 100%" />
+															<p:watermark for="nameCC" value="Nombre" />
+															<p:watermark for="appCC" value="Apellido" />
+														</h:panelGrid>
+														<h:panelGrid columns="2" style="text-align:left; width:100%">
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Calle *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.street}" style="width: 100%"/>
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Número Exterior *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.streetNumber}" style="width: 100%">
+																	<p:keyFilter regEx="/[\d\-\.]/" />
+																</p:inputText>
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Colonia *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.streetCol}" style="width: 100%" />
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Delegación/Municipio*"
+																	escape="false" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.streetDel}" style="width: 100%" />
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Pais *" />
+																<p:selectOneMenu
+																	value="#{huespedesRestel.payment.country}">
+																	<f:selectItems value="#{huespedesRestel.paises}" />
+																	<p:ajax update="estadoId"
+																		listener="#{huespedesRestel.updateMenuEstado}" />
+																</p:selectOneMenu>
+
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Estado *" />
+																<h:panelGroup layout="block" id="estadoId">
+																	<p:selectOneMenu
+																		value="#{huespedesRestel.payment.state}"
+																		converter="#{huespedesRestel.converterEstado}"  style="width: 100%;">
+																		<f:selectItems value="#{huespedesRestel.estados}"
+																			var="estado" itemLabel="#{estado.nombre}"
+																			itemValue="#{estado}" />
+																	</p:selectOneMenu>
+																</h:panelGroup>
+
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Ciudad *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.city}" style="width: 100%" />
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="C. P. *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.postalCode}" style="width: 100%">
+																	<p:keyFilter regEx="/[\d\-\.]/" />
+																</p:inputText>
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Email *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.email}" style="width: 100%" />
+															</h:panelGroup>
+															<h:panelGroup layout="block"
+																style="margin:0;display: grid;">
+																<h:outputText value="Telefono *" />
+																<p:inputText styleClass="inputCs"
+																	value="#{huespedesRestel.payment.phoneNumber}" style="width: 100%">
+																	<p:keyFilter regEx="/[\d\-\.]/" />
+																</p:inputText>
+															</h:panelGroup>
+														</h:panelGrid>
+													</h:panelGroup>
+												</h:panelGroup>
+												<p:spacer style="height:40px;" />
+											</h:panelGrid>
+										</h:panelGrid>
+									</h:panelGroup>
+								</p:column>
+							</p:row>
+						</p:panelGrid>
+
+
+						<h:panelGrid
+							style="width: 100%;font-size: 12px;padding: 10px 40px; text-align: center;"
+							rendered="#{huespedesRestel.politicaCancel.validaParaReserv}">
+							<p:messages id="messages" showDetail="true" closable="true">
+								<p:autoUpdate />
+							</p:messages>
+							<h:panelGroup layout="block" id="redirectMessageId"
+								style="width:100%;text-align:center;font-size:14px;color:#ff4735;font-weight:bold;">
+								<h:outputText id="txt_count"
+									rendered="#{not huespedesRestel.dataView.showBtnNext}"
+									value="Será redireccionado en #{datosManaged.countRedirect} segundos" />
+								<p:poll autoStart="false" widgetVar="pollSearch" id="pollSearch"
+									async="true" listener="#{datosManaged.countRedirect}"
+									update="txt_count" interval="#{datosManaged.countRedirect+1}"
+									rendered="#{not huespedesRestel.dataView.showBtnNext}" />
+							</h:panelGroup>
+							<h:panelGroup>
+								<p:selectBooleanCheckbox
+									value="#{huespedesRestel.terminosCondiciones}" />
+								<h:outputText value=" He leído y acepto los " />
+								<a href="./PDFs/TERMINOS Y CONDICIONES RESTEL.pdf"
+									onclick="window.open(this.href,this.target,'width=680,height=500,location=no,toolbar=no,directories=no,status=no,menubar=no,scrollbars=no,resizable=yes,dependent=yes,top=150,left=100');return false;"
+									target="_blank" style="color: blue !important;">
+									T&Eacute;RMINOS Y CONDICIONES </a>
+							</h:panelGroup>
+							<br />
+							<h:panelGroup id="btnsPanel">
+								<p:commandButton value="Regresar"
+									action="#{huespedesRestel.regresar}"
+									onstart="PF('blockUI').block()"
+									oncomplete="PF('blockUI').unblock()" style="width: 135px;"
+									styleClass="ui-toolbar-group-left buttonInputBack" />
+								<p:commandButton value="#{huespedesRestel.txtBtnNext}"
+									action="#{huespedesRestel.creaReservacion}"
+									update="btnsPanel,redirectMessageId"
+									rendered="#{huespedesRestel.dataView.showBtnNext}"
+									onstart="PF('blockUI').block()"
+									oncomplete="PF('blockUI').unblock()"
+									onclick="this.disabled=true;" style="width: 140px;"
+									styleClass="ui-toolbar-group-right buttonInputNext" />
+							</h:panelGroup>
+						</h:panelGrid>
+						<p />
+						<h:panelGrid style="margin:auto;" styleClass="ui-shadow"
+							rendered="#{not huespedesRestel.politicaCancel.validaParaReserv}">
+							<h:panelGrid columns="1"
+								style="width:100%;text-align: center; padding:5px 40px;">
+								<h:outputText
+									value="#{huespedesRestel.politicaCancel.causaInvalida}"
+									style="font-weight: bold;color: red;" />
+								<h:outputText value=" " />
+								<h:outputText
+									value="Favor de contactar al Centro de Atención a Agencias (CAA) de Contravel para generar la reservación y pago de la misma." />
+								<p:separator />
+								<h:panelGroup style="font-size:12px;">
+									<p:commandButton value="REGRESAR"
+										action="#{huespedesRestel.regresar}"
+										onstart="PF('blockUI').block()"
+										oncomplete="PF('blockUI').unblock()"
+										styleClass="buttonInputBack" />
+								</h:panelGroup>
+							</h:panelGrid>
+						</h:panelGrid>
+
+						<p:accordionPanel style="font-size: 12px;width:97%;"
+							activeIndex="0"
+							rendered="#{huespedesRestel.politicaCancel.validaParaReserv}">
+							<p:tab title="Aviso de privacidad">
+								<h:panelGrid columns="2" cellpadding="10">
+									<p>En cumplimiento con lo establecido por la Ley Federal de
+										Protección de Datos Personales en Posesión de Particulares,
+										CONSOTRAVEL S.A.P.I de C.V buscará que el tratamiento de sus
+										datos personales o sensibles, entendidos todos aquellos datos
+										que puedan identificarle, tal como su nombre y apellido,
+										número de teléfono, dirección postal y de correo electrónico,
+										la información sobre su tarjeta de crédito etc; (“Datos”), se
+										recaben con la única finalidad de garantizar y pagar los
+										servicios solicitados por su representada, por lo que serán
+										tratados bajo estrictas medidas de seguridad, garantizando su
+										confidencialidad.</p>
+								</h:panelGrid>
+							</p:tab>
+						</p:accordionPanel>
+					</h:panelGrid>
+				</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+		<div id="inset_form"></div>
+		<pe:blockUI id="blockUI" widgetVar="blockUI"
+			style="border-radius:15px;padding:14px">
+			<h:panelGrid columns="1">
+				<h:panelGrid
+					style="text-align: center;margin-bottom: 20px;padding: 40px 20px;">
+					<h:graphicImage rendered="false" value="image/cargandoH.gif"
+						style="margin-right: 12px; vertical-align: middle;" />
+					<h:graphicImage value="/image/img_contravel_animation2.gif"
+						style="vertical-align: middle;" />
+					<br />
+					<h:outputText styleClass="glow" value="Procesando..."
+						style="white-space: nowrap;font-size: 25px;" />
+				</h:panelGrid>
+			</h:panelGrid>
+		</pe:blockUI>
+
+		<iframe
+			style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;"
+			src="https://h.online-metrix.net/fp/tags?org_id=9ozphlqx&amp;session_id=banorteixe#{huespedesRestel.refCode}">
+		</iframe>
+	</ui:define>
+</ui:composition>
+</html>

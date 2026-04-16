@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions">
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<link rel="icon" type="image/png" href="./image/logo-operadora.ico" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+	<link href="./styles/inicio.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+	<script type="text/javascript" src="scripts/scriptsHoteles.js"></script>
+	<script src="scripts/modernizr.custom.63321.js"></script>
+	<title>Contravel | Hoteles</title>
+</h:head>
+<h:body onload="creacion()">
+	<h:panelGroup id="panelLogin" layout="block"
+		style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+		<h:panelGrid id="panelLogin2" columnClasses="col-form">
+			<h:panelGrid id="divLogin" style="width:100%">
+				<h:form id="formLogin">
+					<h:inputHidden id="pagar" value="#{loginManaged.pagar}" />
+					<h:inputHidden id="globalizer" value="#{loginManaged.globalizer}" />
+					<p:watermark for="usuario" value="Usuario" />
+					<p:watermark for="contrasena" value="Contraseña" />
+					<h:graphicImage value="/image/LogoOperadora.png"
+						styleClass="login-logo" />
+					<h:panelGrid styleClass="form-1">
+						<h:panelGrid style="width: 100%">
+							<h:panelGroup styleClass="field">
+								<p:inputText id="usuario" style="margin-bottom: 0"
+									value="#{loginManaged.user}" label="Usuario *" />
+								<i class="fa fa-user" />
+							</h:panelGroup>
+							<h:panelGroup styleClass="field">
+								<p:password id="contrasena" style=" margin-top: 8px"
+									value="#{loginManaged.password}" label="Contraseña *" />
+								<i class="fa fa-lock" />
+							</h:panelGroup>
+							<f:facet name="footer">
+								<p:commandButton styleClass="button-flat" value="Entrar"
+									ajax="false" action="#{loginManaged.login}"
+									onstart="PF('blockUI').block()"
+									oncomplete="PF('blockUI').unblock()" />
+							</f:facet>
+						</h:panelGrid>
+					</h:panelGrid>
+					<h:panelGrid columns="2" styleClass="datosLogin">
+						<p:messages styleClass="messages" id="messages" showDetail="true"
+							closable="true" showIcon="false"
+							rendered="#{not empty facesContext.messageList}">
+						</p:messages>
+						<p:autoUpdate target="messages" />
+					</h:panelGrid>
+					<p:remoteCommand name="redirectLogin"
+						action="#{loginManaged.redirect}" autoRun="true" />
+				</h:form>
+			</h:panelGrid>
+		</h:panelGrid>
+	</h:panelGroup>
+	<pe:blockUI widgetVar="blockUI"
+		style="border-radius: 15px; padding: 14px">
+		<h:panelGrid columns="2">
+			<h:graphicImage value="/image/cargandoH.gif"
+				style="margin-right: 12px; vertical-align: middle" />
+			<h:outputText value="Cargando..."
+				style="white-space: nowrap; font-size: 25px" />
+		</h:panelGrid>
+	</pe:blockUI>
+	<script type="text/javascript">
+  		window.onload = function () {
+    		var messages = document.getElementById("formLogin:messages");
+    		if (messages) {
+      			setTimeout(() => {
+        		messages.style.display = 'none';
+      		}, 5000);
+    		}
+  		};
+	</script>
+</h:body>
+</html>

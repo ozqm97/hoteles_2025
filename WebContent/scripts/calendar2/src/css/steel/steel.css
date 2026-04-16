@@ -1,0 +1,56 @@
+.DynarchCalendar-focused {
+  background-color: #fff;
+}
+
+.DynarchCalendar-topBar {
+	background-color: #007ad9;
+}
+
+.DynarchCalendar-bottomBar {
+ /* background: url("brushed-steel.jpg") no-repeat 50% 50%;*/
+}
+
+.DynarchCalendar-hover-title,
+.DynarchCalendar-hover-navBtn,
+.DynarchCalendar-menu table td div.DynarchCalendar-hover-navBtn {
+  background-color: #f6942c;
+}
+
+.DynarchCalendar-hover-bottomBar-today {
+	 background-color: #ffff;
+	 color:#007ad9 !important;
+}
+.DynarchCalendar-hover-title div,
+.DynarchCalendar-hover-navBtn div { background-color: transparent; }
+
+.DynarchCalendar-pressed-title,
+.DynarchCalendar-pressed-navBtn,
+.DynarchCalendar-pressed-bottomBar-today,
+.DynarchCalendar-menu table td div.DynarchCalendar-pressed-navBtn {
+  background-color: #f6942c;
+}
+.DynarchCalendar-pressed-title div,
+.DynarchCalendar-pressed-navBtn div { background-color: transparent; }
+
+.DynarchCalendar-hover-week,
+.DynarchCalendar-focused .DynarchCalendar-hover-week {
+  background: #ddd url("coolbg.png") repeat-x 0 50%;
+}
+
+.DynarchCalendar {
+
+}
+
+.DynarchCalendar-day-selected {
+  background-color: #f6942c;
+  color: #fff !important;
+}
+
+.DynarchCalendar-day-today.DynarchCalendar-day-selected {
+  background-color: #1864fc;
+  color: #fff !important;
+}
+
+.DynarchCalendar-focused .DynarchCalendar-body {
+  background: url("../shadow-b.png") repeat-x 0 0;
+}

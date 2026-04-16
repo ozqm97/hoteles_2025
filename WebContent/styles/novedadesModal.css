@@ -1,0 +1,137 @@
+/* Overlay tipo modal semi-transparente */
+.ui-widget-overlay {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Dialogo estilo Buefy-like */
+.ui-dialog.ui-widget {
+  border-radius: 8px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18) !important;
+  border: none !important;
+  background-color: #fff !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  padding: 0 !important;
+  max-width: 700px !important;
+  width: 90% !important;
+  animation: fadeInScale 0.25s ease forwards;
+}
+
+/* Animación para abrir */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Cabecera minimalista */
+.ui-dialog-titlebar {
+  background-color: #f9fafb !important;
+  border-bottom: 1px solid #eaeaea !important;
+  padding: 14px 20px !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+  color: #363636 !important;
+  border-radius: 8px 8px 0 0 !important;
+  box-shadow: none !important;
+}
+
+/* Botón cerrar simple */
+.ui-dialog-titlebar-close {
+  color: #888 !important;
+  font-size: 20px !important;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ui-dialog-titlebar-close:hover {
+  opacity: 1;
+  color: #000 !important;
+}
+
+/* Contenido sin relleno extra, scroll si mucho contenido */
+.ui-dialog-content {
+  max-height: 500px !important;
+  overflow-y: auto !important;
+  font-size: 15px !important;
+  color: #4a4a4a !important;
+  background-color: #fff !important;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .ui-dialog {
+    width: 95% !important;
+    max-width: none !important;
+    height: auto !important;
+    top: 10px !important;
+  }
+  .ui-dialog-content {
+    max-height: 300px !important;
+  }
+}
+
+/* Contenedor DataGrid como menú sin borde */
+.ui-datagrid-no-border {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px; /* espacio entre items */
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ui-widget-content{
+	border: none;
+}
+
+/* Cada ítem del menú (h:outputLink) */
+.ui-datagrid-no-border h\:outputLink,
+.ui-datagrid-no-border a {
+  flex: 1 1 calc(50% - 12px); /* 2 columnas con espacio */
+  font-size: 14px !important;
+  color: #444;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 0; /* Sin bordes redondeados */
+  background: transparent; /* Fondo transparente */
+  display: block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+  border: none; /* Sin bordes */
+}
+
+/* Hover: resaltado tipo menú */
+.ui-datagrid-no-border h\:outputLink:hover,
+.ui-datagrid-no-border a:hover {
+  background-color: #f0f4ff; /* fondo suave al pasar mouse */
+  color: #1a4ed8; /* color azul vivo */
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+/* Focus visible para accesibilidad */
+.ui-datagrid-no-border h\:outputLink:focus,
+.ui-datagrid-no-border a:focus {
+  outline: 2px solid #1a4ed8;
+  outline-offset: 2px;
+}
+
+#panelNovedadesId tbody tr td table {
+	width: 100%;
+}
+
+/* Responsive: 1 columna en móvil */
+@media (max-width: 480px) {
+  .ui-datagrid-no-border h\:outputLink,
+  .ui-datagrid-no-border a {
+    flex: 1 1 100% !important;
+  }
+}

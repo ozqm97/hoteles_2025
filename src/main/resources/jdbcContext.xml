@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:tx="http://www.springframework.org/schema/tx"
+    xsi:schemaLocation="
+      http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+      http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.3.xsd
+      http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.3.xsd">	
+
+	
+ <!--   	<bean id="dataSourceMySQL" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+ 		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://192.168.168.40:3506/hoteles" />
+		<property name="username" value="contravel" />
+		<property name="password" value="Contravel19#" />
+	</bean>
+	
+	<bean id="dataSourceFirmas" class="org.apache.commons.dbcp.BasicDataSource"
+		destroy-method="close">
+		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://192.168.168.40:3506/interfase" />
+		<property name="username" value="contravel" />
+		<property name="password" value="Contravel19#" />
+	</bean> -->
+	
+
+<bean id="dataSourceMySQL" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://127.0.0.1:3306/contrave_hoteles" />
+		<property name="username" value="oz" />
+		<property name="password" value="C@d@v6r1@970809*" />
+	</bean>
+	
+	<bean id="dataSourceFirmas" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://127.0.0.1:3306/contrave_interfase" />
+		<property name="username" value="oz" />
+		<property name="password" value="C@d@v6r1@970809*" />
+	</bean>
+
+	<bean id="dataSourceAdmin" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://127.0.0.1:3306/contravel_admin" />
+		<property name="username" value="oz" />
+		<property name="password" value="C@d@v6r1@970809*" />
+	</bean>
+
+<!--
+
+ 	<bean id="dataSourceMySQL"
+		class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="jdbc/dsHCON" />
+	</bean>
+
+	<bean id="dataSourceFirmas"
+		class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="jdbc/serverInterfase" />
+	</bean>
+
+	<bean id="dataSourceAdmin"
+		class="org.springframework.jndi.JndiObjectFactoryBean"
+		lazy-init="default">
+		<property name="jndiName" value="jdbc/Admin" />
+	</bean>  
+  		--> 
+</beans>

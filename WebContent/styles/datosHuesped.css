@@ -1,0 +1,241 @@
+.pTitle{
+	padding-left: 0;
+	padding-right: 0;
+	padding-top: 0;
+	margin: 0 0 0 0;
+	
+}
+.pCamp{
+	padding-left: 0;
+	padding-right: 0;
+	padding-top: 0;
+	margin: 0 0 0 0;
+}
+
+
+
+.titleInfo{
+	font-size: 22px;
+	padding: 5px 5px 7px 20px;
+}
+
+.colMailAgencia{
+	width: 450px;
+}
+
+.boxHuesped{
+	border: 1px solid black !important;
+	padding-bottom: 10px;
+    border-radius: 30px !important;
+	-moz-border-radius: 30px !important;
+	-webkit-border-radius: 30px !important;
+}
+
+.title_text_shadow
+{
+	font-size: 16px;
+	/* text-shadow: rgba(0, 0, 0, 0.3) 1px 3px 6px, rgba(255, 255, 255, 0.4) 0px -4px 30px; */
+	font-weight: bold;
+	font-style: italic;
+	color: #0a4f71;
+}
+
+.resCol1{
+	vertical-align: top;
+}
+.resCol2{
+	/*border:1px solid;*/
+	text-align: center;
+	font-size: 14px;
+}
+.resCol3{
+	width: 100px;
+	border:1px solid;
+}
+.resCol4{
+	/*border:1px solid;*/
+	text-align: center;
+	font-size: 14px;
+	/* border:1px solid #dddddd; */
+}
+
+.pricemark {
+    background: #D84613 none repeat scroll 0 0;
+    border-radius: 4px;
+    color: white;
+    display: inline-block;
+    height: 12px;
+    text-align: center;
+    width: 11px;
+    font-size: 9px;
+    font-weight:bold;
+    cursor: default;
+    line-height: 1.4em;
+}
+
+#formHoteles\:styBtnPayment .ui-state-default{
+	background-image: none;
+	width: 210px;
+}
+
+#formHoteles\:styBtnPayment span.ui-button-text{
+	padding: .7em 2em;
+}
+
+#formHoteles\:styBtnPayment .ui-state-active{
+	background-color: #009442;
+	color:white;
+	text-shadow:none;
+}
+
+#formHoteles\:styBtnPayment .ui-state-disabled{
+	display: none;
+}
+
+#formHoteles\:agenciaPojo_input{
+	text-align:center;
+}
+
+
+.titleColor{
+	background-color:#e2e2e2;
+}
+
+.columnInfoLeftPT{
+	width: 28%;
+	vertical-align: top;
+}
+.columnInfoCenterPT{
+	
+}
+.panelOptionsDT{
+	width: 200px;
+	margin:auto;
+}
+.panelDT{
+	background:#FFF;
+	border: 1px solid #ddd;
+	min-width:500px;
+	margin:auto auto auto 3%;
+}
+.panelHeaderDT{
+	border-bottom:1px solid #ddd;
+	background-color: #157cb2;
+	width:100%;
+	text-align:left;
+	padding:10px;
+}
+.imageSecureCard{
+	display:grid;
+	grid-row-gap: 20px;
+}
+.montoTarjeta{
+	height:110px;
+	margin:auto;
+}
+
+.inputCs{
+	width: 100% !important;
+}
+
+.cardNumMenuSty{
+	box-shadow:none;
+	border-radius: 0px;
+	width: 98% !important;
+	min-width: 125px !important;
+}
+.cardNumMenuSty .ui-inputfield{
+	margin:3px 3px 0 10px;
+	box-shadow:none;
+}
+.cardNumMenuSty .ui-state-hover{
+	box-shadow:none;
+}
+.cardNumMenuSty span.ui-icon-triangle-1-s{
+	margin-top: 8px !important;
+}
+
+.cardNumMenuSty div.ui-selectonemenu-trigger{
+	background:none;
+}
+
+.panelInformation .ui-widget-content {
+    border: 1px solid #b3b3b3;
+}
+.panelSticky{
+	position: -webkit-sticky; /* Safari */
+    position: sticky;
+	top: 98px;
+}
+.cbAlignRight{
+	text-align: right;
+}
+.cbCargoFinalR{
+	text-align: right;
+}
+.cbAlignLeft{
+	text-align: left;
+}
+.cbCargoFinalL{
+	text-align: left;
+}
+
+.boxSecureMethod{
+	width: 130px;
+	height: 60px;
+	margin: auto;
+	border: 1px solid #adadad;
+	box-shadow: 1px 1px 2px 1px rgba(181, 181, 181, 0.6);
+	background: #f3f3f3;
+}
+
+.pagaPublico{
+	visibility: visible;
+}
+.pagaNeto{
+	visibility: hidden;
+}
+
+
+div.parentPrecio:hover .pagaNeto{
+	visibility: visible;
+}
+	
+.txtField input{
+	height: 20px;
+    width: 140px;
+    text-align: center;
+}
+
+.timerClock{
+	position: absolute;
+	left: 94vw;
+	top:14vh;
+}
+
+#formHoteles\:timeReserva{
+	font-size: 16px !important;
+	color: #b94e00;
+}
+
+.col-month {
+  width: 80%;
+}
+
+.col-year {
+  width: 20%;
+}
+
+.col-1, .col-2{
+	width: 50%;
+}
+
+.centered-option {
+  text-align: center;
+}
+
+.panelGeneral{
+	display: flex; 
+	flex-direction: column;
+	align-items: center;
+}

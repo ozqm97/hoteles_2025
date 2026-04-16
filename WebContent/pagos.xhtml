@@ -1,0 +1,23 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+      
+	<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+	
+		<ui:define name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+			
+			<title>Pagos</title>
+			
+		</ui:define>
+		<ui:define name="content">
+			<h:form id="formNovedad">
+				<h:outputText value="#{listenerPago.conexion}"></h:outputText>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,120 @@
+/**
+ * PackageListResponse.java
+ *
+ * This file was auto-generated from WSDL
+ * by the Apache Axis 1.4 Apr 22, 2006 (06:55:48 PDT) WSDL2Java emitter.
+ */
+
+package es.juniper.www.webservice._2007;
+
+public class PackageListResponse  implements java.io.Serializable {
+    private es.juniper.www.webservice._2007.JP_StaticDataRS packageListRS;
+
+    public PackageListResponse() {
+    }
+
+    public PackageListResponse(
+           es.juniper.www.webservice._2007.JP_StaticDataRS packageListRS) {
+           this.packageListRS = packageListRS;
+    }
+
+
+    /**
+     * Gets the packageListRS value for this PackageListResponse.
+     * 
+     * @return packageListRS
+     */
+    public es.juniper.www.webservice._2007.JP_StaticDataRS getPackageListRS() {
+        return packageListRS;
+    }
+
+
+    /**
+     * Sets the packageListRS value for this PackageListResponse.
+     * 
+     * @param packageListRS
+     */
+    public void setPackageListRS(es.juniper.www.webservice._2007.JP_StaticDataRS packageListRS) {
+        this.packageListRS = packageListRS;
+    }
+
+    private java.lang.Object __equalsCalc = null;
+    public synchronized boolean equals(java.lang.Object obj) {
+        if (!(obj instanceof PackageListResponse)) return false;
+        PackageListResponse other = (PackageListResponse) obj;
+        if (obj == null) return false;
+        if (this == obj) return true;
+        if (__equalsCalc != null) {
+            return (__equalsCalc == obj);
+        }
+        __equalsCalc = obj;
+        boolean _equals;
+        _equals = true && 
+            ((this.packageListRS==null && other.getPackageListRS()==null) || 
+             (this.packageListRS!=null &&
+              this.packageListRS.equals(other.getPackageListRS())));
+        __equalsCalc = null;
+        return _equals;
+    }
+
+    private boolean __hashCodeCalc = false;
+    public synchronized int hashCode() {
+        if (__hashCodeCalc) {
+            return 0;
+        }
+        __hashCodeCalc = true;
+        int _hashCode = 1;
+        if (getPackageListRS() != null) {
+            _hashCode += getPackageListRS().hashCode();
+        }
+        __hashCodeCalc = false;
+        return _hashCode;
+    }
+
+    // Type metadata
+    private static org.apache.axis.description.TypeDesc typeDesc =
+        new org.apache.axis.description.TypeDesc(PackageListResponse.class, true);
+
+    static {
+        typeDesc.setXmlType(new javax.xml.namespace.QName("http://www.juniper.es/webservice/2007/", ">PackageListResponse"));
+        org.apache.axis.description.ElementDesc elemField = new org.apache.axis.description.ElementDesc();
+        elemField.setFieldName("packageListRS");
+        elemField.setXmlName(new javax.xml.namespace.QName("http://www.juniper.es/webservice/2007/", "PackageListRS"));
+        elemField.setXmlType(new javax.xml.namespace.QName("http://www.juniper.es/webservice/2007/", "JP_StaticDataRS"));
+        elemField.setMinOccurs(0);
+        elemField.setNillable(false);
+        typeDesc.addFieldDesc(elemField);
+    }
+
+    /**
+     * Return type metadata object
+     */
+    public static org.apache.axis.description.TypeDesc getTypeDesc() {
+        return typeDesc;
+    }
+
+    /**
+     * Get Custom Serializer
+     */
+    public static org.apache.axis.encoding.Serializer getSerializer(
+           java.lang.String mechType, 
+           java.lang.Class _javaType,  
+           javax.xml.namespace.QName _xmlType) {
+        return 
+          new  org.apache.axis.encoding.ser.BeanSerializer(
+            _javaType, _xmlType, typeDesc);
+    }
+
+    /**
+     * Get Custom Deserializer
+     */
+    public static org.apache.axis.encoding.Deserializer getDeserializer(
+           java.lang.String mechType, 
+           java.lang.Class _javaType,  
+           javax.xml.namespace.QName _xmlType) {
+        return 
+          new  org.apache.axis.encoding.ser.BeanDeserializer(
+            _javaType, _xmlType, typeDesc);
+    }
+
+}

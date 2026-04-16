@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+      
+	<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+	
+		<ui:define name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+			<link href="./styles/novedad.css" rel="stylesheet" type="text/css"/>
+			<h:outputScript library="js" name="calendar_es.js" />
+			<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?language=es&amp;key=#{datosManaged.apiKeyMaps}"></script>
+			
+			<script type="text/javascript">
+				var currentMarker = null;
+				 
+			    function handlePointClick(event) {
+			        if(currentMarker === null) {
+			            document.getElementById('formNovedad:lat').value = event.latLng.lat();
+			            document.getElementById('formNovedad:lng').value = event.latLng.lng();
+			 
+			            currentMarker = new google.maps.Marker({
+			                position:new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
+			            });
+			            
+			            currentMarker.setDraggable(true);
+			 			
+			            PF('geoMap').addOverlay(currentMarker);
+			 			
+			            PF('dlg').show();
+			        }
+			    }
+			 
+			    function markerAddComplete() {
+			        var title = document.getElementById('formNovedad:title');
+			        currentMarker.setTitle(title.value);
+			        title.value = "";
+			 
+			        currentMarker = null;
+			        PF('dlg').hide();
+			    }
+			 
+			    function cancel() {
+			        PF('dlg').hide();
+			        currentMarker.setMap(null);
+			        currentMarker = null;
+			 
+			        return false;
+			    }
+			</script>
+			
+			<title>Destinos</title>
+		</ui:define>
+		<ui:define name="content">
+			<p:growl id="messages" showDetail="true" />
+			<h:form id="formNovedad">
+				<p:growl id="msgs" showDetail="true" autoUpdate="true"/>
+				<p:confirmDialog widgetVar="confirmationAux" message="Aux" header="AuxEnter" severity="alert">
+					<p:commandButton value="Si" actionListener="#{datosManaged.auxButtonEnter}"  oncomplete="PF('confirmationAux').hide();" />
+    			</p:confirmDialog>
+				
+				<h:panelGrid columns="3" style="width: 100%;" styleClass="cajadebusqueda" columnClasses="alignTop,alignTop">
+				
+					<h:panelGrid style="width: 400px;">
+						<h:panelGroup>
+							<p:inputText value="#{destinosManaged.paisCve}" rendered="false"/>
+							<p:selectOneMenu value="#{destinosManaged.paisCve}" style="width: 100px;">
+				            	<f:selectItems value="#{destinosManaged.paisesCustomStr}" />
+				            </p:selectOneMenu>
+				            <p:spacer style="width: 20px;"/>
+							<p:commandButton value="Cargar Destinos" action="#{destinosManaged.searchListaCustom}" icon="ui-icon-search" update="listaCustom" />
+							<p:spacer style="width: 10px;"/>
+							<p:commandButton value="Ver todos en Mapa" action="#{destinosManaged.verTodosDestinos}" update="geoGmap" />
+						</h:panelGroup>
+						<p:dataTable value="#{destinosManaged.listaGeoCustom}" var="custom" id="listaCustom"
+								emptyMessage="" rowsPerPageTemplate="20,50" paginatorTemplate="{CurrentPageReport}  {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+								rowIndexVar="rowIdSeg">
+							
+									<p:column  headerText="Destino" filterBy="#{custom.nombre}" filterStyle="width: 60px;" >
+										<h:outputText value="#{custom.nombre}" style="font-size: 12px;"/>
+									</p:column>
+									<p:column  headerText="Pais">
+										<h:outputText value="#{custom.pais}" style="font-size: 12px;"/>
+									</p:column>
+									<p:column  headerText="Mapa" style="width: 60px;">
+										<p:commandButton value="Mostrar" action="#{destinosManaged.verEnMapa}" update=":formNovedad:geoGmap">
+											<f:setPropertyActionListener value="#{custom}" target="#{destinosManaged.destinoSelectCustom}"/>
+										</p:commandButton>
+									</p:column>
+									<p:column  headerText="Borrar" style="width: 40px;">
+										<p:commandButton icon="ui-icon-circle-minus" action="#{destinosManaged.deleteCustom}" update=":formNovedad:listaCustom">
+											<f:setPropertyActionListener value="#{custom}" target="#{destinosManaged.destinoSelectCustom}"/>
+										</p:commandButton>
+									</p:column>
+									
+						</p:dataTable>
+					</h:panelGrid>
+					<h:panelGrid style="width: 100%;" styleClass="cajadebusqueda">
+						<h:panelGrid style="width: 100%;" columns="3" >
+							<h:outputText value="Destino" style="font-size: 12px;"/>
+							<p:inputText style="width:95%" value="#{destinosManaged.destino}" />
+							<p:commandButton value="Buscar" action="#{destinosManaged.completeDestinosWsGeo}" update="geoGmap"/>
+						</h:panelGrid>
+						<p:gmap zoom="10" type="ROADMAP" style="width:600px;height:400px" id="geoGmap" widgetVar="geoMap" onPointClick="handlePointClick(event);"
+							center="#{destinosManaged.centerGeoMap}" model="#{destinosManaged.geoModel}" mapTypeControl="false" navigationControl="false">
+							
+							<p:ajax event="markerDrag" listener="#{destinosManaged.onMarkerDrag}" update=":messages"/>
+						</p:gmap>
+						<h:panelGrid  id="listaNewId" style="width: 200px;" styleClass="cajadebusqueda">
+						
+							<h:dataTable value="#{destinosManaged.markerListNew}" var="ctr">
+								<h:column>
+									<h:panelGrid columns="3" >
+										<h:outputText value="#{ctr.title}" style="font-size: 12px;"/>
+										<h:outputText value="#{ctr.data.cve}" style="font-size: 12px;"/>
+										<h:outputText value="#{ctr.data.descripcion}" style="font-size: 12px;"/>
+										<h:outputText value="#{ctr.latlng.lat}" style="font-size: 12px;"/>
+										<h:outputText value="#{ctr.latlng.lng}" style="font-size: 12px;"/>
+									</h:panelGrid>
+									<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+								</h:column>
+							</h:dataTable>
+							<p:commandButton value="Guardar" id="btnGuardar" action="#{destinosManaged.guardar}" icon="ui-icon-search" update="listaNewId" />
+						</h:panelGrid>
+					</h:panelGrid>
+				</h:panelGrid>
+				<p:dialog widgetVar="dlg" showEffect="fade" closable="false">
+				        <h:panelGrid columns="2">
+				            <h:outputLabel for="title" value="Title:" />
+				            <p:inputText id="title" value="#{destinosManaged.title}" />
+				            <h:outputLabel for="title" value="Pais:" />
+				            <p:selectOneMenu id="console" value="#{destinosManaged.paisSelect}" style="width:125px" converter="#{destinosManaged.paisConvert}">
+				            	<f:selectItems value="#{destinosManaged.paises}" var="pais" itemLabel="#{pais.descripcion}" itemValue="#{pais}" />
+				            </p:selectOneMenu>
+				 
+				            <f:facet name="footer">
+				                <p:commandButton value="Add" actionListener="#{destinosManaged.addMarker}" update=":messages,listaNewId" oncomplete="markerAddComplete();" />
+				                <p:commandButton value="Cancel" onclick="return cancel()" />
+				            </f:facet>
+				        </h:panelGrid>
+				 
+				        <h:inputHidden id="lat" value="#{destinosManaged.lat}" />
+				        <h:inputHidden id="lng" value="#{destinosManaged.lng}" />
+				</p:dialog>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

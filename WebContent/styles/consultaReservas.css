@@ -1,0 +1,270 @@
+.styleBorderNone{
+	border: 0px;
+}
+
+#formHoteles\:listaReservas{
+	border: 0px;
+}
+
+.coumnData1{
+	width: 520px;
+}
+
+.ui-menubar{
+	margin-bottom: 0px;
+}
+
+.title_text_shadow
+{
+	font-size: 16px;
+	text-shadow: rgba(0, 0, 0, 0.3) 1px 3px 6px, rgba(255, 255, 255, 0.4) 0px -4px 30px !important;
+	font-weight: bold;
+	font-style: italic;
+	color: #2D2B8B !important;
+}
+
+.barDivision{
+	border: 0px;
+    border-top: 1px solid #DCDFE8;
+}
+
+.txtTitle{
+	font-size: 15px;
+	/* color: #5a5a65;
+	color: #9e295d; */
+	color: #39627d;
+	font-weight: bold;
+	margin:10px 30px;
+}
+.txtTitleColor{
+	/* color: #5a5a65;
+	color:#9e295d; */
+	color: #39627d;
+}
+
+.messageBusiness{ 
+	background-color: beige; 
+	padding: 2px; 
+	color: black; 
+	font-size: small; 
+	text-align: center; 
+	border: solid 1px darkgoldenrod; 
+}
+
+.panelDetallesHotel{
+	margin:10px 40px;
+}
+
+.panelInformationConsulta{
+	width: 90%;
+	clear:both;
+	background-color:#F2F3F8;
+	/**background-image: url("http://www.jsftoolbox.com/images/v2/main-bg2.gif");*/
+	background-position: center bottom;
+    background-repeat: no-repeat;
+    border: 1px solid #b8b8b8;
+    padding: 0px 0px;
+    font-family: Arial,Helvetica,sans-serif;
+	font-size: 14px;
+}
+
+.panelDatosBusqueda{
+	width: 90%;
+	clear:both;
+	background-color:white;
+	padding:10px;
+	/**background-image: url("http://www.jsftoolbox.com/images/v2/main-bg2.gif");*/
+	background-position: center bottom;
+    background-repeat: no-repeat;
+    border: 1px solid #b8b8b8;
+    font-family: Arial,Helvetica,sans-serif;
+	font-size: 12px;
+}
+
+.panelExpand{
+	background: #F2F3F8;
+	border: 1px solid #F2F3F8;
+}
+
+.panelDatosHotel{
+	margin:15px 10px;
+	box-sizing: border-box;
+}
+
+.textPayment{
+	background: rgba(255, 255, 255, 0.5) none repeat scroll 0 0;
+    left: 0;
+    padding: 15px;
+    transition: all 0.5s ease-in-out 0s;
+    width: 100%;
+    position: relative;
+    border-collapse: collapse;
+    height: 100%;
+}
+
+.txtTooltip{
+	font-size: 12px;
+	padding: 10px;
+	text-align: justify;
+}
+
+.colLeftPayment{
+	vertical-align: top;
+	margin-right: 20px;
+}
+
+.colRigthPayment{
+	vertical-align: top;
+}
+
+.panelrounded {
+	border: 1px solid #C8C8C8;
+    -moz-border-radius: 3px 10px; /* Borde redondeado en Firefox */
+	border-radius: 2px 2px; /* Borde redondeado */
+	padding: 0px;
+}
+
+.textWeight1{
+	width : 45px;
+	font-weight: bold;
+	color: #373737;
+}
+
+.textWeight2{
+	width : 85px;
+	font-weight: bold;
+	color: #373737;
+}
+
+.textoPrecioSelect{
+	font-weight:bold;
+	color: #841122;
+	font-size: 18px;
+}
+
+.columnNoBorderDetMontos{
+	width: 325px;
+	border: 0px !important;
+	vertical-align: top;
+	padding: 0 5px !important;
+}
+
+.columnNoBorder{
+	border: 0px !important;
+	vertical-align: top;
+	padding: 0 !important;
+}
+.columnNoBorderObs{
+	border: 0px !important;
+	text-align: left;
+	padding: 3px 5px !important;
+}
+.columnNoBorderMsg{
+	border: 0px !important;
+	text-align: center;
+	padding: 3px 5px !important;
+}
+
+.columnNoBorderRate{
+	border: 0px !important;
+	text-align: left;
+	padding: 3px 0px !important;
+}
+
+.columnNoBorderTextCenter{
+	border: 0px !important;
+	text-align: center;
+	padding: 3px 5px !important;
+}
+
+.columnSize-60{
+	width: 60%;
+}
+.columnSize-50{
+	width: 50%;
+}
+.columnSize-40{
+	width: 40%;
+}
+
+.columnTitulos1{
+	border: 0px !important;
+	width: 60px;
+}
+
+.columnTitulos2{
+	border: 0px !important;
+	width: 80px;
+	color: #424246;
+}
+.columnDatos2{
+	color: #424246;
+}
+
+.columnTitulos3{
+	border: 0px !important;
+	width: 105px;
+}
+.rowStyleTableSimple{
+	background: none;
+	margin:5px 30px;
+}
+
+.ui-datatable-tablewrapper{
+	overflow: visible;
+}
+.panleLogoColumn{
+	width: 350px;
+	
+}
+.centerPanel2{
+	vertical-align: middle;
+	width: 100%;
+	max-width:900px;
+	border-radius: 5px;
+    background-repeat: no-repeat;
+    padding: 7px 5px;
+    font-family:Helvetica,Arial,sans-serif;
+	color:#252525;
+	font-size: 12px;
+}
+.centerPanel3{
+	 padding: 8px 7px;
+}
+.panelServicios{
+	border:1px solid #333333;
+	width:100%;
+	font-family:Helvetica,Arial,sans-serif;
+	color:#252525;
+	font-size: 12px;
+}
+
+div.ui-selectonebutton .ui-state-default{
+	background-image: none;
+	height: 30px;
+	width: 200px;
+}
+
+div.ui-selectonebutton span.ui-button-text{
+	padding: .7em 2em;
+}
+
+div.ui-selectonebutton .ui-state-active{
+	background-color: #009442;
+	color:white;
+	text-shadow:none;
+}
+
+div.ui-selectonebutton .ui-state-disabled{
+	display: none;
+}
+
+.ui-datatable-even td, .ui-datatable-odd td{
+	height: 30px;
+}
+.styleCveReserva{
+	font-size:13px;
+	color:#2d2b8b;
+	font-style: italic;
+	font-weight: bold;
+}

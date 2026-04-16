@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:tx="http://www.springframework.org/schema/tx"
+    xmlns:jaxws="http://cxf.apache.org/jaxws" 
+    xsi:schemaLocation="
+      http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+      http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.3.xsd
+      http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.3.xsd
+      http://cxf.apache.org/jaxws http://cxf.apache.org/schemas/jaxws.xsd">	
+	
+	
+	<import resource="classpath:META-INF/cxf/cxf.xml" />
+	<!-- <import resource="classpath:META-INF/cxf/cxf-extension-soap.xml" />
+	<import resource="classpath:META-INF/cxf/cxf-servlet.xml" /> -->
+	
+   <!--  <bean id="serviceHoteles" class="com.contravel.ws.soap.HotelesContravelWs" /> -->
+    <!-- <bean id="adminHoteles" class="com.ws.contravel.service.AdminServiceWs" /> -->
+    
+	
+	<!--<jaxws:endpoint id="WSTestService" implementor="#serviceTest" address="/WSTest" />
+	<jaxws:endpoint id="WSTestPortal" implementor="#servicePortal" address="/WSPortal" />
+	<jaxws:endpoint id="WSPrepagoRenta" implementor="#serviceDPR" address="/WSPrepagoRenta" />
+	
+-->
+	<!-- <jaxws:endpoint id="WSHotelesContravel" implementor="#serviceHoteles" address="/WSHotelesContravel" /> -->
+	<!-- <jaxws:endpoint id="WSAdminService" implementor="#adminHoteles" address="/WSAdminService" /> -->
+
+</beans>

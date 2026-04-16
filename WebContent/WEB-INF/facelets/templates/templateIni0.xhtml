@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:pe="http://primefaces.org/ui/extensions">
+<f:view contentType="text/html">
+
+	<h:head>
+		<link href="./styles/global.css" rel="stylesheet" type="text/css"/>
+		<link href="./styles/styletheme.css" rel="stylesheet" type="text/css"/>
+		<f:event type="preRenderView" listener="#{sessionManaged.verificaLoggin}"/>
+		<ui:insert name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		</ui:insert>
+	</h:head>
+	<h:body>
+		<div id="layout" class="contenedorPrincipal">
+			<div id="header">
+				<h:form id="formMenuTp">
+						
+						<p:toolbar id="toolbarTop" styleClass="toolbarTop">
+							<p:toolbarGroup align="left">
+								<h:link outcome="busqueda">
+									<h:graphicImage url="/image/logo_contravel_min_c.png" rendered="true" onclick="" ></h:graphicImage>
+								</h:link>
+							</p:toolbarGroup>
+							<p:toolbarGroup align="right" style="padding:0 0 0 0;vertical-align: middle;">
+								<h:panelGrid columns="14">
+									<span class="ui-separator">
+										<span class="ui-icon-black ui-icon-person"></span>
+									</span>
+									
+									<h:outputText value="#{datosManaged.formBeanUser.name}"/>
+									<p:separator style="border:0px;width:20px;" rendered="true"/>
+									
+									<span class="ui-separator">
+										<span class="ui-icon-black ui-icon-bed"></span>
+									</span>
+									<h:outputText value="#{datosManaged.formBeanUser.agencia.nombre} "/>
+									<p:separator style="border:0px;width:20px;" rendered="true" />
+									
+									
+									<h:commandButton styleClass="buttonAlert" id="notifyId" type="button"/>
+									<p:menu overlay="true" trigger="notifyId" id="notifyMenuModel" my="center top" at="bottom" model="#{datosManaged.model}" style="width:240px;"/>
+									
+									<h:panelGroup style="width: 1px;height: 1px;float:right;" rendered="#{datosManaged.formBeanUser.numNotificaciones > 0}">
+										<div id="alertNum" class="alertNumber">
+											#{datosManaged.formBeanUser.numNotificaciones}
+										</div>
+									</h:panelGroup>
+									
+									<h:commandButton styleClass="buttonImproveBtn" id="improveId" type="button" onclick="PF('dialogNovedades').show();" rendered="false">
+										<f:ajax event="click" listener="#{novedadesManaged.cargaNovedades}"/>
+									</h:commandButton>
+									
+									<h:panelGroup id="iconImpId">
+										<div class="buttonImprove" id="#{datosManaged.formBeanUser.infoImportante?'moveImp':'noMoveImp'}">
+											<h:commandButton id="improveId3" onclick="PF('dialogNovedades').show();" ajax="true" rendered="true" styleClass="buttonImproveTransp">
+												<f:ajax event="click" listener="#{novedadesManaged.cargaNovedades}" />
+											</h:commandButton>
+										</div>
+									</h:panelGroup>
+									
+									<h:panelGroup id="improveGroup" rendered="false">
+										<div id="buttonImproveArchId" class="buttonImprove" >
+											<h:commandLink id="improveId2" onclick="PF('dialogNovedades').show();" ajax="true" rendered="#{novedadesManaged.numMejoras > 0}">
+												<h:graphicImage value="/image/exclamacion.png"/>
+												<f:ajax event="click" listener="#{novedadesManaged.cargaNovedades}"/>
+											</h:commandLink>
+										</div>
+									</h:panelGroup>
+									
+									<p:separator style="border:0px;width:7px;" rendered="true" />
+									
+									<h:panelGroup style="width: 1px;height: 1px;float:right;" rendered="false">
+										<div id="alertNum2" class="alertNumber2">
+											#{novedadesManaged.numMejoras}
+										</div>
+									</h:panelGroup>
+									
+									<h:commandButton ajax="false" styleClass="buttonCloseSession" action="#{datosManaged.closeSession}" />
+								
+								</h:panelGrid>
+								
+							</p:toolbarGroup>
+						</p:toolbar>
+						<!-- div id="spacer" style="width:100%px;height: 40px;background:none;">
+							
+						</div-->
+						<div id="logo">
+							<h:panelGroup style="vertical-align: middle;" rendered="false">
+								<h:graphicImage url="/image/banner-hoteles.jpg"></h:graphicImage>
+							</h:panelGroup>
+						</div>
+					<p:dialog id="dialogNovedades" style="height:300px !important;width:700px;top:30px;" header="Nuevas Funcionalidades" showEffect="fade" modal="false" position="center" hideEffect="fade" widgetVar="dialogNovedades" resizable="true">
+						<p:outputPanel style="height:500px !important;width:680px !important">
+							<p:autoUpdate/>
+							<ui:include src="../../../novedadespage.xhtml"/>
+						</p:outputPanel>
+					</p:dialog>
+					
+					
+ 					<p:tooltip for="notifyId" myPosition="top center" atPosition="bottom center">
+						<h:panelGrid styleClass="txtTooltip" cellpadding="0" cellspacing="0">
+							<h:panelGrid style="width: 100%; text-align: center;">
+								<h:outputText styleClass="title_text_shadow_notify" style="font-size:12px;margin: auto;" value="Notificaciones" />
+							</h:panelGrid>
+						</h:panelGrid>
+					</p:tooltip>
+					<p:tooltip for="improveId3" myPosition="top center" atPosition="bottom center">
+						<h:panelGrid styleClass="txtTooltip" cellpadding="0" cellspacing="0">
+							<h:panelGrid style="width: 100%; text-align: center;">
+								<h:outputText styleClass="title_text_shadow_notify" style="font-size:12px;margin: auto;" value="Nuevas Funcionalidades" />
+							</h:panelGrid>
+						</h:panelGrid>
+					</p:tooltip>
+				</h:form>
+			</div>
+			<div id="menu">
+				<ui:insert name="menu">
+					<ui:include src="menu.xhtml"/>
+				</ui:insert>
+			</div>
+			<div id="content" class="contentClass">
+				<ui:insert name="content">
+				<span>Página en construcción</span>
+				</ui:insert>
+			</div>
+			
+		</div>
+		<div id="footer">
+			<h:form id="formExpired">
+				<p:idleMonitor id="idleMon" onidle="PF('sessionTimeOutDialog').show();" timeout="1800000" />
+	            <p:dialog header="#{msg['error.sessionTimeOut.header']}" widgetVar="sessionTimeOutDialog" 
+	             modal="true" fixedCenter="true" closable="false" width="400" visible="false">
+	                 <h:outputText value="#{msg['error.sessionTimeOut.text']}" />
+	                    
+	                    <p:commandButton value="#{msg['error.sessionTimeOut.button']}" ajax="false" action="#{datosManaged.closeSession}" />
+	            </p:dialog>
+	         </h:form>
+				<h:panelGrid styleClass="footerHead" cellpadding="0" cellspacing="0">
+				</h:panelGrid>
+				<h:panelGrid styleClass="footerClass" cellpadding="0" cellspacing="0">
+					
+					<h:panelGrid styleClass="footerData">
+						<br/>
+						<h:outputText value="Derechos Reservados CONTRAVEL Insurgentes Sur No. 1337 Col. Insurgentes Mixcoac, C.P. 03920 Tel.55361790"/>
+								 
+						<br/>
+						
+						<h:commandButton id="comentariosBottom" value="Sugerencias y/o Comentarios" style="font-weight: bold;color:#FFF;background: none;border: 0px;font-size: 14px;"/>
+						<br/>
+					</h:panelGrid>
+				</h:panelGrid>
+		</div>
+	</h:body>
+</f:view>
+</html>

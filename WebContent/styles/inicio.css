@@ -1,0 +1,197 @@
+html, body {
+	background-image: url('../image/operadora.png');
+	background-repeat: no-repeat;
+  	background-attachment: fixed;
+  	background-position: center center;
+  	background-size: cover;
+  	height: 100vh;
+  	margin:0;
+}
+
+#panelLogin {
+    height: 95%;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+}
+
+#panelLogin2 {
+	width: 100%;
+	-webkit-width: 100%; 
+	height: 100%;
+	-webkit-height: 100%; 
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+#panelLogin2 tbody {
+	width: 100%;
+	-webkit-width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#panelLogin2 tbody tr{
+	width: 100% !important;
+	-webkit-width: 100%; 
+	display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#panelLogin2 tbody tr td{
+	width: 100% !important;
+	-webkit-width: 100%; 
+}
+
+.col-form {
+	width: 50%;
+	-webkit-width: 100%; 
+	display: flex;
+	justify-content: center;
+}
+
+#divLogin tbody tr td {
+	width: 100% !important;
+	-webkit-width: 100%; 
+	display:flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#formLogin {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	align-content: center;
+	background-color: rgb(255,255,255,0.8);
+	min-width: 270px;
+	max-width: 350px;
+	border-radius: 10px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-1{
+	width: 100%;
+	-webkit-width: 100%; 
+}
+
+
+.form-1 tbody tr td{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+/* PanelGroup con espacio limpio */
+.field {
+  margin-bottom: 1rem;
+  position: relative;
+  width: 80%;
+}
+
+.field input.ui-inputfield {
+	width: 80%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+    box-shadow: none;
+    outline: none;
+    padding-left: 35px; /* para que no tape el icono */
+}
+/* Focus suave */
+.field input.ui-inputfield:focus {
+  border-color: #5a9bd4;
+  box-shadow: 0 0 5px rgba(90, 155, 212, 0.5);
+}
+
+/* Quitar iconos ui-icon para que quede limpio */
+/* O si quieres que queden, posicionarlos con espacio */
+
+/* Si quieres ocultar los iconos (span.ui-icon), simplemente: */
+.field > span.ui-icon {
+  display: none;
+}
+
+/* Si quieres que el icono quede a la izquierda y separado */
+.field > span.ui-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3498db;
+}
+
+/* Ajustar padding del input para no tapar el icono */
+.field input.ui-inputfield {
+  padding-left: 35px; /* si usas icono visible */
+}
+
+.form-1 tbody tr td table tfoot tr td {
+	align-items: flex-end;
+}
+
+.datosLogin {
+	width: 100%;
+	-webkit-width: 100%; 
+}
+
+.button-flat {
+    background-color: #3498db; /* azul claro */
+    background-position: 0 300px;
+    color: #fff;
+    padding: 6px 0;
+    font-size: 13px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 150px;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.button-flat:hover, .button-flat:active, .button-flat:focus  {
+    background-color: #2980b9; /* azul un poco más oscuro */
+    background-position: 0 300px;
+}
+
+.ui-messages-error, .ui-message-error {
+	border-radius: 10px;
+	border: none !important;
+	font-size: 13px !important;
+	text-align: center;
+}
+
+.fa-user {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #2980b9;
+}
+
+.fa-lock {
+	position: absolute;
+	left: 12px;
+	top: 58%;
+	transform: translateY(-50%);
+	color: #2980b9;
+}
+
+.login-logo {
+	margin-top: 25px;
+	margin-bottom:15px;
+	height: 15vw;
+	max-height: 70px;
+}
+

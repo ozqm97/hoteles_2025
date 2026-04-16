@@ -1,0 +1,372 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions">
+
+<ui:composition>
+	<h:form id="formMenu">
+		<h:panelGroup styleClass="menu-bar-b" layout="block">
+			<p:toolbar styleClass="ui-menubar">
+				<p:toolbarGroup align="right">
+					<p:menuButton value="Reservaciones" styleClass="button-menu">
+						<p:menuitem value="Nueva Busqueda"
+							action="#{datosManaged.cleanSesionSearch}"
+							styleClass="contenidoMenu" />
+						<p:menuitem value="Consulta Reservas"
+							action="#{datosManaged.consultaReservas2}"
+							styleClass="contenidoMenu" />
+					</p:menuButton>
+					<p:menuButton value="Herramientas"
+						rendered="#{datosManaged.acceso('MENU_TOOLS')}"
+						styleClass="button-menu">
+						<p:menuitem value="Conversor Tarifa Neta USD"
+							onclick="PF('tarifaRestel').show()"
+							rendered="#{datosManaged.acceso('TOOL_CONVERSION_NETA')}"
+							styleClass="contenidoMenu" />
+						<p:menuitem value="Novedades" action="#{datosManaged.novedades}"
+							rendered="#{datosManaged.acceso('TOOL_NOVEDADES')}"
+							styleClass="contenidoMenu" />
+						<p:menuitem value="Comentarios"
+							action="#{datosManaged.comentarios}"
+							rendered="#{datosManaged.acceso('TOOL_COMENTARIOS')}"
+							styleClass="contenidoMenu" />
+						<p:menuitem value="Editor Destinos"
+							action="#{datosManaged.destinosEdit}"
+							rendered="#{datosManaged.acceso('TOOL_EDIT_DESTINO')}"
+							styleClass="contenidoMenu" />
+						<p:menuitem value="Recargar datos"
+							actionListener="#{datosManaged.recargarDatosCache}"
+							rendered="#{datosManaged.acceso('TOOL_EDIT_DESTINO')}"
+							styleClass="contenidoMenu" />
+					</p:menuButton>
+					<p:menuButton value="Configuración"
+						rendered="#{datosManaged.acceso('MENU_CONFIGURACION')}"
+						id="menuConfig" styleClass="button-menu">
+						<p:menuitem value="Ajustes de Agencia"
+							action="#{datosManaged.configuracion}" styleClass="contenidoMenu" />
+						<p:menuitem value="Ajustes de sesión"
+							onclick="PF('comisionSesion').show()"
+							rendered="#{datosManaged.acceso('COMISIONES_SESSION')}"
+							styleClass="contenidoMenu" />
+						<p:menuitem value="Tipo de cambio"
+							onclick="PF('tipoCambio').show()" styleClass="contenidoMenu" />
+					</p:menuButton>
+					<p:menuButton value="Desarrollo"
+						rendered="#{datosManaged.acceso('MENU_DESARROLLO')}"
+						styleClass="button-menu">
+						<p:menuitem value="Sesiones" update="sessionId"
+							onclick="PF('sesionesActivas').show()" styleClass="contenidoMenu" />
+					</p:menuButton>
+				</p:toolbarGroup>
+				<p:toolbarGroup align="left">
+
+				</p:toolbarGroup>
+				<p:toolbarGroup align="right">
+					<p:commandButton id="commentsBtn" rendered="false"
+						icon="ui-icon-comment"
+						style="font-size: 10px !important;height:25px;border:1px solid #008bcf;"
+						value="Sugerencias y comentarios" type="button" />
+					<p:spacer width="20" />
+				</p:toolbarGroup>
+			</p:toolbar>
+		</h:panelGroup>
+		<p:growl id="msgMenu" for="msgMenu" showDetail="true">
+			<p:autoUpdate />
+		</p:growl>
+		<p:dialog styleClass="overlayDialog" header="Tipo de cambio"
+			widgetVar="tipoCambio" modal="false" showEffect="fade"
+			hideEffect="fade" resizable="false">
+			<p:outputPanel>
+				<h:panelGrid columns="3"
+					style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;"
+					id="panelTC">
+					<h:panelGroup style="width: 100%;">
+						<h:outputText value="$ 1 " style="font-size: 14px;" />
+						<h:outputText value="USD " style="font-size: 10px;" />
+					</h:panelGroup>
+					<h:outputText value=" = " style="font-size: 14px;" />
+					<h:panelGroup style="width: 100%;">
+						<h:outputText value="$ #{datosManaged.tipoCambio} "
+							style="font-size: 14px;" />
+						<h:outputText value="MXN " style="font-size: 10px;" />
+					</h:panelGroup>
+				</h:panelGrid>
+
+			</p:outputPanel>
+		</p:dialog>
+		<p:dialog styleClass="overlayDialog"
+			header="Conversor Tarifa Neta USD" widgetVar="tarifaRestel"
+			modal="false" showEffect="fade" hideEffect="fade" resizable="false">
+			<p:outputPanel>
+				<h:panelGrid columns="2"
+					style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;"
+					id="panelTarifaRestel">
+					<h:outputText value="Tarifa Neta USD:" />
+					<p:inputNumber
+						onclick="this.setSelectionRange(0, this.value.length)"
+						value="#{datosManaged.tarifaNetaRestel}" />
+
+					<h:outputText value="Tipo de cambio:" />
+					<p:inputText onclick="this.setSelectionRange(0, this.value.length)"
+						value="#{datosManaged.tipoCambioConversor}" />
+
+					<h:outputText value="" />
+					<p:commandButton value="Calcula"
+						action="#{datosManaged.convierteTarifaRestel}" ajax="true"
+						update="tarifaCalculoRs" />
+					<p:spacer />
+					<p:spacer />
+					<h:outputText value="Tarifa Publica MXN:" />
+					<h:outputText id="tarifaCalculoRs" style="font-size: 18px;"
+						value=" $ #{datosManaged.tarifaCalculo}" />
+				</h:panelGrid>
+			</p:outputPanel>
+		</p:dialog>
+		<p:dialog styleClass="overlayDialog" header=""
+			widgetVar="comisionSesion" modal="false" showEffect="fade"
+			hideEffect="fade" resizable="false">
+			<p:outputPanel>
+				<p:autoUpdate />
+				<h:panelGrid id="panelComisionSesion" style="margin: auto;"
+					styleClass="panelMU-b"
+					rendered="#{datosManaged.acceso('COMISIONES_SESSION')}">
+					<h:panelGrid columnClasses="textWeight"
+						style="width:100%;font-size:14px;font-weight: bold;text-align: left;margin-left: 10px;">
+						<h:outputText
+							value="Modifica el Margen de Utilidad (MU) solo para esta sesión" />
+					</h:panelGrid>
+					<h:panelGrid columns="4"
+						style="margin-left: auto;margin-right: auto; position: relative;margin-left: 50px;font-size: 12px; height: 40px;">
+						<h:outputLabel for="comisionSpn2" value="Margen de Utilidad: " />
+						<p:spinner id="comisionSpn2"
+							value="#{datosManaged.modificaComisionAgenciaSesion}" suffix="%"
+							min="0" max="30" size="5" />
+
+						<p:commandButton styleClass="buttonInputNext"
+							style="margin-left:40px;width:90px;" value="Guardar"
+							action="#{datosManaged.refreshComisionCliente}"
+							oncomplete="PF('comisionSesion').hide();" />
+					</h:panelGrid>
+				</h:panelGrid>
+				<br />
+				<h:panelGroup layout="block" rendered="false">
+					<h:panelGrid columnClasses="textWeight"
+						style="width:100%;font-size:14px;font-weight: bold;text-align: left;margin-left: 10px;padding-top: 20px;">
+						<h:outputText value="Ver precios con la forma de pago" />
+					</h:panelGrid>
+					<h:panelGrid columns="4"
+						style="width:250px;margin: 10px auto;text-align:center;padding-top: 20px;"
+						id="panelFormaPago">
+						<h:commandLink>
+							<p:ajax event="click" update="panelFormaPago"
+								listener="#{datosManaged.selectTipoPago('CASH')}"
+								oncomplete="PF('comisionSesion').hide();" />
+							<h:panelGroup layout="block"
+								styleClass="#{datosManaged.tipoPago eq 'CASH'?'selectBankType':'noselectBankType'}"
+								style="padding: 4px 0px;width:55px;">
+								<div class="check"></div>
+								<h:graphicImage value="/image/cash_min.png" />
+							</h:panelGroup>
+						</h:commandLink>
+						<h:commandLink>
+							<p:ajax event="click" update="panelFormaPago"
+								listener="#{datosManaged.selectTipoPago('VISA')}"
+								oncomplete="PF('comisionSesion').hide();" />
+							<h:panelGroup layout="block"
+								styleClass="#{datosManaged.tipoPago eq 'VISA'?'selectBankType':'noselectBankType'}"
+								style="padding: 4px 0px;width:55px;">
+								<div class="check"></div>
+								<h:graphicImage value="/image/visa_min.png" />
+							</h:panelGroup>
+						</h:commandLink>
+						<h:commandLink>
+							<p:ajax event="click" update="panelFormaPago"
+								listener="#{datosManaged.selectTipoPago('MC')}"
+								oncomplete="PF('comisionSesion').hide();" />
+							<h:panelGroup layout="block"
+								styleClass="#{datosManaged.tipoPago eq 'MC'?'selectBankType':'noselectBankType'}"
+								style="padding: 4px 0px;width:55px;">
+								<div class="check"></div>
+								<h:graphicImage value="/image/mc_min.png" />
+							</h:panelGroup>
+						</h:commandLink>
+						<h:commandLink>
+							<p:ajax event="click" update="panelFormaPago"
+								listener="#{datosManaged.selectTipoPago('AMEX')}"
+								oncomplete="PF('comisionSesion').hide();" />
+							<h:panelGroup layout="block"
+								styleClass="#{datosManaged.tipoPago eq 'AMEX'?'selectBankType':'noselectBankType'}"
+								style="padding: 4px 0px;width:55px;">
+								<div class="check"></div>
+								<h:graphicImage value="/image/amex_min.png" />
+							</h:panelGroup>
+						</h:commandLink>
+					</h:panelGrid>
+				</h:panelGroup>
+
+			</p:outputPanel>
+		</p:dialog>
+		<p:overlayPanel id="commentsPanel1" for="commentsBtn"
+			hideEffect="fade" my="top" at="bottom">
+			<p:outputPanel>
+				<h:panelGrid
+					style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;"
+					id="ratingId1">
+					<h:outputText value="Danos una puntuación"
+						rendered="#{not comentariosManaged.rated}" />
+					<h:panelGrid style="margin:auto;" columns="2">
+						<p:rating value="#{comentariosManaged.rating}" cancel="false"
+							readonly="#{comentariosManaged.rated}">
+
+						</p:rating>
+						<p:ajaxStatus style="width:16px;height:16px;">
+							<f:facet name="start">
+								<h:graphicImage value="/image/ajaxloading.gif" />
+							</f:facet>
+							<f:facet name="complete">
+								<h:outputText value="" />
+							</f:facet>
+						</p:ajaxStatus>
+					</h:panelGrid>
+				</h:panelGrid>
+				<hr style="border: 0px; border-top: 1px solid #939393;" />
+				<h:panelGrid id="idDatosComment1_1" columns="2"
+					style="width: 250px;margin-top:10px;text-align: center;vertical-align: top;">
+
+					<h:outputText value="Nombre (Opcional)" />
+					<p:inputText value="#{comentariosManaged.comentarioNuevo.nombre}" />
+					<h:outputText value="Titulo" />
+					<p:inputText value="#{comentariosManaged.comentarioNuevo.titulo}" />
+				</h:panelGrid>
+				<h:panelGrid id="idDatosComment1_2" columns="1"
+					style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;">
+					<p:selectOneRadio value="#{comentariosManaged.tipoDatoNew}">
+						<f:selectItem itemLabel="Sugerencia/Comentario"
+							itemValue="COMENTARIO" />
+						<f:selectItem itemLabel="Error" itemValue="ERROR" />
+						<p:ajax process="@this" update="idDatosComment1_2"
+							listener="#{comentariosManaged.selectRadioItem}" />
+					</p:selectOneRadio>
+					<p:fileUpload style="width:200px;margin-left:10px;"
+						fileUploadListener="#{comentariosManaged.addNewItemFile}"
+						mode="advanced" dragDropSupport="true" auto="true"
+						update="fileName1" label="Agregar archivo"
+						rendered="#{comentariosManaged.showFile}" sizeLimit="15000000"
+						allowTypes="/(\.|\/)(jpe?g|gif|png|doc|docx|pdf)$/" />
+					<h:outputText id="fileName1" value="#{comentariosManaged.fileName}"
+						style="color:#BE1C1A;" />
+					<p:inputTextarea rows="6" cols="33"
+						value="#{comentariosManaged.comentarioNuevo.descripcion}"
+						counter="display1" maxlength="500"
+						counterTemplate="{0} caracteres restantes." />
+					<h:outputText id="display1" />
+					<p:spacer />
+					<p:commandButton style="font-size: 14px !important;width:130px;"
+						update="ratingId1,idDatosComment1_1,idDatosComment1_2"
+						value="Enviar" actionListener="#{comentariosManaged.saveComment}" />
+				</h:panelGrid>
+			</p:outputPanel>
+		</p:overlayPanel>
+		<p:overlayPanel id="commentsPanel2" for="comentariosBottom"
+			hideEffect="fade" my="bottom" at="top">
+			<p:outputPanel>
+				<h:panelGrid
+					style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;"
+					id="ratingId2">
+					<h:outputText value="Danos una puntuación"
+						rendered="#{not comentariosManaged.rated}" />
+					<h:panelGrid style="margin:auto;" columns="2">
+						<p:rating value="#{comentariosManaged.rating}" cancel="false"
+							readonly="#{comentariosManaged.rated}">
+
+						</p:rating>
+						<p:ajaxStatus style="width:16px;height:16px;">
+							<f:facet name="start">
+								<h:graphicImage value="/image/ajaxloading.gif" />
+							</f:facet>
+							<f:facet name="complete">
+								<h:outputText value="" />
+							</f:facet>
+						</p:ajaxStatus>
+					</h:panelGrid>
+				</h:panelGrid>
+				<hr style="border: 0px; border-top: 1px solid #939393;" />
+				<h:panelGrid id="idDatosComment2_1" columns="2"
+					style="width: 250px;margin-top:10px;text-align: center;vertical-align: top;">
+
+					<h:outputText value="Nombre (Opcional)" />
+					<p:inputText value="#{comentariosManaged.comentarioNuevo.nombre}" />
+					<h:outputText value="Titulo" />
+					<p:inputText value="#{comentariosManaged.comentarioNuevo.titulo}" />
+				</h:panelGrid>
+				<h:panelGrid id="idDatosComment2_2" columns="1"
+					style="width: 100%;margin-top:10px;text-align: center;vertical-align: top;">
+					<p:selectOneRadio value="#{comentariosManaged.tipoDatoNew}">
+						<f:selectItem itemLabel="Sugerencia/Comentario"
+							itemValue="COMENTARIO" />
+						<f:selectItem itemLabel="Error" itemValue="ERROR" />
+						<p:ajax process="@this" update="idDatosComment2_2"
+							listener="#{comentariosManaged.selectRadioItem}" />
+					</p:selectOneRadio>
+					<p:fileUpload style="width:200px;margin-left:10px;"
+						fileUploadListener="#{comentariosManaged.addNewItemFile}"
+						mode="advanced" dragDropSupport="true" auto="true"
+						update="fileName2" label="Agregar archivo"
+						rendered="#{comentariosManaged.showFile}" sizeLimit="15000000"
+						allowTypes="/(\.|\/)(jpe?g|gif|png|doc|docx|pdf)$/" />
+					<h:outputText id="fileName2" value="#{comentariosManaged.fileName}"
+						style="color:#BE1C1A;" />
+					<p:inputTextarea rows="6" cols="33"
+						value="#{comentariosManaged.comentarioNuevo.descripcion}"
+						counter="display2" maxlength="500"
+						counterTemplate="{0} caracteres restantes." />
+					<h:outputText id="display2" />
+					<p:spacer />
+					<p:commandButton style="font-size: 14px !important;width:130px;"
+						update="ratingId2,idDatosComment2_1,idDatosComment2_2"
+						value="Enviar" actionListener="#{comentariosManaged.saveComment}" />
+				</h:panelGrid>
+			</p:outputPanel>
+		</p:overlayPanel>
+		<p:dialog styleClass="overlayDialog" header="Sesiones Activas"
+			widgetVar="sesionesActivas" modal="false" showEffect="fade"
+			hideEffect="fade" resizable="false">
+			<p:outputPanel id="sessionId">
+				<p:dataTable columnClasses="columnAlignTop,columnAlignTop"
+					value="#{datosManaged.sessionList}" var="match"
+					style="width:450px;">
+					<p:column sortBy="#{match.agency}" style="width:40px;">
+						<h:outputText value="#{match.agency}" />
+					</p:column>
+					<p:column sortBy="#{match.name}">
+						<h:outputText value="#{match.name}" />
+					</p:column>
+					<p:column style="width:45px;">
+						<h:outputText value="#{match.detail}" />
+					</p:column>
+					<p:column sortBy="#{match.seconds}" style="width:60px;">
+						<h:outputText value="#{match.seconds} seg." />
+					</p:column>
+				</p:dataTable>
+
+			</p:outputPanel>
+		</p:dialog>
+	</h:form>
+	<style>
+.overlayDialog div.ui-dialog-titlebar {
+	font-size: 12px;
+}
+
+.button-menu button {
+	height: 50px;
+	color: #0c4173;
+	background-color: transparent;
+	border: none;
+}
+</style>
+</ui:composition>
+</html>

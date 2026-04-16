@@ -1,0 +1,668 @@
+<?xml version="1.0"?>
+<faces-config xmlns="http://Java.sun.com/xml/ns/javaee" 
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
+      http://java.sun.com/xml/ns/javaee/web-facesconfig_2_0.xsd"
+   version="2.0">
+  <!--  Empty for now. Your entries will go here. But even
+        if you have no entries in faces-config.xml, you are required
+        to have a valid faces-config.xml file with legal 
+        start and end tags.
+        
+        From JSF 2.0 tutorial at http://www.coreservlets.com/JSF-Tutorial/jsf2/ -->
+
+	<navigation-rule>
+	   <from-view-id>*</from-view-id>
+	   <navigation-case>
+			<from-outcome>inicio</from-outcome>
+			<to-view-id>/inicio.xhtml</to-view-id>
+			<redirect/>
+	   </navigation-case>
+	   <navigation-case>
+			<from-outcome>nueva-busqueda</from-outcome>
+			<to-view-id>/busqueda.xhtml</to-view-id>
+			<redirect/> 
+	   </navigation-case>
+	   <navigation-case>
+			<from-outcome>page-messages</from-outcome>
+			<to-view-id>/Messages.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>regresar-lista</from-outcome>
+			<to-view-id>/hoteles.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>consulta-reservas</from-outcome>
+			<to-view-id>/consultaReservas.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>consulta-reservas2</from-outcome>
+			<to-view-id>/consultaReservas2.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>novedadesedit</from-outcome>
+			<to-view-id>/novedadesEdit.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>configuracion</from-outcome>
+			<to-view-id>/ajustes.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>destinosEdit</from-outcome>
+			<to-view-id>/editarDestinos.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>novedades1</from-outcome>
+			<to-view-id>/novedades.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+		
+	<navigation-rule>
+		<from-view-id>/inicio.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-login</from-outcome>
+			<to-view-id>/busqueda.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>pago-reserva_mail</from-outcome>
+			<to-view-id>/consultaReservas2.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+        
+	<navigation-rule>
+		<from-view-id>/busqueda.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-result</from-outcome>
+			<to-view-id>/hoteles.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>promoAction</from-outcome>
+			<to-view-id>/detalleshb.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/hoteles.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-result</from-outcome>
+			<to-view-id>/hoteles.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>select-hotelHd</from-outcome>
+			<to-view-id>/detallesHotelHd.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>select-hotelRs</from-outcome>
+			<to-view-id>/detallesHotelRs.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>select-hotelHb</from-outcome>
+			<to-view-id>/detallesHotelHb.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>select-hotelTor</from-outcome>
+			<to-view-id>/detalleshoteltor.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>select-hotel-lci</from-outcome>
+			<to-view-id>/detalleshotelLci.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/detallesHotelHb.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-validar</from-outcome>
+			<to-view-id>/datosHuespedHbeds.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/detalleshb.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>promoAction</from-outcome>
+			<to-view-id>/detalleshb.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-validar</from-outcome>
+			<to-view-id>/huespedesHbeds.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/detallesHotelHd.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-operation</from-outcome>
+			<to-view-id>/datosHuesped.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-huesped</from-outcome>
+			<to-view-id>/datosHuespedHdo.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-validar</from-outcome>
+			<to-view-id>/validaDatosHd.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+<!-- 	<navigation-rule>
+		<from-view-id>/detallesHotelRs.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-restel-datos</from-outcome>
+			<to-view-id>/validaDatosRs.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule> -->
+	
+	<navigation-rule>
+		<from-view-id>/detallesHotelRs.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-restel-datos</from-outcome>
+			<to-view-id>/datosHuespedRestel.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/detalleshoteltor.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-datos-huesped</from-outcome>
+			<to-view-id>/datosHuespedTor.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/detalleshotelLci.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-huesped</from-outcome>
+			<to-view-id>/datosHuespedLci.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/validaDatosRs.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-restel-success</from-outcome>
+			<to-view-id>/datosHuespedRestel.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detallesHotelRs.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/validaDatosHd.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-success</from-outcome>
+			<to-view-id>/datosHuesped.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detallesHotelHd.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/validaDatosHb.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-success</from-outcome>
+			<to-view-id>/datosHuespedHb.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detallesHotelHb.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuesped.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-reserva</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/validaDatosHd.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuespedHdo.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-confirm</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detallesHotelHd.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuespedHb.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-reserva</from-outcome>
+			<to-view-id>/resultReservaHbeds.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/validaDatosHb.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuespedHbeds.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-confirm</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detallesHotelHb.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/huespedesHbeds.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-reserva</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detalleshb.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuespedRestel.xhtml</from-view-id>
+		<!-- <navigation-case>
+			<from-outcome>success-reserva</from-outcome>
+			<to-view-id>/confirmaReservaRs.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case> -->
+		<navigation-case>
+			<from-outcome>success-confirm</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detallesHotelRs.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuespedTor.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-confirm</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detalleshoteltor.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/datosHuespedLci.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-confirm</from-outcome>
+			<to-view-id>/resultReserva.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/detalleshotelLci.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/confirmaReservaRs.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-confirm</from-outcome>
+			<to-view-id>/resultReservaRs.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	
+	<navigation-rule>
+		<from-view-id>/resultReserva.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-paid</from-outcome>
+			<to-view-id>/Messages.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/resultReservaHbeds.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>success-paid</from-outcome>
+			<to-view-id>/Messages.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/consultaReservas2.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-payment-cc</from-outcome>
+			<to-view-id>/pagotarjeta.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/pagos.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-hb</from-outcome>
+			<to-view-id>/datosHuespedHbeds.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/pagotarjeta.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>send-success</from-outcome>
+			<to-view-id>/consultaReservas2.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>send-back</from-outcome>
+			<to-view-id>/consultaReservas2.xhtml</to-view-id>
+			<redirect/> 
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/Messages.xhtml</from-view-id>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/novedadespage.xhtml</from-view-id>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/novedades.xhtml</from-view-id>
+	</navigation-rule>
+	
+	<managed-bean>
+	    <managed-bean-name>datosManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DatosGeneralesManaged</managed-bean-class>
+	    <managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>sessionManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.SessionManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>loginManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.LoginManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	    <managed-property>
+			<property-name>datosManaged</property-name>
+			<value>#{datosManaged}</value>
+		</managed-property>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>busquedaHotel</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.BusquedaHotel</managed-bean-class>
+	    <managed-bean-scope>session</managed-bean-scope><!--
+	    <managed-property>
+			<property-name>respuestaHoteles</property-name>
+			<value>#{respuestaHoteles}</value>
+		</managed-property>
+	--></managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>respuestaHoteles</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.RespuestaHoteles</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	    <managed-property>
+			<property-name>datosManaged</property-name>
+			<value>#{datosManaged}</value>
+		</managed-property>
+		<managed-property>
+			<property-name>busqueda</property-name>
+			<value>#{busquedaHotel}</value>
+		</managed-property>
+	    <managed-property>
+			<property-name>hoteles</property-name>
+			<value>#{busquedaHotel.hoteles}</value>
+		</managed-property>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>detallesHotel</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DetallesHotel</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>detallesHotelRs</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DetallesHotelRs</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>detallesHotelHb</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DetallesHotelHb</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>detallesHotelTor</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DetallesHotelTor</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>detallesHotelLci</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DetallesHotelLci</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>huespedesHdo</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.HuespedesHoteldo</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>huespedesRestel</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.HuespedesRestel</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>huespedesHbeds</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.HuespedesHbeds</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>huespedesHbeds2</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.HuespedesHbedsManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>huespedesTor</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.HuespedesTor</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>huespedesLci</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.HuespedesLci</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>validaDatosRestel</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ValidaDatosRestel</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>validaDatosBd</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ValidaDatosBd</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>validaDatosHbeds</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ValidaDatosHbeds</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+		
+	<managed-bean>
+	    <managed-bean-name>consultaReservas</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ConsultaReservas</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>novedadesManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.NovedadesManaged</managed-bean-class>
+	    <managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>photoStreamer</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.PhotoStreamer</managed-bean-class>
+	    <managed-bean-scope>request</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>comentariosManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ComentariosManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>comentariosManaged2</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ComentariosManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>destinosManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.DestinosManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>cuartosManagedHb</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.CuartosHotelHb</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>configManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ConfiguracionManaged</managed-bean-class>
+	    <managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>consultaReservas2</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ConsultaReservas2</managed-bean-class>
+	    <managed-bean-scope>session</managed-bean-scope>
+	    <managed-property>
+			<property-name>reserva</property-name>
+			<value>reserva</value>
+		</managed-property>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>pagoManaged</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.PagoManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>listenerPago</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ListenerPagoManaged</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+	    <managed-bean-name>resultReserva</managed-bean-name>
+	    <managed-bean-class>com.contravel.managed.ResultReserva</managed-bean-class>
+	    <managed-bean-scope>view</managed-bean-scope>
+	    <managed-property>
+			<property-name>datosManaged</property-name>
+			<value>#{datosManaged}</value>
+		</managed-property>
+	</managed-bean>
+		
+	<application>
+	  <locale-config>
+	   <default-locale>es_MX</default-locale>
+	  </locale-config>
+	  <resource-bundle>
+	   <base-name>com.contravel.utils.messages</base-name>
+	   <var>msg</var>
+	  </resource-bundle>
+	  	<action-listener>org.primefaces.application.DialogActionListener</action-listener>
+ 		<navigation-handler>org.primefaces.application.DialogNavigationHandler</navigation-handler>
+ 		<view-handler>org.primefaces.application.DialogViewHandler</view-handler>
+ 		<el-resolver>org.springframework.web.jsf.el.SpringBeanFacesELResolver</el-resolver>
+ 	</application>
+        
+</faces-config>

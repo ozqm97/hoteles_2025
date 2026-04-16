@@ -1,0 +1,363 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:pe="http://primefaces.org/ui/extensions">
+	
+	<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+	
+		<ui:define name="contenido_cabecera">
+			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+			<link href="./styles/global.css" rel="stylesheet" type="text/css"/>
+			<link href="./styles/resultReserva.css" rel="stylesheet" type="text/css"/>
+			<script src="scripts/calendar2/src/js/jscal2.js"></script>
+			<script src="scripts/calendar2/src/js/lang/es.js"></script>
+			<script src="scripts/busqueda.js"></script>
+			<link rel="stylesheet" type="text/css" href="scripts/calendar2/src/css/jscal2.css" />
+			<link rel="stylesheet" type="text/css" href="scripts/calendar2/src/css/border-radius.css" />
+			<link rel="stylesheet" type="text/css" href="scripts/calendar2/src/css/steel/steel.css" />
+			<title>Confirmacion</title>
+			
+			<script>
+				function envioPaypal(){
+					document.getElementById("formPaypal").monto.value = document.getElementById("formHoteles:montoTotal").value;
+					document.getElementById("formPaypal").item_name.value = 
+						"Reserva Hoteles "+document.getElementById("formHoteles:NumReserva").value+
+						" Agencia: "+document.getElementById("formHoteles:Agencia").value+
+						" Usuario: "+document.getElementById("formHoteles:NomUsuario").value;
+						
+					document.getElementById("formPaypal").returnPage.value = 
+						"http://www.contravel.com.mx:8080/HotelesContravelPlus/inicio.jsp?ahs="+document.getElementById("formHoteles:Usuario").value;
+						
+					document.getElementById("formPaypal").cancel_return.value = 
+						"http://www.contravel.com.mx:8080/HotelesContravelPlus/inicio.jsp?ahs="+document.getElementById("formHoteles:Usuario").value;
+						
+					//alert(nombre);
+				}
+			</script>
+		</ui:define>
+		<ui:define name="content">
+				
+					<!-- h:panelGrid columns="2" style="margin-left: auto;margin-right: auto; position: relative;" columnClasses="columnFiltros,globalColumnInfo"-->
+					<h:form id="formHoteles2">
+							<p:steps activeIndex="3" readonly="false">
+							    <p:menuitem value="Selección Hotel"/>
+							    <p:menuitem value="Selección Habitación"/>
+							    <p:menuitem value="Huéspedes" />
+							    <p:menuitem value="Confirmación" />
+							</p:steps>
+							<h:panelGrid>
+								<p:commandButton styleClass="buttonInputNext" value="Nueva Busqueda" style="display:none;" ajax="false" action="#{busquedaHotel.newSession}"/>
+								<p:commandButton value="" style="display:none;" id="btnBack" ajax="false" action="#{datosManaged.regresar}"/>
+							</h:panelGrid>
+					</h:form>
+					<h:panelGrid id="panelGeneral" style="width: 100%;margin-bottom:40px;">
+						<h:panelGrid cellpadding="0" style="margin: auto; position: relative;">
+							
+							<h:form id="formHoteles">
+	 					 		<h:inputHidden id="montoTotal"  value="#{resultReserva.reservation.precioPaypal}"/>
+	 					 		<h:inputHidden id="NumReserva"  value="#{resultReserva.reservation.cveReservacion}"/>
+	 					 		<h:inputHidden id="Usuario"  value="#{resultReserva.reservation.cveUsuario}"/>
+	 					 		<h:inputHidden id="Agencia"  value="#{resultReserva.reservation.cveAgencia}"/>
+	 					 		<h:inputHidden id="NomUsuario"  value="#{resultReserva.usuarioSesion.name}"/>
+							</h:form>
+							<h:panelGrid columns="3" columnClasses="colVerticalAlign,colVerticalAlign,colVerticalAlign">
+									<h:form id="formHotelesInfo">
+										<h:panelGrid id="panelDetallesInformation" styleClass="panelInformation" style="width: 100%;max-width:700px;">
+											<p:messages id="messages" showDetail="true" closable="true"><p:autoUpdate/></p:messages>
+											<p:panelGrid style="width: 100%;" styleClass="noBorder">
+												<p:row>
+													<p:column>
+														<h:outputText value="Su reservación ha sido registrada" styleClass="div_text_shadow" style="font-size: 24px;font-weight: bold;color:#2d2b8b;"/>
+													</p:column>
+													<p:column>
+														<h:panelGrid style="margin: auto;text-align: center;">
+															<h:outputText value="Clave de reservación" style="font-size: 14px;font-weight: bold;color:#292929;"/>
+															<h:outputText value="#{resultReserva.reservation.cveReservacion}"  styleClass="div_text_shadow" style="color:#2d2b8b;font-size: 20px;font-weight: bold;" />
+														</h:panelGrid>
+													</p:column>
+												</p:row>
+												<p:row rendered="#{resultReserva.pendientePago}">
+													<p:column colspan="2">
+														<br/>
+														<h:panelGrid style="margin: auto;text-align: center;">
+															<h:outputText value="#{resultReserva.messagePendientePago}" style="font-size: 15px;font-weight: bold;color:#AA1D45;"/>
+														</h:panelGrid>
+													</p:column>
+												</p:row>
+												<p:row rendered="#{resultReserva.showPaymentMessage}">
+													<p:column colspan="2">
+														<br/>
+														<h:panelGrid style="margin: auto;text-align: center;">
+															<p:commandLink action="#{datosManaged.sendDetallesHotel(resultReserva.reservation)}">
+																<h:outputText value="No se proceso el pago, intente con otra " style="font-size: 15px;font-weight: bold;color:#d0000a;"/>
+																<h:outputText value="Forma de pago" style="font-size: 15px;font-weight: bold;color:#2d2b8b;text-decoration: underline;"/>
+															</p:commandLink>
+														</h:panelGrid>
+													</p:column>
+												</p:row>
+											</p:panelGrid>
+											<p style="border-bottom: 1px solid #a8a8a8;"></p>
+											<p:panelGrid style="width: 100%;" styleClass="noBorder">
+												<p:row>
+													<p:column>
+														<h:outputText style="background-color:transparent;font-size:12px;"  rendered="#{not resultReserva.pagoInmediato}"  
+															value="Tiene hasta el día " />
+														<h:outputText style="font-size:14px;font-weight: bold;text-transform:uppercase;color:#841122;"  rendered="#{not resultReserva.pagoInmediato}"  
+															value="#{resultReserva.posteriores.fechaLimiteStr}" />
+														<h:outputText style="background-color:transparent;font-size:12px;"  rendered="#{not resultReserva.pagoInmediato}"  
+															value=" a las 17:00 horas (GMT - 06:00) para modificar o pagar esta reserva, de lo contrario esta quedar&aacute; autom&aacute;ticamente cancelada.">
+														</h:outputText>
+														<h:outputText style="background-color:transparent;font-size:12px;"  rendered="#{resultReserva.pagoInmediato}"  
+															value="Esta reservación debe ser PAGADA INMEDIATAMENTE para garantizar la tarifa y disponibilidad de las habitaciones, de lo contrario &eacute;sta quedar&aacute; autom&aacute;ticamente cancelada.">
+														</h:outputText>
+													</p:column>
+												</p:row>
+											
+											</p:panelGrid>
+												
+											<br/>
+											<p:panelGrid styleClass="noBorder">
+												<p:row>
+													<p:column>
+														<h:outputText style="font-weight: bold;font-size: 16px;" value="#{resultReserva.hotel.name}," />
+														<h:outputText style="font-weight: bold;font-size: 12px;" value=" #{resultReserva.hotel.cityName}" />
+													</p:column>
+												</p:row>
+											</p:panelGrid>
+											<p:panelGrid styleClass="noBorder" style="width:100%;font-family:'Open Sans','Helvetica Neue',Helvetica,Arial,sans-serif" columnClasses="colVerticalAlign,colVerticalAlign">
+												<p:row>
+													<p:column rowspan="3">
+														<p:graphicImage value="#{resultReserva.hotel.imageURL}" width="90" height="90" styleClass="panelImg"/>
+													</p:column>
+													<p:column styleClass="colVerticalAlign" colspan="3">
+														<h:outputText style="font-size: 14px;" 
+														value="#{resultReserva.search.numCuartos} #{(resultReserva.search.numCuartos eq 1 ? 'Habitación':'Habitaciones')} #{resultReserva.search.numNomches} #{(resultReserva.search.numNomches eq 1? 'Noche': 'Noches')}" />
+														<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+													</p:column>
+												</p:row>
+												<p:row>
+													<p:column styleClass="colVerticalAlign">
+														<h:outputText style="font-size: 12px;" 
+														value="Entrada" />
+													</p:column>
+													<p:column styleClass="colVerticalAlign">
+														<h:outputText style="font-size: 12px;" 
+														value="Salida" />
+													</p:column>
+													<p:column styleClass="colVerticalAlign">
+														<h:outputText style="font-size: 12px;" 
+														value="Titular reserva" />
+													</p:column>
+												</p:row>
+												<p:row>
+													<p:column styleClass="colVerticalAlign">
+														<h:outputText style="font-size: 15px;color: #111;" 
+														value="#{resultReserva.search.fechaEntrada}" />
+													</p:column>
+													
+													<p:column styleClass="colVerticalAlign">
+														<h:outputText style="font-size: 15px;color: #111;" 
+														value="#{resultReserva.search.fechaSalida}" />
+													</p:column>
+													<p:column styleClass="colVerticalAlign">
+														<h:outputText style="font-size: 15px;color: #111;" icon="ui-icon-person"
+															value="#{resultReserva.huesped.nombre} #{resultReserva.huesped.apellidos}" />
+													</p:column>
+												</p:row>
+												<p:row>
+													<p:column styleClass="colVerticalAlign" colspan="4">
+														<h:dataTable width="100%" cellpadding="0" cellspacing="0" id="tableDesc" headerClass="list-header" value="#{resultReserva.hotel.listTypeRoom}" var="entry">   
+														  <h:column>
+														  	<br/>
+															<p:panelGrid columns="1" style="width:100%" cellpadding="0" cellspacing="0">
+															  	<h:dataTable id="roomDesc" value="#{entry.roomsSelected}" var="room" style="width:100%; text-align: center;" columnClasses=",,,columnDesc4">
+															  		<h:column>
+																		<f:facet name="header" >
+																			<h:panelGrid columns="2" styleClass="person">
+																				<span class="ui-icon ui-icon-person"></span>
+																				<h:outputText value="Adultos: #{room.numAdultos} Niños:#{room.numChild}" />
+																			</h:panelGrid>
+																		</f:facet>
+															     		<h:outputText value="#{room.descripcion}" escape="false" style="font-size: 12px;" />
+															     	</h:column>
+															     	<h:column>
+															     		<h:outputText style="color: red;" value=" #{room.regimenSeleccionado.reembolsableStr}"/>
+															     	</h:column>
+															     	<h:column>
+																		<h:outputText value="#{room.regimenSeleccionado.descPlanComida}"/>
+															     	</h:column>
+															     	<h:column>
+																		<h:outputText value=" #{room.cantidad} #{room.cantidad > 1 ? 'Habitaciones': 'Habitación'} "/>
+															     	</h:column>
+															    </h:dataTable>
+															</p:panelGrid>
+														  </h:column>
+														</h:dataTable>
+													</p:column>
+												</p:row>
+											</p:panelGrid>
+											<br/>
+											
+											
+											<h:outputText style="font-size:12px;" 
+												value="En el momento en que CONTRAVEL reciba el pago,  el 'Bono de Confirmación', le será enviado al correo(s) electrónico(s)  del vendedor de la agencia y/o del  cliente."/>
+											
+											<br/>
+											
+										</h:panelGrid>
+									</h:form>
+									<p:spacer style="width:100%;min-width:5px;max-width:40px;"/>
+									<h:panelGrid style="width:290px;font-size:12px;" cellpadding="5" cellspacing="1" id="pagoPanel" styleClass="panelInformation" columnClasses="colVerticalAlign,colVerticalAlign,colVerticalAlign">
+										<h:panelGrid style="text-align: center;width: 100%;">
+											<h:panelGroup>
+												<h:outputText style="color:#0431B4; font-size:17px;font-weight: bold;" value="Monto a pagar el día de" rendered="#{resultReserva.reservation.statusReserva.statusStr ne 'PAGADA'}"/>
+												<h:outputText style="color:#0431B4; font-size:17px;font-weight: bold;text-decoration:underline" value=" HOY " rendered="#{resultReserva.reservation.statusReserva.statusStr ne 'PAGADA'}" />
+												<h:outputText style="color:#008000; font-size:17px;font-weight: bold;" value="RESERVACION PAGADA" rendered="#{resultReserva.reservation.statusReserva.statusStr eq 'PAGADA'}"/>
+											</h:panelGroup>
+											<h:panelGroup>
+												<h:outputText style="color:#841122; font-size:20px;font-weight: bold;" value=" $ #{resultReserva.reservation.precioTotalMx}"/>
+												<h:outputText style="color:#841122; font-size:18px;font-weight: bold;" value=" MXN."/>
+											</h:panelGroup>
+											<br/>
+											<p:commandLink action="#{datosManaged.sendDetallesHotel(resultReserva.reservation,false)}">Ver detalles de reservación</p:commandLink>
+										</h:panelGrid>
+										<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+										<h:outputLink value="mailto:raquel.torres@contravel.com.mx?subject=Pago Transferencia #{resultReserva.reservation.cveReservacion} &amp;body=Solicitamos adjuntar copia de transferencia bancaria o ficha de dep&oacute;sitos.Favor de no  modificar los datos de la Agencia de Viajes. %0A%0AAgencia: #{resultReserva.reservation.nomAgencia}%0AReferencia:#{resultReserva.reservation.cveAgencia}%0AUsuario: #{resultReserva.reservation.cveUsuario} %0AReserva:#{resultReserva.reservation.cveReservacion}%0A%0AMonto a Pagar:#{resultReserva.reservation.precioTotalMx} pesos%0A%0A Si desea, puede agregar a continuaci&oacute;n alg&uacute;n comentario  ................................">
+											<h:panelGrid styleClass="textPayment" style="text-align: center;width: 280px;height:80px;" id="depositoId" cellpadding="0" cellspacing="0">
+												<h:panelGrid style="width: 100%;">
+													<h:outputText styleClass="title_text_shadow" style="font-size:16px;margin: auto;" value="Depósito/Transferencia" />
+												</h:panelGrid>
+												<h:panelGrid style="text-align: justify;color: #333333;">
+													<h:outputText value="Enviar la ficha de depósito o copia de la transferencia, antes de las 17:00 horas de la fecha limite, al correo:" />
+												</h:panelGrid>
+												<h:outputText value="pagos@contravel.com.mx"/>
+												<h:outputText value="operadora@contravel.com.mx"/>
+											</h:panelGrid>
+										</h:outputLink>										 
+										<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+										
+										<h:form id="formHotelesPago">
+											<h:panelGrid styleClass="textPayment" cellpadding="0" cellspacing="0" style="text-align: center;">
+												<h:panelGrid style="width: 100%; text-align: center;">
+													<h:outputText styleClass="title_text_shadow" style="font-size:16px;font-weight: bold;margin: auto;" value="Crédito contravel" />
+												</h:panelGrid>
+												<h:panelGrid style="text-align: justify;color: #333333;">
+													<h:outputText value="Esta transacci&oacute;n es autom&aacute;tica, favor de dar click en el bot&oacute;n para iniciar el pago." />
+												</h:panelGrid>
+												<p:confirmDialog id="confirmDialog" message="¿Pagar con crédito?" severity="info" widgetVar="confirmation">
+													<h:panelGrid style="width: 200px;" columns="2">
+														<p:commandButton id="decline" value="No" onclick="PF('confirmation').hide();" type="button" />
+														<p:commandButton id="confirm" value="Si" update="pagoPanel" action="#{resultReserva.pagoCreditoPosterior}" onstart="PF('blockUI').block()" oncomplete="PF('confirmation').hide();PF('blockUI').unblock()"/>
+													</h:panelGrid>
+												</p:confirmDialog>
+												<br/>
+												<p:commandLink onclick="PF('confirmation').show();" rendered="#{resultReserva.reservation.statusReserva.statusStr ne 'PAGADA'}">
+													<h:panelGrid style="width: 200px;height:35px;margin:auto;background:linear-gradient(#6FA96F, #696);" cellpadding="0" cellspacing="0" styleClass="btnRounded">
+														<h:outputText style="font-size:16px;font-weight: bold;margin: auto;color:white;" value="Pagar con Crédito" />
+													</h:panelGrid>
+												</p:commandLink>
+												
+											</h:panelGrid>
+											<br/>
+											<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+											<br/>
+											
+											<p:commandLink action="#{datosManaged.sendDetallesHotel(resultReserva.reservation,true)}" rendered="#{resultReserva.reservation.statusReserva.statusStr ne 'PAGADA'}">
+												<h:panelGrid styleClass="txtTooltip" style="text-align:center;margin:auto;">
+													<h:panelGrid columns="3" style="width:200px;text-align:center;">
+														<h:graphicImage value="/image/visa_min.png"/>
+														<h:graphicImage value="/image/mc_min.png"/>
+														<h:graphicImage value="/image/amex_min.png"/>
+													</h:panelGrid>
+												</h:panelGrid>
+												<h:panelGrid style="width: 200px;height:35px;margin:auto;" cellpadding="0" cellspacing="0" styleClass="btnRounded">
+													<h:panelGrid style="width: 100%; text-align: center;">
+														<h:outputText style="font-size:16px;font-weight: bold;margin: auto;color:white;" value="Iniciar pago" />
+													</h:panelGrid>
+												</h:panelGrid>
+											</p:commandLink>
+											
+											<p:commandLink onclick="PF('confirmationMercadop').show();" rendered="false">
+													<h:panelGrid style="width: 100%;height:50px;text-align: center; " id="mercadopagoId" cellpadding="0" cellspacing="0" styleClass="panelrounded" >
+														<h:graphicImage value="/image/mercado_btn.png" height="60"/>
+														<h:panelGroup style="text-align: center;color: #333333;">
+															<h:outputLabel value="Transaccion segura, tiene un costo del" />
+															<h:outputLabel value=" #{datosManaged.comisionMercadop}% " style="color: #841122;font-size: 13px;font-weight: bold;"/>
+															<h:outputLabel value="por el servicio en linea de Mercadopago." />
+														</h:panelGroup>
+													</h:panelGrid>
+											</p:commandLink>
+											
+											<p:dialog showEffect="fade" modal="true" hideEffect="fade" focus="emailId" widgetVar="confirmationMercadop" resizable="false" message="MercadoPago" header="MercadoPago">
+								   				<p:outputPanel>
+								   					<p:autoUpdate/>
+									   				<h:panelGrid columns="2" style="font-size:12px;">
+												    	<p:selectOneMenu id="basic" value="#{resultReserva.pagoTipo}" panelStyle="font-size:12px;">
+												    		<f:selectItem itemLabel="Paga cliente + #{datosManaged.comisionMercadop}%" itemValue="CLIENTE" />
+												    		<p:ajax  update="precioMercadop"/>
+												    	</p:selectOneMenu>
+												    	<h:outputText id="precioMercadop" value=" $ #{resultReserva.precioMercadop}" style="font-size: 18px;"/>
+												    </h:panelGrid>
+												    <p:separator/>
+												    <h:panelGrid style="width: 100%;text-align: center;">
+									   					<h:outputText value="Correo de notificación" style="font-weight: bold;"/>
+									   				</h:panelGrid>
+									   				<p:separator/>
+									   				
+													<h:panelGroup>
+										             	<p:inputText size="33" value="#{resultReserva.posteriores.correoAgencia}" id="emailId" label="Clave" onkeypress="if (event.keyCode == 13) { document.getElementById('formHotelesPago:btnMercadop').click(); return false; }"/>
+										     			<p:commandButton value="Aceptar" id="btnMercadop" action="#{resultReserva.pagaReservaMercado}" onstart="PF('confirmationMercadop').hide();PF('blockUI').block()" oncomplete="PF('blockUI').unblock()"/>
+										     		</h:panelGroup>
+										     	</p:outputPanel>
+								   			</p:dialog>
+										</h:form>
+										
+										<h:panelGrid style="text-align: center;" rendered="false">
+											<hr style="border:0px;border-bottom: 1px solid #a8a8a8;"/>
+											<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" id="formPaypal" >
+										         <input type="hidden" name="cmd" value="_xclick"/>
+										         <input type="hidden" name="business" value="HJYNZXEYWH5DQ"/>
+										         <input type="hidden" name="lc" value="MX"/>
+										         <input type="hidden" id="item_name" name="item_name" value=""/>
+										         <input type="hidden" name="item_number" value="RH"/>
+										         <input type="hidden" name="button_subtype" value="services"/>
+										         <input type="hidden" name="no_note" value="0"/>
+										         <input type="hidden" name="cn" value="Añadir instrucciones especiales para el vendedor"/>
+										         <input type="hidden" name="no_shipping" value="2"/>
+										         <input type="hidden" id="returnPage" name="return" value=""/>
+										         <input type="hidden" id="cancel_return" name="cancel_return" value=""/>
+										         <input type="hidden" name="currency_code" value="MXN"/>
+										         <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHostedGuest"/>
+										         <input type="hidden" name="amount" id="monto" value="10"/>
+										         <input type="hidden" name="landing_page" value="Billing" />
+										         <input type="image" src="image/paypal_btn.png" style="height: 60px;" onclick="envioPaypal()" alt="PayPal. La forma rápida y segura de pagar en Internet."/>
+										     </form>
+										     <h:panelGroup style="text-align: justify;color: #333333;">
+												<h:outputLabel value="Transaccion segura, tiene un costo del" />
+												<h:outputLabel value=" #{datosManaged.comisionPaypal}% " style="color: #841122;font-size: 13px;font-weight: bold;"/>
+												<h:outputLabel value="por el servicio en linea de Paypal." />
+											</h:panelGroup>
+										 </h:panelGrid>
+									</h:panelGrid>
+								</h:panelGrid>
+							</h:panelGrid>
+					    </h:panelGrid>
+			
+			<pe:blockUI id="blockUI" widgetVar="blockUI" style="border-radius:15px;padding:14px">  
+				<h:panelGrid columns="1">
+					<h:panelGrid style="text-align: center;margin-bottom: 20px;padding: 40px 20px;" >
+						<h:graphicImage rendered="false" value="image/cargandoH.gif"  style="margin-right: 12px; vertical-align: middle;"/>
+						<h:graphicImage value="/image/img_contravel_animation2.gif"  style="vertical-align: middle;"/>
+						<br/>
+						<h:outputText styleClass="glow" value="Procesando..." style="white-space: nowrap;font-size: 25px;"/>
+					</h:panelGrid>
+				</h:panelGrid>
+			</pe:blockUI>
+		</ui:define>
+	</ui:composition>
+</html>

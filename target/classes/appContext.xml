@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:tx="http://www.springframework.org/schema/tx"
+    xmlns:mvc="http://www.springframework.org/schema/mvc"
+    xsi:schemaLocation="
+      http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+      http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.3.xsd
+      http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-4.3.xsd
+      http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.3.xsd
+      ">	
+	
+	
+	
+<!-- 	<mvc:annotation-driven />
+	<context:component-scan base-package="com.contravel,com.geo"/> -->
+	
+	<bean id="springApplicationContext" class="com.contravel.utils.SpringApplicationContext"/>
+	
+	<bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor" />
+	
+	<context:component-scan base-package="com.contravel,com.geo"/>
+	
+	<bean id="hconDAO" class="com.contravel.utils.JdbcDaoSupportExt">
+		<constructor-arg index="0" value="5" />
+		<property name="dataSource" ref="dataSourceMySQL" />
+	</bean>
+	
+	<bean id="hconFirmas" class="com.contravel.utils.JdbcDaoSupportExt">
+		<constructor-arg index="0" value="5" />
+		<property name="dataSource" ref="dataSourceFirmas" />
+	</bean>
+	
+	<bean id="hconAdmin" class="com.contravel.utils.JdbcDaoSupportExt">
+		<constructor-arg index="0" value="5" />
+		<property name="dataSource" ref="dataSourceAdmin" />
+	</bean>
+
+	<bean id="HtsConexionesDao" class="com.contravel.database.logic.HTSConexionesDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceTblHotelesDao" class="com.contravel.db.daos.TblHotelesPlatDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceDestinosDao" class="com.contravel.db.daos.BusquedaDestinosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceHotelBedsDao" class="com.contravel.db.daos.HbedsHotelesDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceHconServiciosDao" class="com.contravel.db.daos.HconServiciosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+<!-- 	<bean id="instanceDestinoPlatDao" class="com.contravel.db.daos.TBLDestinoPlatDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean> -->
+	
+	<bean id="regimenDao" class="com.contravel.database.logic.HTSRegimenDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceDestinoGeoDao" class="com.contravel.db.daos.HconDestinosGeoDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="parametersDao" class="com.contravel.database.params.ParametersDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="paramAgenciaDao" class="com.contravel.database.params.ParamAgenciaDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceNationalityDao" class="com.contravel.db.daos.NationalityDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="secuenciasDao" class="com.contravel.database.logic.SecuenciasDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="dconLogoDao" class="com.contravel.database.logic.config.HconLogoDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="htsPromoHotelDao" class="com.contravel.database.logic.HtsPromoHotelDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="htsHotelRecommendDao" class="com.contravel.database.logic.HtsHotelRecommendedDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="htsNotificacionesDao" class="com.contravel.database.logic.config.HtsNotificacionesDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="htsNovedadesDao" class="com.contravel.database.logic.HtsNovedadesDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="htsCommentsDao" class="com.contravel.database.logic.config.HtsComentariosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="categoriasDao" class="com.contravel.database.logic.HTSCategoriasDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="facilitiesDao" class="com.contravel.database.logic.FacilitiesDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceHbedsServiciosDao" class="com.contravel.db.daos.HbedsServiciosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instancePromocionesDao" class="com.contravel.db.daos.PromocionesDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceEnviosCorreoDao" class="com.contravel.email.EnviosCorreoDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="scheduleTaskDao" class="com.contravel.common.scheduletask.dao.ScheduleTaskDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instancePaisesContravelDao" class="com.contravel.db.daos.TblPaisesContravelDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<!-- reservaciones -->
+	<bean id="instanceHconPosterioresDao" class="com.contravel.database.logic.HConPosterioresDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceReservationsDao" class="com.contravel.database.logic.HConReservationsDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceHconHuespedDao" class="com.contravel.database.logic.HConHuespedDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instancePagosDao" class="com.contravel.database.logic.HTSPagosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceHtsHabitaciondDao" class="com.contravel.database.logic.HtsHabitacionDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instancePaymentReservationDao" class="com.contravel.database.logic.PaymentReservationDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instancePagosTarjetaDao" class="com.contravel.database.logic.HTSPagosTarjetaDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	
+	<!-- Daos firmas -->
+	<bean id="firmasPaisDao" class="com.contravel.database.firmas.FirmasPaisDao">
+		<constructor-arg index="0" ref="hconFirmas" />
+	</bean>
+	
+	<bean id="firmasEstadoDao" class="com.contravel.database.firmas.FirmasEstadoDao">
+		<constructor-arg index="0" ref="hconFirmas" />
+	</bean>
+	
+	<bean id="instanceDatosTitularDao" class="com.contravel.database.firmas.FirmasDatosTitularDao">
+		<constructor-arg index="0" ref="hconAdmin" />
+	</bean>
+	
+	<bean id="agenciasDao" class="com.contravel.database.firmas.DconAgenciaDao">
+		<constructor-arg index="0" ref="hconFirmas" />
+	</bean>
+	
+	<bean id="instanceAdmUsuariosDao" class="com.contravel.database.logic.AdmUsuariosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="instanceAdmAgenciaDao" class="com.contravel.database.logic.AdmAgenciaDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	<bean id="permisosDao" class="com.contravel.database.logic.AdmPermisosDao">
+		<constructor-arg index="0" ref="hconDAO" />
+	</bean>
+	
+	
+	<bean id="servicePDS" name="servicePDS" class="com.contravel.lang.VariablesApp" >
+		<property name="rutaXML" value="/softw/app/contravel/hotelesPlus/archivos/" />
+		<property name="useIpTest" value="false" />
+	</bean>
+	
+</beans>

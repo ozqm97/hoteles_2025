@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:tx="http://www.springframework.org/schema/tx"
+    xmlns:mvc="http://www.springframework.org/schema/mvc"
+    xmlns:task="http://www.springframework.org/schema/task"
+    xsi:schemaLocation="
+      http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+      http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.3.xsd
+      http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-4.3.xsd
+      http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-4.3.xsd
+      http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.3.xsd
+      ">
+      
+      <!-- <bean id="cacheManagerContravel" class="com.contravel.cache.manager.CacheManager" lazy-init="false" init-method="init"/>
+	<bean id="cacheCron" class="com.contravel.cache.manager.CronLoaderCache" lazy-init="false" init-method="init"/>
+	<bean id="cargaBDXml" class="com.contravel.database.loader.LoaderWebXml" lazy-init="false"/>
+	<bean id="deleteHoteles" class="com.contravel.common.scheduletask.StaskCleanHotelesBD" lazy-init="false"/>
+	<bean id="cleanUnfinishedReservas" class="com.contravel.common.scheduletask.StaskCleanUnfinishedReservasBD" lazy-init="false"/>
+	<bean id="cleanHistoryXML" class="com.contravel.common.scheduletask.StaskCleanOldHistoryFiles" lazy-init="false"/>
+	
+	-->
+	<bean id="sendMailTask" class="com.contravel.email.StaskSendMail" lazy-init="false">
+		<constructor-arg index="0" value="true" />
+	</bean>
+	<bean id="expiredSessions" class="com.contravel.common.scheduletask.StaskCleanSessionTh" lazy-init="false"/>
+	<bean id="reloadData" class="com.contravel.common.scheduletask.StaskReloadDataBD" lazy-init="false"/>
+	<bean id="updateHotelsHBeds" class="com.contravel.common.scheduletask.StaskLoadHotelHBeds" lazy-init="false"/>
+	 
+	<bean id="definicionClaseTeareasProgramadas" class="com.contravel.common.scheduletask.ScheduleTaskManager">
+	     <property name="scheduleTaskMap">
+	     	<map>
+				<!-- <entry key="EXPIRA_SESIONES" value-ref="expiredSessions"/>	 -->
+							
+ 				<entry key="ENVIA_CORREOS_2" value-ref="sendMailTask"/>
+				<entry key="RECARGAR_DATOS" value-ref="reloadData"/>
+ 				<entry key="UPDATE_HOTELS_HBD" value-ref="updateHotelsHBeds"/>
+			</map>
+	     </property>
+	  </bean>
+	  
+	<!--  <bean id="tareasProgramadasDetailFactory" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<property name="targetObject" ref="definicionClaseTeareasProgramadas" />
+		<property name="targetMethod" value="execute" />
+		<property name="concurrent" value="false" />
+	</bean>
+	
+	<bean id="cronEjecutaTareasProgramadas" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="jobDetail" ref="tareasProgramadasDetailFactory" />
+		<property name="cronExpression" value="0 0/1 * * * ?" />
+	</bean>
+	
+	<bean id="schedulerFactory" class="org.springframework.scheduling.quartz.SchedulerFactoryBean" >
+		<property name="triggers">
+			<list>
+				<ref bean="cronEjecutaTareasProgramadas" />
+			</list>
+		</property>
+	</bean> -->
+</beans>
+
+	

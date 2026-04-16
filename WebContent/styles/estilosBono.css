@@ -1,0 +1,223 @@
+.table1{  
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-top-width: 2px; 
+	border-right-width: 6px; 
+	border-bottom-width: 2px; 
+	border-left-width: 6px;
+}
+.table2{  
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-top-width: 2px; 
+	border-bottom-style: none;
+	border-left-style: none;
+	border-right-style: none; 
+}
+.tableServicios{  
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-width: 1px; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+	background-color: #EEF9FF;
+}
+.tableServiciosAcomp{  
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-width: 1px; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+	background-color: #FEE27C;
+}
+
+.tableServiciosDerecho{
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-style: none; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+	background-color: #EEF9FF;
+}
+.tableServiciosSinFondo{
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-width: 1px; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+}
+.tableServiciosSinFondoDerecho{
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-style: none; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+}
+.tablePrecio1{
+	border-color: #EEF1FF; 
+	border-style: solid; 
+	border-right-style: 1px; 
+	border-bottom-width: 1px;
+	border-left-style: 1px;
+	border-top-style: 1px; 
+}
+.titulo1{
+	font-family: Arial,Arial Unicode MS; font-size: 12pt;
+ 	FONT-WEIGHT: bold;
+ 	color: #002C5F;
+}
+.titulo2{
+	font-family: Arial,Arial Unicode MS; font-size: 10pt;
+ 	FONT-WEIGHT: bold;
+ 	color: #000000;
+}
+.numSerie{
+	font-family: Arial,Arial Unicode MS; font-size: 9pt;
+ 	FONT-WEIGHT: bold;
+ 	color: #FF0000;
+}
+.titulo3{
+	font-family: Arial,Arial Unicode MS; font-size: 10pt;
+ 	color: #000000;
+}
+.fila1{
+	background-color: #B2E2F9;
+}
+.fila2{
+	background-color: #EEF9FF;
+}
+.texto{
+	font-family: Arial,Arial Unicode MS; font-size: 9pt;
+ 	color: #3C3C3C;
+}
+.textoRojo{
+	font-family: Arial,Arial Unicode MS; font-size: 9pt;
+ 	color: #FF0000;
+}
+.textoPeq{
+	font-family: Arial,Arial Unicode MS; font-size: 8pt;
+ 	color: #3C3C3C;
+}
+.textoPeqN{
+	font-family: Arial,Arial Unicode MS; font-size: 8pt;
+ 	color: #000000;
+}
+.textoNegrita{
+	font-family: Arial,Arial Unicode MS; font-size: 10pt;
+	FONT-WEIGHT: bold;
+ 	color: #000000;
+}
+.textoAzul{
+	font-family: Arial,Arial Unicode MS; font-size: 10pt;
+ 	color: #002C5F;
+}
+.recorte{
+	border-color: #002C5F; 
+	border-style: dashed; 
+	border-right-style: none; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+}
+.separacion{
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-style: none; 
+	border-bottom-width: 1px;
+	border-left-style: none;
+	border-top-style: none; 
+}
+.borde1{
+	border-color: #DCF0F9;
+	border-style: solid;
+	border-width: 1px;
+}
+.borde1C{
+	border-color: #DCF0F9;
+	border-style: solid;
+	border-width: 1px;
+	background-color: #EEF9FF;
+}
+.fondoEntornosPrevios{
+	background-image: http://www.transhotel.com/img/test.gif;
+}
+.tableObserIzq{
+	border-color: #002C5F; 
+	border-style: solid; 
+	border-right-style: none; 
+	border-bottom-style: none;
+	border-left-width: 1px;
+	border-top-style: none; 
+}
+.textoBlanco{
+	font-family: Arial,Arial Unicode MS; font-size: 10pt;
+	FONT-WEIGHT: bold;
+ 	color: #FFFFFF;
+	}
+.texto12Blanco{
+	font-family: Arial,Arial Unicode MS; font-size: 12pt;
+	FONT-WEIGHT: bold;
+ 	color: #FFFFFF;
+	}
+@page { margin-left: 0px;
+		margin-right: 0px;
+		margin-top: 0px;
+		margin-bottom: 0px;
+}
+#pagenumber:before {
+content: counter(page); 
+}
+
+#pagecount:before {
+content: counter(pages);  
+}
+.fieldsetFirmaSello{
+	 font-family: Arial,Arial Unicode MS; font-size: 10pt;
+	 color: #757573;
+	 border: 1px solid #CCCCCC;
+	 margin: 15px 15px 15px 15px;
+}
+.legendText{
+	 font-family: Arial,Arial Unicode MS; font-size: 10pt;
+	 color: #757573;
+}
+.tablaFirmaSello{
+	 font-family: Arial,Arial Unicode MS; font-size: 8pt;
+	 color: #757573;
+	 border: 1px solid #CCCCCC;
+	 margin: 15px 15px 15px 15px;
+}
+.tablaFirmaSello td{
+	 font-family: Arial,Arial Unicode MS; font-size: 8pt;
+	 color: #757573;
+}
+.textoGris{
+	font-family: Arial,Arial Unicode MS; font-size: 8pt;
+	color: #757573;
+	font-weight: bold; 
+}
+.tableBonoDiferido{  
+    border-color: #002C5F; 
+	border-style: solid; 
+	border-top-width: 2px; 
+	border-right-width: 6px; 
+	border-bottom-width: 2px; 
+	border-left-width: 6px;
+}
+.tituloBonoDiferido{
+    font-family: Arial,Arial Unicode MS; 
+    font-size: 14pt;
+	font-weight: bold;
+	color: #002C5F;
+}
+
+.adultsOnly {
+	font-size: 8pt; 
+	color: #FF0000; 
+	margin-left: 5px;	
+}

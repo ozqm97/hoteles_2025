@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<ui:composition>
+	<h:panelGrid style="text-align: right;width: 100%;"
+		columnClasses="alignRight">
+		<p:commandLink value="VER TODAS"
+			action="#{novedadesManaged.showNovedades}"
+			style="font-size:16px !important;color:blue" />
+	</h:panelGrid>
+	<h:panelGrid id="panelNovedadesId"
+		style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color: #333333;font-size: 14px;width: 100% !important;text-align: left;"
+		rendered="#{novedadesManaged.numNovedades > 0}">
+		<p:dataGrid value="#{novedadesManaged.indice}" columns="2"
+			var="indice" styleClass="ui-datagrid-no-border" emptyMessage="">
+
+			<h:outputLink value="##{indice.refPage}"
+				style="font-size:11px;color:blue;">#{indice.titulo}</h:outputLink>
+
+		</p:dataGrid>
+		<h:dataTable value="#{novedadesManaged.novedades}" var="novedad">
+			<h:column>
+				<h:panelGrid rendered="#{novedad.tipoDato.name eq 'FECHA' }"
+					style="width: 100%;">
+					<hr style="border: 0px; border-top: 1px solid #939393;" />
+					<h:outputText value="#{novedad.fchPublicacionStr}"
+						style="font-size: 12px;width: 100%;color:#79828B; text-align: left;font-family: CustomSansSerif,'Lucida Grande',Arial,sans-serif;" />
+					<br />
+				</h:panelGrid>
+				<h:panelGrid
+					style="width: 100%; text-align: center;margin-bottom: 10px;"
+					rendered="#{novedad.tipoDato.name eq 'TITULO' }">
+					<a id="#{novedad.cveNovedad}"><h:outputText
+							value="#{novedad.descripcion}"
+							style="font-size: 20px;width: 100%;text-align: left;font-weight: bold;" /></a>
+				</h:panelGrid>
+				<h:panelGroup rendered="#{novedad.tipoDato.name eq 'DESCRIPCION'}">
+					<h:outputText value="#{novedad.descripcion}" escape="false" />
+					<br />
+					<br />
+				</h:panelGroup>
+				<h:panelGrid style="width: 100%; text-align: center;"
+					rendered="#{novedad.tipoDato.name eq 'IMAGEN'}">
+					<p:graphicImage value="#{photoStreamer.fileContent}"
+						style="cursor: pointer;vertical-align: middle;max-width:665px;">
+						<f:param id="photo_id" name="photo_id"
+							value="#{novedad.idNovedad}" />
+					</p:graphicImage>
+				</h:panelGrid>
+			</h:column>
+		</h:dataTable>
+	</h:panelGrid>
+</ui:composition>
+</html>

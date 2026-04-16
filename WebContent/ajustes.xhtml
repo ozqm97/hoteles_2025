@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:pe="http://primefaces.org/ui/extensions">
+      
+<ui:composition template="/WEB-INF/facelets/templates/templateIni.xhtml">
+
+<ui:define name="contenido_cabecera">
+	<title>Ajustes Agencia</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<link href="./styles/global.css" rel="stylesheet" type="text/css"/>
+	<link href="./styles/consultaReservas.css" rel="stylesheet" type="text/css"/>
+	<h:outputScript library="js" name="calendar_es.js" />
+	
+	<script src="scripts/calendar2/src/js/jscal2.js"></script>
+	<script src="scripts/calendar2/src/js/lang/es.js"></script>
+	<script src="scripts/busqueda.js"></script>
+	<link rel="stylesheet" type="text/css" href="scripts/calendar2/src/css/jscal2.css" />
+	<link rel="stylesheet" type="text/css" href="scripts/calendar2/src/css/border-radius.css" />
+	<link rel="stylesheet" type="text/css" href="scripts/calendar2/src/css/steel/steel.css" />
+	
+</ui:define>
+
+	<ui:define name="menu">
+		<ui:include src="/WEB-INF/facelets/templates/menuhoteles.xhtml" />
+	</ui:define>
+
+	<ui:define name="content">
+		<h:form id="formHoteles" style="background-color: #f1f1f1 !important;">
+			<p:growl id="avisosMsg" for="avisosMsg" showDetail="true" sticky="true">
+				<p:autoUpdate />
+			</p:growl>
+			<h:panelGrid id="panelGeneral" columns="1" style="height:500px;width: 100%;" columnClasses="columnInformacion">
+			
+				<h:panelGrid style="width: 100%;">
+					<h:panelGrid id="panelDetallesInformation" style="margin: auto;" styleClass="panelDatosBusqueda" rendered="#{datosManaged.acceso('COMISIONES')}">
+						<h:panelGrid columnClasses="textWeight" style="width:100%;font-size:14px;font-weight: bold;text-align: left;margin-left: 30px;">
+							<h:outputText value="Modifica la utilidad en tus reservas"/>
+						</h:panelGrid>
+						<h:outputText style="width:100%;font-size:12px;text-align: left;margin-left: 60px;" value=""/>
+						<h:panelGrid columns="4" style="margin-left: auto;margin-right: auto; position: relative;margin-left: 250px;font-size: 12px; height: 40px;">
+							<h:outputLabel for="comisionSpn" value="Margen de Utilidad (MU): " />
+							<p:spinner id="comisionSpn" value="#{configManaged.comision}" suffix="%" min="0" max="30" size="5" />
+							
+							<p:commandButton styleClass="buttonInputNext" style="margin-left:40px;width:90px;" value="Guardar" action="#{configManaged.guardarComision}"  onstart="PF('blockUI').block()" oncomplete="PF('blockUI').unblock()"/>
+						</h:panelGrid>
+					</h:panelGrid>
+					<p:spacer/>
+					<h:panelGrid id="panelPagoTarjeta" style="margin: auto;" styleClass="panelDatosBusqueda" rendered="#{datosManaged.acceso('CONFIRGUAR_CARGO_BANCARIO')}">
+						<h:panelGrid columnClasses="textWeight" style="width:100%;font-size:14px;font-weight: bold;text-align: left;margin-left: 30px;">
+							<h:outputText value="Pago con tarjeta"/>
+						</h:panelGrid>
+						<h:outputText style="width:100%;font-size:12px;text-align: left;margin-left: 60px;" value=""/>
+						<h:panelGrid columns="4" style="margin-left: auto;margin-right: auto; position: relative;margin-left: 200px;font-size: 12px; height: 40px;">
+							<h:outputLabel for="comisionSpn" value="Descontar el cargo bancario de mi utilidad: " />
+							<p:inputSwitch  value="#{configManaged.descComision}" onLabel="SI" offLabel="NO">
+								<p:ajax listener="#{configManaged.cofigComisionTarjeta}" />
+							</p:inputSwitch>
+						</h:panelGrid>
+					</h:panelGrid>
+					<p:spacer/>
+					<h:panelGrid id="panelImagenLogo" style="margin: auto;" styleClass="panelDatosBusqueda" columns="2" columnClasses="columnAlignTop,columnAlignTop panleLogoColumn">
+						<h:panelGrid style="width:100%;">
+							<h:panelGrid columnClasses="textWeight" style="width:100%;font-size:14px;font-weight: bold;text-align: left;margin-left: 30px;">
+								<h:outputText value="Logo Agencia"/>
+							</h:panelGrid>
+							<br/>
+							<h:outputText style="width:100%;font-size:12px;text-align: left;margin-left: 30px;" value="Configura el logo que aparecerá en los bonos de tus reservas."/>
+							<br/>
+							<h:panelGrid columns="2" style="margin-left: auto;margin-right: auto; position: relative;margin-left: 10px;font-size: 12px;">
+							
+								<h:panelGrid>
+									<p:fileUpload fileUploadListener="#{configManaged.addNewItemFile2}" mode="advanced" dragDropSupport="true" auto="true" fileLimit="5" 
+						                  previewWidth="195" label="Seleccionar imagen" cancelLabel="Cancelar" update="panelLogoName"
+						                  uploadLabel="Guardar" fileLimitMessage="Elimine la imagen antes de elegir una nueva" invalidFileMessage="Elija solo imagenes (jpg,gif,png)"
+						                  invalidSizeMessage="Imagen muy grande máximo 500 KB"
+						                  sizeLimit="512000" allowTypes="/(\.|\/)(jpe?g|gif|png)$/">
+							        	<h:panelGrid id="panelLogoName" style="width: 100%;border-left:1px solid #dddddd;border-right:1px solid #dddddd;">
+											<h:outputText value="#{configManaged.logoNuevo.nombreOriginal}"  style="margin-left: 30px;width:100%;font-size:13px;text-align: left;color:#FF004A;font-weight: bold;" />
+										</h:panelGrid>
+									</p:fileUpload>
+						       </h:panelGrid>
+								<p:commandButton rendered="true" styleClass="buttonInputNext" style="margin-left:40px;width:90px;" value="Guardar" update="panelLogoPreview,panelLogoName,logosMsg"  action="#{configManaged.saveFileUpload}"  onstart="PF('blockUI').block()" oncomplete="PF('blockUI').unblock()"/>
+							</h:panelGrid>
+							<p:messages id="logosMsg" for="logosMsg" showDetail="true" autoUpdate="false" closable="true" style="font-size:14px !important;" />
+						</h:panelGrid>
+						<h:panelGrid id="panelLogoPreview" style="width: 100%;">
+							<p:graphicImage value="#{configManaged.fileLogo}" style="vertical-align: middle;width:#{configManaged.sizeAjust}px;" cache="false">
+								<f:param id="photo_id_logo" name="photo_id_logo" value="#{configManaged.cveAgencia}" />
+							</p:graphicImage>
+							<br/>
+							<h:panelGrid columns="1" rendered="#{configManaged.logo}">
+								<h:outputText rendered="false" style="width:100%;text-align: left;" value="Incluir logo del operador "/>
+								<p:inputSwitch  rendered="false" value="#{configManaged.showOperator}" onLabel="Si" offLabel="No">
+									<p:ajax listener="#{configManaged.changeOperator}"/>
+								</p:inputSwitch>
+								<h:outputText id="sizeIdLogo" value="Tamaño : #{configManaged.size}" />
+								<p:slider for="sizeIdLogoHdd"  minValue="100" maxValue="160" style="min-width:170px;width:100%;" display="sizeIdLogo" >
+									<p:ajax event="slideEnd" process="sizeIdLogoHdd,sizeIdLogo,@this" listener="#{configManaged.changeSizeWidth}" update="panelLogoPreview" />
+								</p:slider>
+								<h:inputHidden id="sizeIdLogoHdd" value="#{configManaged.size}" />
+							</h:panelGrid>
+							<br/>
+							<h:panelGrid columns="2" rendered="#{configManaged.logo}" style="width: 100%;">
+								<p:commandButton styleClass="buttonInputNext" update="panelLogoPreview" icon="ui-icon-close" style="margin:auto;width:100px;" value="Borrar" action="#{configManaged.deleteFileLogo}"  onstart="PF('blockUI').block()" oncomplete="PF('blockUI').unblock()"/>
+								<p:commandButton styleClass="buttonInputNext" value="Bono Ejemplo" ajax="false" icon="ui-icon-arrowthick-1-s">
+			                		<f:setPropertyActionListener value="#{reserva}" target="#{consultaReservas2.reservaSelect}"/>
+			                		<p:fileDownload value="#{configManaged.file}" />
+			                	</p:commandButton>
+		                	</h:panelGrid>
+						</h:panelGrid>
+					</h:panelGrid>
+					<h:panelGrid style="width: 85%;margin: auto;">
+					<p:messages id="messages" for="messages" showDetail="true" autoUpdate="true" closable="true" />
+					</h:panelGrid>
+				</h:panelGrid>
+			
+			</h:panelGrid>
+			
+			<pe:blockUI id="blockUI" trigger="started" widgetVar="blockUI" style="border-radius:15px;padding:14px">  
+				<h:panelGrid columns="1">
+					<h:panelGrid style="text-align: center;margin-bottom: 20px;padding: 40px 20px;" >
+						<h:graphicImage rendered="false" value="image/cargandoH.gif"  style="margin-right: 12px; vertical-align: middle;"/>
+						<h:graphicImage value="/image/img_contravel_animation2.gif"  style="vertical-align: middle;"/>
+						<br/>
+						<h:outputText styleClass="glow" value="Procesando..." style="white-space: nowrap;font-size: 25px;"/>
+					</h:panelGrid>
+				</h:panelGrid>
+			</pe:blockUI>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>
